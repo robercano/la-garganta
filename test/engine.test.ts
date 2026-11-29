@@ -490,3 +490,13 @@ describe("salidas", () => {
     expect(g.state.turno).toBe(turno);
   });
 });
+
+describe("la partida de Rob: «usar cantimplora con lámpara» en cada estado", () => {
+  it("vacía: explica que falta el carburo; cargada: enciende; encendida: no la ahoga", async () => {
+    const g = await newGame();
+    expect(await play(g, ["coger lampara", "usar cantimplora con lámpara"])).toContain("sin carburo, el agua no hace gas");
+    await play(g, ["coger carburo", "combinar lampara con carburo"]);
+    expect(await play(g, ["usar cantimplora con lámpara"])).toContain("La llama prende");
+    expect(await play(g, ["usar cantimplora con lámpara"])).toContain("la ahogarás");
+  });
+});

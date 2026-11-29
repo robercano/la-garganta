@@ -52,6 +52,7 @@ El jugador escribe lo que lee. Si una sala dice «una fiambrera vacía», alguie
 - **Nada sale de la nada.** Lo que el personaje lleva al empezar se cuenta en la intro, y el texto de una receta nombra lo que usa («agua de la cantimplora»). *(Lint: `inicio-sin-contar`, `receta-sin-nombrar`.)*
 - **Si hay duda entre el decorado y algo que se puede coger,** los verbos de manipular (coger, injertar, usar…) eligen lo que se puede coger. Lo hace el motor.
 - **Si el motor hace algo por su cuenta, lo anuncia:** «(Primero coges la lámpara.)», «El cuélebre aprovecha mientras cambias de arma».
+- **Los objetos con varios estados responden en todos.** Si la lámpara cargada se combina con la cantimplora, la vacía y la encendida también reaccionan a la cantimplora, aunque sea para decir qué falta («sin carburo, el agua no hace gas»). Un «No ocurre nada» en un paso que el jugador sabe que existe parece un error. *(Lint: `estado-sin-pista`.)*
 - **Cada acción imposible tiene una respuesta que orienta** («Necesita carburo», «Necesitarías algo con filo»), nunca un «no» genérico si se puede evitar. Las herramientas en sus distintos estados deberían tener `usos` que digan qué les falta.
 
 ## 5. Descubrimiento y secretos

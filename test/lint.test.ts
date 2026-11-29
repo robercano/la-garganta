@@ -70,6 +70,11 @@ describe("lint de diseño", () => {
     r.locations[0].transito = ["solo una"];
     expect(rules(r)).toContain("sala-sin-transito");
   });
+  it("estado de un objeto que no reacciona a un ingrediente de su receta", () => {
+    const r = raw();
+    r.items.find((i: any) => i.id === "lampara_vacia").usos = r.items.find((i: any) => i.id === "lampara_vacia").usos.filter((u: any) => u.con !== "cantimplora");
+    expect(rules(r)).toContain("estado-sin-pista");
+  });
   it("lint_ignorar acepta un caso a sabiendas", () => {
     const r = raw();
     const l = r.locations[0];

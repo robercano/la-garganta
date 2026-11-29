@@ -52,6 +52,10 @@
     "usos": [
       {
         "texto": "Rascas el chispero, pero no prende: el depósito está vacío. Necesita carburo."
+      },
+      {
+        "con": "cantimplora",
+        "texto": "Echas un chorro de agua en el depósito vacío. Gotea por abajo y no pasa nada: sin carburo, el agua no hace gas."
       }
     ]
   },
@@ -85,6 +89,10 @@
     "usos": [
       {
         "texto": "Rascas el chispero. Nada: sin agua, el carburo no suelta gas."
+      },
+      {
+        "con": "carburo",
+        "texto": "Ya tiene carburo dentro. Le falta el agua."
       }
     ]
   },
@@ -105,6 +113,14 @@
     "usos": [
       {
         "texto": "Ya está encendida. Mejor no la toques mucho."
+      },
+      {
+        "con": "carburo",
+        "texto": "No hace falta: la llama arde bien."
+      },
+      {
+        "con": "cantimplora",
+        "texto": "Si le echas más agua ahora, la ahogarás. Mejor dejarla como está."
       }
     ]
   },

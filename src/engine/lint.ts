@@ -95,6 +95,19 @@ export function lintPack(pack: Pack): LintWarning[] {
   // 11. Cada sala tiene frases de tránsito para cubrir la espera de la IA (guía §8)
   for (const l of d.locations) if (l.transito.length < 3) add("sala-sin-transito", `sala ${l.id}`, `tiene ${l.transito.length} frases de tránsito; pon al menos 3 para que la espera de la IA no se note`, l.lint_ignorar);
 
+  // 12. Un objeto con varios estados (lámpara vacía, cargada, encendida) responde en todos
+  // a los ingredientes de sus recetas, aunque sea para decir qué le falta (guía §4)
+  for (const r of d.recipes) for (const a of r.entradas) for (const b of r.entradas) {
+    if (a === b) continue;
+    const ia = pack.item(a);
+    const head = headNoun(ia.nombre);
+    for (const other of d.items) {
+      if (other.id === a || r.entradas.includes(other.id) || headNoun(other.nombre) !== head || other.tipo === "pista") continue;
+      const has = other.usos.some((u) => u.con === b) || pack.item(b).usos.some((u) => u.con === other.id) || d.recipes.some((x) => x.entradas.includes(other.id) && x.entradas.includes(b));
+      if (!has) add("estado-sin-pista", `objeto ${other.id}`, `«${ia.nombre}» se combina con «${pack.item(b).nombre}», pero «${other.nombre}» no: dale un uso con: ${b} que diga qué pasa o qué falta`, other.lint_ignorar);
+    }
+  }
+
   // 9. Los NPC no sueltan nada a la primera (guía §5)
   for (const n of d.npcs) for (const s of n.sabe) {
     if (s.si.length === 0) add("npc-sin-reticencia", `npc ${n.id}`, `sabe «${s.dato.slice(0, 60)}…» sin condición: lo soltará a la primera. Ponle al menos confianza>=1`, n.lint_ignorar);
