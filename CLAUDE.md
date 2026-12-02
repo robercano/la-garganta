@@ -12,7 +12,7 @@ npm run typecheck
 npm test                          # incluye las soluciones de todos los packs y el lint
 npm run validate -- --strict      # sin avisos de diseño
 npm run build:web                 # si cambia algo que se ve en la web
-npm run compilar                  # (con ANTHROPIC_API_KEY) si cambian salas u objetos: regenera reacciones y descripciones; revisar el diff
+npm run compilar                  # (con ANTHROPIC_API_KEY) si cambian salas u objetos: incremental, solo genera lo que cambió (`--plan` para verlo antes); revisar el diff
 ```
 
 ## Regla de mejora continua

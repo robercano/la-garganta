@@ -31,6 +31,8 @@ Cada llamada queda registrada (tokens, caché, latencia, coste) en `logs/` (no s
 ```bash
 npm run compilar                         # reacciones y descripciones de todas las salas (Sonnet por defecto)
 npm run compilar -- --solo reacciones --sala tunel_servicio
+npm run compilar -- --plan               # qué pediría a la IA, sin llamarla (no necesita key)
+npm run compilar -- --forzar             # rehace todo desde cero (por defecto es incremental)
 ```
 
 Genera `reacciones.generadas.json` y `descripciones.generadas.json` en el pack. Todo pasa el lint estricto (lo que no, se descarta); revisa el diff antes de hacer commit. En partida no hay llamadas para esto: solo las conversaciones con NPC usan la IA en vivo.

@@ -13,7 +13,7 @@ Reglas que no se rompen:
 - Responde SOLO con JSON válido, sin texto alrededor.`;
 
 /** Contexto de una sala para generar reacciones: qué hay, qué se puede llevar y qué SÍ funciona ya. */
-export function reactionsPrompt(pack: Pack, salaId: string, cuantas = 20): string {
+export function reactionsPrompt(pack: Pack, salaId: string, cuantas = 20, cubiertas: string[] = []): string {
   const room = pack.location(salaId);
   const here = room.objetos.map((id) => pack.item(id));
   const portable = pack.data.items.filter((i) => !i.fijo && i.tipo !== "escenario");
@@ -42,7 +42,14 @@ export function reactionsPrompt(pack: Pack, salaId: string, cuantas = 20): strin
     ``,
     `Verbos posibles: ${VERBOS_PRUEBA.join(", ")}. «usar» y «atacar» pueden llevar «con» (segundo objeto).`,
     ``,
-    `Imagina las ${cuantas} cosas que un jugador curioso probaría en esta sala y que no tienen mecánica (p. ej. «usar pico con derrumbe», «tocar exvotos», «comer vela», «empujar raíles», «hablar con santa») y escribe la respuesta del juego a cada una.`,
+    ...(cubiertas.length
+      ? [
+          `Esto YA tiene respuesta escrita: no lo repitas ni lo reformules:`,
+          ...cubiertas.map((c) => `- ${c}`),
+          ``,
+          `Escribe solo lo que falte, como mucho ${cuantas}: sobre todo lo que un jugador probaría con lo que no aparece en esa lista. Si no falta nada razonable, responde [].`,
+        ]
+      : [`Imagina las ${cuantas} cosas que un jugador curioso probaría en esta sala y que no tienen mecánica (p. ej. «usar pico con derrumbe», «tocar exvotos», «comer vela», «empujar raíles», «hablar con santa») y escribe la respuesta del juego a cada una.`]),
     `Formato: un array JSON de objetos {"verbo": "...", "obj": "id", "con": "id opcional", "texto": "1 a 3 frases"}. Usa solo ids de las listas.`,
   ].join("\n");
 }
