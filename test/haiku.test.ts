@@ -5,7 +5,12 @@ import { ClaudeNarrator, ClaudeNpcService, parseNpcReply } from "../src/ai/haiku
 import { CostLog } from "../src/ai/cost.js";
 import { GameSession } from "../src/session/session.js";
 import { npcContext } from "../src/engine/dialog.js";
-import { pack, play, LIGHT, TO_HORNACINA } from "./helpers.js";
+import { pack as fullPack, play, LIGHT, TO_HORNACINA } from "./helpers.js";
+import { readPackDir } from "../src/cli/fsPack.js";
+import { loadPack } from "../src/engine/pack.js";
+
+// Estos tests prueban la IA en tiempo real: sin las descripciones compiladas
+const pack = loadPack({ ...(readPackDir("packs/la-garganta") as object), descripciones: [] });
 import { initialState } from "../src/engine/state.js";
 
 type Req = { url: string; headers: Record<string, string>; body: any };
@@ -146,5 +151,23 @@ describe("espera de la IA y variedad", () => {
       enfoques.add(room.match(/Enfoque: (.*)/)![1]!);
     }
     expect(enfoques.size).toBeGreaterThan(2);
+  });
+});
+
+describe("contenido compilado", () => {
+  it("si la sala tiene descripciones compiladas, no se llama a la IA y se elige una por partida", async () => {
+    const reqs: Req[] = [];
+    const client = new ClaudeClient({ apiKey: "k", fetch: fakeFetch(() => "Prosa en vivo.", reqs) });
+    const seen = new Set<string>();
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const g = GameSession.create(fullPack, { narrator: new ClaudeNarrator(client), npcs: new ClaudeNpcService(client) }, seed);
+      await g.start();
+      const out = await play(g, [...LIGHT, "este"]);
+      const line = out.split("\n").find((l) => l.startsWith("Llegas al túnel de servicio."))!;
+      expect(fullPack.data.descripciones.find((d) => d.sala === "tunel_servicio")!.textos.some((t) => line.includes(t))).toBe(true);
+      seen.add(line);
+    }
+    expect(reqs.filter((r) => r.body.messages[0].content.startsWith("Describe"))).toEqual([]);
+    expect(seen.size).toBeGreaterThan(1);
   });
 });

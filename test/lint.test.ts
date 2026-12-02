@@ -75,6 +75,19 @@ describe("lint de diseño", () => {
     r.items.find((i: any) => i.id === "lampara_vacia").usos = r.items.find((i: any) => i.id === "lampara_vacia").usos.filter((u: any) => u.con !== "cantimplora");
     expect(rules(r)).toContain("estado-sin-pista");
   });
+  it("contenido compilado que promete efectos o nombra lo que no está", () => {
+    const r = raw();
+    r.reacciones = [...(r.reacciones ?? []), { verbo: "empujar", obj: "derrumbe_tunel", sala: "tunel_servicio", texto: "El derrumbe cede y se abre un hueco.", origen: "generada" }];
+    r.descripciones = [{ sala: "tunel_servicio", tramo: 0, textos: ["Raíles oxidados y la imagen de Santa Bárbara al fondo."] }];
+    const rs = rules(r);
+    expect(rs).toContain("contenido-promete");
+    expect(rs).toContain("contenido-nombra-ausente");
+  });
+  it("«no cede» no es una promesa", () => {
+    const r = raw();
+    r.reacciones = [{ verbo: "empujar", obj: "derrumbe_tunel", sala: "tunel_servicio", texto: "Empujas y el derrumbe no cede.", origen: "generada" }];
+    expect(rules(r)).toEqual([]);
+  });
   it("lint_ignorar acepta un caso a sabiendas", () => {
     const r = raw();
     const l = r.locations[0];

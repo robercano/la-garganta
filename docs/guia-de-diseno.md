@@ -96,6 +96,16 @@ El jugador escribe lo que lee. Si una sala dice «una fiambrera vacía», alguie
 - **Lint estricto:** `npm run validate -- --strict`, sin avisos. Si un aviso es un falso positivo a sabiendas, se acepta con `lint_ignorar` en ese objeto o sala, nunca desactivando la regla.
 - **Cada problema que encuentre un jugador** se convierte en algo permanente en el mismo cambio: una regla del motor si es general, una regla del lint si se puede detectar o una entrada en esta guía si es de criterio. Y un test.
 
+## 9b. Contenido compilado (reacciones y descripciones)
+
+La IA también escribe contenido **una vez, al compilar** (`npm run compilar`), no durante la partida. El resultado se guarda en el pack, se revisa en git y pasa el mismo lint estricto que lo escrito a mano.
+
+- **Reacciones** (`reacciones.generadas.json`): la respuesta a lo que un jugador curioso probaría sin que haya mecánica («usar pico con derrumbe», «tocar exvotos», «comer vela»). Solo texto: nunca cambian el estado y no gastan turno. Verbos: usar, atacar, romper, empujar, tocar, comer, oler, escuchar, hablar, cortar, coger. Las escritas a mano (`reacciones.json`) siempre mandan sobre las generadas.
+- **Descripciones de sala** (`descripciones.generadas.json`): varias versiones por sala y tramo de corrupción. La partida elige una con la semilla y no llama a la IA. Si una sala no tiene descripción compilada, se usa la IA en tiempo real (con frases de tránsito), y si no hay IA, la `desc_base`.
+- **Lint del contenido compilado:** `contenido-promete` (nada «cede», «se abre», «aparece»… salvo negado), `contenido-nombra-ausente` (no nombra lo que no está en la sala) y `reaccion-duplicada`. Lo que no pasa el lint, el compilador lo descarta y lo informa.
+- **Flujo:** compilar → `git diff packs/` → corregir o borrar a mano lo que no guste → lint estricto → commit. Las frases que los jugadores prueben y no tengan respuesta (métrica del Worker) alimentan la siguiente compilación.
+- **En partida,** la IA queda para lo que de verdad aporta en vivo: las conversaciones con los NPC.
+
 ## 10. Lecciones de la primera partida completa (La Garganta, 27 nov 2026)
 
 Lo que hay detrás de las reglas anteriores, para aplicarlo a cualquier juego:
@@ -131,6 +141,7 @@ Para el próximo juego, desde el primer día:
 - [ ] Mapa: niveles con nombre, posiciones y salidas coherentes.
 - [ ] Hay ruta limpia al mejor final.
 - [ ] `soluciones.json` cubre todos los finales.
+- [ ] Compilado (`npm run compilar`), revisado en el diff y sin avisos.
 - [ ] `npm run validate -- --strict` y `npm test` pasan.
 - [ ] `soluciones.json` escrito junto con el mapa, antes que los textos.
 - [ ] Una persona lo ha jugado de principio a fin con la IA falsa, y lo que dijo está incorporado antes de conectar la IA real.

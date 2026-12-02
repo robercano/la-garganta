@@ -26,6 +26,15 @@ npm run coste -- --ia claude            # juega todas las soluciones y mide toke
 
 Cada llamada queda registrada (tokens, caché, latencia, coste) en `logs/` (no se sube al repo). Los precios por modelo se configuran en `src/ai/cost.ts`; hasta entonces el coste sale como «sin precio» y solo se cuentan tokens. Si la API falla, el juego sigue con los textos fijos del pack. La web publicada sigue usando la IA falsa: la key nunca va al navegador; la IA real llegará a la web con el Worker.
 
+## Compilar contenido con IA
+
+```bash
+npm run compilar                         # reacciones y descripciones de todas las salas (Sonnet por defecto)
+npm run compilar -- --solo reacciones --sala tunel_servicio
+```
+
+Genera `reacciones.generadas.json` y `descripciones.generadas.json` en el pack. Todo pasa el lint estricto (lo que no, se descarta); revisa el diff antes de hacer commit. En partida no hay llamadas para esto: solo las conversaciones con NPC usan la IA en vivo.
+
 ## Diseñar una aventura
 
 Lee [`docs/guia-de-diseno.md`](docs/guia-de-diseno.md): reglas aprendidas jugando, el lint que las comprueba y una lista de comprobación para packs nuevos. Cada pack incluye `soluciones.json` con una partida por final, y un test genérico las juega.

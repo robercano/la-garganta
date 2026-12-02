@@ -208,6 +208,28 @@ export const QuestSchema = z.object({
   finales: z.array(z.object({ id: Id, tipo: z.enum(["victoria", "derrota", "neutral"]), si: z.array(Cond).min(1), texto: z.string() })).min(1),
 });
 
+// Reacciones: lo que responde el juego cuando el jugador prueba algo que no tiene
+// mecánica. Solo texto: nunca cambian el estado. Las escritas a mano (reacciones.json)
+// mandan sobre las generadas por el compilador (reacciones.generadas.json).
+export const VERBOS_PRUEBA = ["usar", "atacar", "romper", "empujar", "tocar", "comer", "oler", "escuchar", "hablar", "cortar", "coger"] as const;
+export const ReaccionSchema = z.object({
+  verbo: z.enum(VERBOS_PRUEBA),
+  obj: Id, // objeto, NPC o enemigo
+  con: Id.optional(), // segundo objeto («usar pico con derrumbe»); sin él vale para cualquiera
+  sala: Id.optional(),
+  si: Conds,
+  texto: z.string().min(1).max(400),
+  origen: z.enum(["escrita", "generada"]).default("escrita"),
+});
+
+// Descripciones de sala compiladas: varias por sala y tramo de corrupción; la partida
+// elige una con la semilla y no llama a la IA.
+export const DescripcionSchema = z.object({
+  sala: Id,
+  tramo: z.union([z.literal(0), z.literal(25), z.literal(50), z.literal(75)]),
+  textos: z.array(z.string().min(1).max(900)).min(1),
+});
+
 // Partidas de ejemplo que llegan a cada final. Un test genérico las juega en cada cambio.
 // Comandos normales del jugador, más «@luchar X» (atacar hasta que acabe el combate) y «# comentario».
 export const SolucionSchema = z.object({ final: Id, semilla: z.number().int(), comandos: z.array(z.string()).min(1) });
@@ -216,6 +238,8 @@ export const PackSchema = z.object({
   id: Id,
   version: z.string(),
   soluciones: z.array(SolucionSchema).default([]),
+  reacciones: z.array(ReaccionSchema).default([]),
+  descripciones: z.array(DescripcionSchema).default([]),
   quest: QuestSchema,
   items: z.array(ItemSchema),
   recipes: z.array(RecipeSchema),

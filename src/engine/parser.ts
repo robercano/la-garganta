@@ -22,7 +22,9 @@ export type Command =
   | { verbo: "estado" }
   | { verbo: "ayuda" }
   | { verbo: "huir" }
-  | { verbo: "rezar" | "escuchar" | "oler" | "esperar" }
+  | { verbo: "rezar" | "esperar" }
+  | { verbo: "escuchar" | "oler"; obj?: Ref }
+  | { verbo: "romper" | "empujar" | "tocar"; obj: Ref }
   | { verbo: "examinar" | "coger" | "dejar" | "equipar" | "desequipar" | "consumir" | "injertar" | "hablar"; obj: Ref }
   | { verbo: "atacar"; obj: Ref; con?: Ref }
   | { verbo: "cortar"; obj: Ref } // siempre con la navaja (u otro filo que defina el pack)
@@ -61,6 +63,9 @@ const VERBS: Record<string, string> = {
   injertar: "injertar", injerta: "injertar", implantar: "injertar", implanta: "injertar", injertarse: "injertar",
   rezar: "rezar", reza: "rezar", orar: "rezar", ora: "rezar",
   escuchar: "escuchar", escucha: "escuchar", oir: "escuchar", oye: "escuchar",
+  romper: "romper", rompe: "romper", partir: "romper", parte: "romper", quebrar: "romper", destrozar: "romper", destroza: "romper",
+  empujar: "empujar", empuja: "empujar", mover: "empujar", mueve: "empujar", apartar: "empujar", aparta: "empujar", levantar: "empujar", levanta: "empujar",
+  tocar: "tocar", toca: "tocar", palpar: "tocar", palpa: "tocar", acariciar: "tocar", acaricia: "tocar", tantear: "tocar", tantea: "tocar",
   oler: "oler", huele: "oler", olfatear: "oler", olfatea: "oler", olisquear: "oler", olisquea: "oler",
   esperar: "esperar", espera: "esperar", z: "esperar",
   huir: "huir", huye: "huir", escapar: "huir", escapa: "huir",
@@ -93,8 +98,17 @@ export function parse(input: string, scope: Candidate[], catalog: Candidate[] = 
     case "mirar":
       if (rest.length === 0) return { ok: true, cmd: { verbo: "mirar" } };
       return one("examinar", rest, scope, catalog);
-    case "inventario": case "mapa": case "salidas": case "estado": case "ayuda": case "huir": case "rezar": case "escuchar": case "oler": case "esperar":
+    case "inventario": case "mapa": case "salidas": case "estado": case "ayuda": case "huir": case "rezar": case "esperar":
       return { ok: true, cmd: { verbo: verb } as Command };
+    case "escuchar": case "oler": {
+      // «escuchar» a secas: la sala. «escuchar las paredes»: eso, si existe; si no, la sala.
+      const words = rest.filter((w) => !FILLER.has(w));
+      if (!words.length) return { ok: true, cmd: { verbo: verb } };
+      const r = resolve(words, scope, catalog, "");
+      return { ok: true, cmd: r.ok ? { verbo: verb, obj: strip(r.ref) } : { verbo: verb } };
+    }
+    case "romper": case "empujar": case "tocar":
+      return one(verb, cutAt(rest, "con"), scope, catalog);
     case "tomar": {
       const r = resolve(rest, scope, catalog, "¿Qué quieres tomar?");
       if (!r.ok) return r;

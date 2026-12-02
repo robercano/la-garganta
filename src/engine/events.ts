@@ -5,6 +5,7 @@ export type EventType =
   | "sala" // visita repetida: descripción guardada + cambios
   | "texto" // texto fijo del pack o del motor
   | "error" // comando imposible ("No ves eso aquí")
+  | "reaccion" // respuesta del pack a algo que se prueba sin mecánica (no gasta turno)
   | "corrupcion"
   | "umbral" // se cruza un umbral de corrupción
   | "combate_inicio"

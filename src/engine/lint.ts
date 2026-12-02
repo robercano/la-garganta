@@ -108,6 +108,26 @@ export function lintPack(pack: Pack): LintWarning[] {
     }
   }
 
+  // 13. Contenido compilado (reacciones y descripciones): ni promete efectos ni nombra lo que no está (guía §9)
+  const seen = new Set<string>();
+  for (const [i, r] of d.reacciones.entries()) {
+    const where = `reacción ${i} (${r.verbo} ${r.obj}${r.con ? ` con ${r.con}` : ""}${r.sala ? ` en ${r.sala}` : ""})`;
+    const key = `${r.origen}|${r.verbo}|${r.obj}|${r.con ?? ""}|${r.sala ?? ""}|${r.si.join(",")}`;
+    if (seen.has(key)) add("reaccion-duplicada", where, "hay otra igual del mismo origen");
+    seen.add(key);
+    const prom = promises(r.texto);
+    if (prom) add("contenido-promete", where, `«${prom}» suena a que algo funciona o cambia, pero una reacción no cambia nada`);
+    const away = r.sala ? namesFromElsewhere(pack, r.sala, r.texto) : null;
+    if (away) add("contenido-nombra-ausente", where, `nombra «${away}», que no está en esa sala`);
+  }
+  for (const dsc of d.descripciones) for (const [i, txt] of dsc.textos.entries()) {
+    const where = `descripción ${dsc.sala} tramo ${dsc.tramo} #${i}`;
+    const prom = promises(txt);
+    if (prom) add("contenido-promete", where, `«${prom}» suena a que algo funciona o cambia`);
+    const away = namesFromElsewhere(pack, dsc.sala, txt, true);
+    if (away) add("contenido-nombra-ausente", where, `nombra «${away}», que no está en los hechos de la sala`);
+  }
+
   // 9. Los NPC no sueltan nada a la primera (guía §5)
   for (const n of d.npcs) for (const s of n.sabe) {
     if (s.si.length === 0) add("npc-sin-reticencia", `npc ${n.id}`, `sabe «${s.dato.slice(0, 60)}…» sin condición: lo soltará a la primera. Ponle al menos confianza>=1`, n.lint_ignorar);
@@ -151,4 +171,35 @@ function headNoun(nombre: string): string | undefined {
 function mentions(words: string[], it: { nombre: string; alias: string[] }): boolean {
   const names = new Set([it.nombre, ...it.alias].flatMap((a) => normalize(a).split(" ")).filter((w) => w.length >= 4 && !STOP.has(w)));
   return words.some((w) => names.has(w) || names.has(w.replace(/s$/, "")));
+}
+
+const PROMISE = /\b(cede|ceden|se abre|se abren|se mueve|se mueven|se rompe|se parte|consigues|encuentras|descubres|aparece|aparecen|funciona|logras|por fin|se enciende)\b/i;
+const NEGATION = /\b(no|ni|nunca|tampoco|apenas|nada)\s+(\S+\s+)?$/i;
+
+/** Devuelve la expresión que promete un efecto, salvo que vaya negada («no cede»). */
+function promises(text: string): string | null {
+  const re = new RegExp(PROMISE.source, "gi");
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(Math.max(0, m.index! - 25), m.index!);
+    if (!NEGATION.test(before)) return m[0];
+  }
+  return null;
+}
+
+/**
+ * ¿Nombra el texto un objeto que no pertenece a esta sala? Cuenta lo que hay en la sala
+ * (y, si no es una descripción, lo que el jugador puede llevar encima).
+ */
+function namesFromElsewhere(pack: Pack, sala: string, text: string, onlyFacts = false): string | null {
+  const room = pack.location(sala);
+  const here = new Set(room.objetos);
+  const facts = normalize([room.desc_base, ...room.hechos].join(" "));
+  const t = normalize(text);
+  for (const it of pack.data.items) {
+    const name = normalize(it.nombre).replace(/^(tu|mi|su) /, "");
+    if (name.split(" ").length < 2 || !t.includes(name)) continue;
+    if (onlyFacts ? facts.includes(name) : here.has(it.id) || !it.fijo) continue;
+    return it.nombre;
+  }
+  return null;
 }

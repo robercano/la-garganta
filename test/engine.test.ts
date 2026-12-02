@@ -500,3 +500,49 @@ describe("la partida de Rob: «usar cantimplora con lámpara» en cada estado", 
     expect(await play(g, ["usar cantimplora con lámpara"])).toContain("la ahogarás");
   });
 });
+
+describe("reacciones: probar cosas sin mecánica", () => {
+  it("la frase de Rob: «usar pico con derrumbe» en el túnel tiene respuesta propia y no gasta turno", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, "este"]);
+    const turno = g.state.turno;
+    const out = await play(g, ["usar pico con derrumbe"]);
+    expect(out).toContain("Por aquí no se sale a golpe de pico");
+    expect(out).not.toContain("No ocurre nada");
+    expect(g.state.turno).toBe(turno);
+  });
+  it("vale en los dos órdenes y con «golpear», «tocar», «empujar», «comer», «escuchar X»", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, "este"]);
+    expect(await play(g, ["usar derrumbe con pico"])).toContain("golpe de pico");
+    expect(await play(g, ["golpear el derrumbe"])).toContain("ni se inmutan");
+    expect(await play(g, ["tocar derrumbe"])).toContain("Calientes");
+    expect(await play(g, ["empujar raíles"])).toContain("escarpias");
+    expect(await play(g, ["comer trapo"])).toContain("Todavía no");
+    expect(await play(g, ["escuchar los raíles"])).toContain("Vibra");
+  });
+  it("sin reacción, los verbos nuevos tienen un texto por defecto", async () => {
+    const g = await newGame();
+    await play(g, LIGHT);
+    expect(await play(g, ["romper cantimplora"])).toBe("No vas a poder romper la cantimplora.");
+    expect(await play(g, ["empujar cantimplora"])).toBe("Empujas la cantimplora. No se mueve.");
+  });
+  it("las reacciones nunca cambian el estado", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, "este"]);
+    const before = JSON.stringify(g.state);
+    await play(g, ["usar pico con derrumbe", "tocar derrumbe", "escuchar raíles", "romper lampara caida"]);
+    expect(JSON.stringify(g.state)).toBe(before);
+  });
+  it("lo escrito a mano manda sobre lo generado", async () => {
+    const raw = readPackDir("packs/la-garganta") as any;
+    raw.reacciones = [{ verbo: "tocar", obj: "derrumbe_tunel", texto: "ESCRITA", origen: "escrita" }, ...raw.reacciones];
+    const p = loadPack(raw);
+    const { GameSession } = await import("../src/session/session.js");
+    const { FakeNarrator, FakeNpcService } = await import("../src/ai/fake.js");
+    const g = GameSession.create(p, { narrator: new FakeNarrator(), npcs: new FakeNpcService() }, 1);
+    await g.start();
+    await play(g, [...LIGHT, "este"]);
+    expect(await play(g, ["tocar derrumbe"])).toBe("ESCRITA");
+  });
+});

@@ -1,0 +1,71 @@
+[
+  {
+    "sala": "frente_trabajo",
+    "tramo": 0,
+    "textos": [
+      "El goteo del fondo marca el tiempo como un reloj de pared. A la luz de la lámpara, la capa de carbón brilla húmeda, y los cuadros que pusiste esta tarde crujen sobre tu cabeza. En el suelo quedan las colillas de la cuadrilla y la fiambrera vacía de Manolón.",
+      "Todavía huele a ellos: sudor, tabaco de picadura y la pólvora de los barrenos. El cable de la luz cuelga muerto del techo. La veta te devuelve el brillo de la llama, negra y mojada, como si respirara.",
+      "Te pesan los brazos de todo el día. Los entibos nuevos crujen, avisando, y al fondo gotea sin prisa. Alguien ha dejado la fiambrera abierta junto a un puñado de colillas, como si fuera a volver enseguida."
+    ]
+  },
+  {
+    "sala": "tunel_servicio",
+    "tramo": 0,
+    "textos": [
+      "La madera podrida del entibo cruje a cada paso. Unos raíles comidos por el óxido se pierden en la oscuridad. El túnel debería subir hacia la bocamina, pero lo tapona un derrumbe reciente, y una bajada estrecha se hunde hacia el este.",
+      "Huele a humedad y, muy débil, a cera de vela, aunque aquí no hay velas. Los raíles de las vagonetas apenas se ven bajo el polvo. Arriba, las piedras del derrumbe todavía conservan un calor que no les corresponde.",
+      "El techo es bajo y tu lámpara apenas alcanza al derrumbe que corta la subida. Pones la mano en una de las piedras y está caliente. A tus pies, los raíles oxidados siguen hacia la única bajada que queda."
+    ]
+  },
+  {
+    "sala": "hornacina",
+    "tramo": 0,
+    "textos": [
+      "Lo primero que oyes es el chisporroteo de las velas y un rezo entre dientes. Una imagen de Santa Bárbara preside el altar desde una hornacina tallada en la roca, entre velas que nadie debería haber encendido. Las paredes están cubiertas de exvotos de cera: piernas, manos, pulmones.",
+      "Huele a sebo quemado y a incienso barato. La luz de las velas tiembla sobre la Santa y sobre los exvotos que cuelgan de la roca. Debajo de los nombres de los mineros, hay inscripciones mucho más antiguas que la mina.",
+      "El altar es roca viva, gastada en el centro por generaciones de rodillas. Sobre él, la Santa mira al frente con los ojos recién pintados. Al fondo de la capilla, un pozo de bajada exhala un frío que las velas no consiguen espantar."
+    ]
+  },
+  {
+    "sala": "pozo_inundado",
+    "tramo": 0,
+    "textos": [
+      "Cada goteo resuena el doble en esta sala amplia. El suelo acaba en una laguna de agua negra y quieta, y al norte la galería se hunde en ella hasta el techo. En la orilla, alguien ha apilado huesos de mula, mondados.",
+      "El agua huele a hierro, como la sangre. Tu lámpara no consigue reflejarse en la laguna: la luz se hunde en ella. Las escaleras de mano por las que has bajado son lo único que parece hecho por hombres.",
+      "Notas el frío en las rodillas antes de verlo: la laguna ocupa casi toda la sala, negra e inmóvil. Al norte, el agua llega hasta el techo de la galería. Los huesos de mula de la orilla brillan, limpios."
+    ]
+  },
+  {
+    "sala": "galerias_viejas",
+    "tramo": 0,
+    "textos": [
+      "Las paredes son lisas como el interior de una garganta, curvas, sin una sola marca de pico. El aire pica de grisú y huele a cera fría. En un rincón, un hombre acurrucado balbucea sin parar.",
+      "Del pozo de bajada sube un silbido de gas y, debajo, algo que se parece demasiado a una respiración. Junto a la pared, una procesión de cadáveres sostiene velas apagadas, de rodillas, en fila. Nadie excavó estas galerías.",
+      "La roca bajo tus pies es lisa, demasiado lisa, y tus pasos no hacen eco. A la luz de la lámpara, las paredes brillan como si sudaran. Una fila de muertos con velas apagadas mira hacia el pozo de bajada, y en un rincón alguien balbucea."
+    ]
+  },
+  {
+    "sala": "garganta",
+    "tramo": 0,
+    "textos": [
+      "La sima no tiene fondo, o el fondo está tan lejos que da igual. Una luz verdosa sale de la propia roca, y las paredes están forradas de una membrana tibia que late. De lo hondo sube una respiración lenta y enorme.",
+      "Huele a carne tibia y a tierra recién removida. La luz verde no viene de ninguna parte y de todas. Arriba, muy arriba, una chimenea antigua y estrecha promete el monte."
+    ]
+  },
+  {
+    "sala": "garganta",
+    "tramo": 25,
+    "textos": [
+      "La respiración de lo hondo te resulta familiar, como la de alguien que duerme en el cuarto de al lado. Las paredes laten bajo su membrana tibia, a la luz verdosa de la roca. Arriba, la chimenea antigua parece más lejos de lo que está.",
+      "Te quedas mirando la sima más de lo que deberías. Las paredes, forradas de membrana, laten despacio, y la luz verde te parece casi acogedora. Huele a tierra removida y a carne tibia, y eso tampoco te molesta tanto."
+    ]
+  },
+  {
+    "sala": "garganta",
+    "tramo": 50,
+    "textos": [
+      "La sima respira, y tú respiras con ella sin querer. Las paredes no están forradas de membrana: son membrana, tibia, viva, que se tensa y se afloja. La luz verde sale de la roca como de una herida que no duele.",
+      "Esto no es una cueva: es una garganta, y estás dentro. De lo hondo sube el aliento, lento y enorme. La chimenea de arriba parece una salida para otros, no para ti."
+    ]
+  }
+]

@@ -113,16 +113,24 @@ export class GameSession {
         const room = this.pack.location(e.ref);
         let prose: string | undefined;
         const variante = hash(`${this.state.seed}:${room.id}`);
-        const transito = shuffle(room.transito, variante).slice(0, 4);
-        const job = this.ai.narrator.describeRoom({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo: this.stage(), variante, transito });
-        const stop = this.coverWait(job, transito);
-        try {
-          prose = await job;
-          if (!proseIsSafe(prose, this.pack, room.id)) prose = undefined;
-        } catch {
-          prose = undefined;
-        } finally {
-          stop();
+        // 1) Descripción compilada (sin IA en partida): la del tramo más cercano por debajo
+        const compiled = this.pack.data.descripciones
+          .filter((d) => d.sala === room.id && d.tramo <= this.stage())
+          .sort((x, y) => y.tramo - x.tramo)[0];
+        if (compiled) prose = compiled.textos[variante % compiled.textos.length];
+        // 2) Si no hay, la IA en tiempo real (con frases de tránsito si tarda)
+        if (!prose) {
+          const transito = shuffle(room.transito, variante).slice(0, 4);
+          const job = this.ai.narrator.describeRoom({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo: this.stage(), variante, transito });
+          const stop = this.coverWait(job, transito);
+          try {
+            prose = await job;
+            if (!proseIsSafe(prose, this.pack, room.id)) prose = undefined;
+          } catch {
+            prose = undefined;
+          } finally {
+            stop();
+          }
         }
         if (prose) this.state = storeRoomDescription(this.state, room.id, prose);
         const extra = this.state.salas[room.id]!.cambios.map((f) => room.cambios[f]!);
@@ -146,6 +154,8 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  // mezcla final para que semillas parecidas den variantes distintas
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
   return h >>> 0;
 }
 

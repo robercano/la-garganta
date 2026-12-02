@@ -8,6 +8,8 @@ import { evalAll, type CondContext } from "./conditions.js";
 import { ev, type GameEvent } from "./events.js";
 import { pick, roll } from "./rng.js";
 import type { Direction, GraftSlot, EquipSlot, Item } from "./schema.js";
+import type { PackData } from "./schema.js";
+type PackReaccion = PackData["reacciones"][number];
 import { GRAFT_SLOTS } from "./schema.js";
 
 export interface TurnResult {
@@ -52,7 +54,8 @@ export function apply(state: GameState, pack: Pack, cmd: Command): TurnResult {
   }
   const before = t.events.length;
   run(t, cmd);
-  const failed = t.events.length > before && t.events.slice(before).every((e) => e.tipo === "error");
+  // Lo que falla o solo obtiene una reacción del pack no gasta turno
+  const failed = t.events.length > before && t.events.slice(before).every((e) => e.tipo === "error" || e.tipo === "reaccion");
   if (!FREE_VERBS.has(cmd.verbo) && !failed) {
     t.s.turno++;
     otherTurns(t, cmd);
@@ -113,7 +116,9 @@ function run(t: Turn, cmd: Command) {
     case "cortar": return cut(t, cmd.obj);
     case "huir": return flee(t);
     case "hablar": return talk(t, cmd.obj);
-    case "rezar": case "escuchar": case "oler": case "esperar": return roomAction(t, cmd.verbo);
+    case "rezar": case "esperar": return roomAction(t, cmd.verbo);
+    case "escuchar": case "oler": return cmd.obj ? senseObject(t, cmd.verbo, cmd.obj) : roomAction(t, cmd.verbo);
+    case "romper": case "empujar": case "tocar": return tryThing(t, cmd.verbo, cmd.obj);
   }
 }
 
@@ -235,6 +240,7 @@ function take(t: Turn, ref: Ref) {
   if (carried(t.s).includes(ref.id)) return t.err("Ya lo llevas.");
   const it = t.pack.item(ref.id);
   if (it.fijo && it.al_coger) return t.err(it.al_coger);
+  if (it.fijo && react(t, "coger", ref)) return;
   if (it.fijo) return t.err(it.tipo === "escenario" ? `No merece la pena cargar con ${it.nombre}.` : `No puedes llevarte ${it.nombre}.`);
   t.roomState.objetos = t.roomState.objetos.filter((o) => o !== ref.id);
   if (it.tipo === "injerto" && it.injerta_al_coger) return doGraft(t, it.id); // te atrapa
@@ -288,9 +294,9 @@ function unequip(t: Turn, ref: Ref) {
 }
 
 function consume(t: Turn, ref: Ref) {
-  if (ref.kind !== "item") return t.err("Eso no se come ni se bebe.");
+  if (ref.kind !== "item") return react(t, "comer", ref) || t.err("Eso no se come ni se bebe.");
   const it = t.pack.item(ref.id);
-  if (it.tipo !== "consumible") return t.err("Eso no se come ni se bebe.");
+  if (it.tipo !== "consumible") return react(t, "comer", ref) || t.err("Eso no se come ni se bebe.");
   if (!hold(t, ref) || !t.s.inventario.includes(ref.id)) return t.err("No llevas eso.");
   t.s.inventario = t.s.inventario.filter((i) => i !== ref.id);
   t.say(`Das cuenta de ${it.nombre}.`);
@@ -298,11 +304,10 @@ function consume(t: Turn, ref: Ref) {
 }
 
 function use(t: Turn, ref: Ref, con?: Ref) {
-  if (ref.kind !== "item") return t.err("No ocurre nada.");
-  if (con && con.kind !== "item") return t.err("No ocurre nada.");
+  if (ref.kind !== "item" || (con && con.kind !== "item")) return react(t, "usar", ref, con) || t.err("No ocurre nada.");
   // "usar X con Y" también vale para combinar si hay receta
   if (con && findRecipe(t, [ref.id, con.id])) return combine(t, [ref, con]);
-  if (!hold(t, ref)) return t.err(`No puedes coger ${t.pack.item(ref.id).nombre}.`);
+  if (!hold(t, ref)) return react(t, "usar", ref, con) || t.err(`No puedes coger ${t.pack.item(ref.id).nombre}.`);
   const tryUses = (owner: Item, other?: string) =>
     owner.usos.findIndex((u, i) => u.con === other && !(u.una_vez && t.s.usos_hechos.includes(`${owner.id}:${i}`)) && t.ok(u.si));
   const a = t.pack.item(ref.id);
@@ -312,7 +317,7 @@ function use(t: Turn, ref: Ref, con?: Ref) {
     owner = t.pack.item(con.id);
     idx = tryUses(owner, ref.id);
   }
-  if (idx < 0) return t.err(con ? "No ocurre nada." : `No se te ocurre cómo usar ${a.nombre} aquí.`);
+  if (idx < 0) return react(t, "usar", ref, con) || t.err(con ? "No ocurre nada." : `No se te ocurre cómo usar ${a.nombre} aquí.`);
   const u = owner.usos[idx]!;
   if (u.una_vez) t.s.usos_hechos.push(`${owner.id}:${idx}`);
   t.say(u.texto);
@@ -324,7 +329,7 @@ function combine(t: Turn, refs: Ref[]) {
   const ids = refs.map((r) => r.id);
   if (refs.some((r) => r.kind !== "item")) return t.err("No parece que eso combine.");
   const r = findRecipe(t, ids);
-  if (!r) return t.err("No parece que eso combine.");
+  if (!r) return (refs.length === 2 && react(t, "usar", refs[0]!, refs[1])) || t.err("No parece que eso combine.");
   const missing = refs.find((x) => !hold(t, x) || !t.s.inventario.includes(x.id));
   if (missing) return t.err(`No puedes coger ${t.pack.item(missing.id).nombre}.`);
   for (const e of r.entradas) if (!r.conserva.includes(e)) t.s.inventario = t.s.inventario.filter((i) => i !== e);
@@ -341,8 +346,47 @@ function cut(t: Turn, ref: Ref) {
   const it = t.pack.item(ref.id);
   const fromIt = it.usos.some((u, i) => u.con === BLADE && !(u.una_vez && t.s.usos_hechos.includes(`${it.id}:${i}`)));
   const fromBlade = t.pack.item(BLADE).usos.some((u) => u.con === ref.id);
-  if (!fromIt && !fromBlade) return t.err(it.usos.some((u) => u.con === BLADE) ? "Ya no queda nada que sacar de ahí." : `No hay nada que sacar de ${it.nombre}.`);
+  if (!fromIt && !fromBlade) return react(t, "cortar", ref) || t.err(it.usos.some((u) => u.con === BLADE) ? "Ya no queda nada que sacar de ahí." : `No hay nada que sacar de ${it.nombre}.`);
   use(t, { kind: "item", id: BLADE }, ref);
+}
+
+/**
+ * Busca en el pack una reacción para algo que el jugador prueba sin que haya mecánica.
+ * Orden: la más concreta primero (sala + segundo objeto), y las escritas antes que las generadas.
+ * Solo texto: nunca cambia el estado. Devuelve true si ha respondido.
+ */
+function react(t: Turn, verbo: string, obj: Ref, con?: Ref): boolean {
+  const ok = (r: PackReaccion, a: string, b?: string) =>
+    r.verbo === verbo && r.obj === a && (r.con === undefined || r.con === b) && (!r.sala || r.sala === t.s.sala) && t.ok(r.si);
+  const candidates = t.pack.data.reacciones.filter((r) => ok(r, obj.id, con?.id) || (verbo === "usar" && con && ok(r, con.id, obj.id)));
+  if (!candidates.length) return false;
+  const score = (r: PackReaccion) => (r.origen === "escrita" ? 8 : 0) + (r.con ? 4 : 0) + (r.sala ? 2 : 0);
+  const best = candidates.sort((a, b) => score(b) - score(a))[0]!;
+  t.events.push(ev("reaccion", best.texto));
+  return true;
+}
+
+/** romper, empujar, tocar: no tienen mecánica propia; responde el pack o un texto por defecto. */
+function tryThing(t: Turn, verbo: "romper" | "empujar" | "tocar", ref: Ref) {
+  if (react(t, verbo, ref)) return;
+  const n = refName(t, ref);
+  if (verbo === "romper") return t.err(`No vas a poder romper ${n}.`);
+  if (verbo === "empujar") return t.err(`Empujas ${n}. No se mueve.`);
+  if (ref.kind === "npc" || ref.kind === "grupo") return t.err("Mejor no.");
+  t.err(`Tocas ${n}. Nada que no esperases.`);
+}
+
+/** «escuchar X» / «oler X»: la reacción del pack, o lo que el objeto tenga de oír/oler. */
+function senseObject(t: Turn, verbo: "escuchar" | "oler", ref: Ref) {
+  if (react(t, verbo, ref)) return;
+  const key = verbo === "escuchar" ? "oir" : "oler";
+  const src = ref.kind === "item" ? t.pack.item(ref.id) : ref.kind === "npc" ? t.pack.npc(ref.id) : ref.kind === "enemigo" ? t.pack.enemy(ref.id) : undefined;
+  if (src?.[key]) return t.events.push(ev("reaccion", src[key]!));
+  roomAction(t, verbo);
+}
+
+function refName(t: Turn, ref: Ref): string {
+  return ref.kind === "item" ? t.pack.item(ref.id).nombre : ref.kind === "npc" ? t.pack.npc(ref.id).nombre : ref.kind === "enemigo" ? t.pack.enemy(ref.id).nombre : t.pack.quest.grupo?.nombre ?? "eso";
 }
 
 function findRecipe(t: Turn, ids: string[]) {
@@ -389,7 +433,7 @@ function doGraft(t: Turn, id: string) {
 
 function talk(t: Turn, ref: Ref) {
   if (ref.kind === "grupo") return t.say(t.pack.quest.grupo!.desc[t.s.grupo!.estado] ?? "No contestan.");
-  if (ref.kind !== "npc") return t.err("No parece muy hablador.");
+  if (ref.kind !== "npc") return react(t, "hablar", ref) || t.err("No parece muy hablador.");
   const npc = t.pack.npc(ref.id);
   if (npc.se_niega_si.length && t.ok(npc.se_niega_si, npc.id)) return t.say(npc.texto_negativa);
   t.s.dialogo = { npc: npc.id };
@@ -452,8 +496,8 @@ function attackCmd(t: Turn, ref: Ref, con?: Ref) {
   if (con && !readyWeapon(t, ref, con)) return;
   if (t.s.vida <= 0) return;
   if (ref.kind === "grupo") return attackGroup(t);
-  if (ref.kind === "npc") return t.err("No vas a ponerle la mano encima. Todavía.");
-  if (ref.kind !== "enemigo") return t.err("Eso no tiene sentido.");
+  if (ref.kind === "npc") return react(t, "atacar", ref, con) || t.err("No vas a ponerle la mano encima. Todavía.");
+  if (ref.kind !== "enemigo") return react(t, "atacar", ref, con) || t.err("Eso no tiene sentido.");
   if (!t.s.combate) startCombat(t, ref.id);
   const e = t.pack.enemy(ref.id);
   const es = t.s.enemigos[ref.id]!;
@@ -657,7 +701,7 @@ const DEFAULT_ACTIONS = {
 const help = (s: GameState) => [
   "Comandos: norte/sur/este/oeste (n s e o), subir, bajar, entrar, salir, mirar, salidas, mapa, examinar X, coger X, dejar X,",
   "inventario (i), estado, equipar X, desequipar X, usar X [con Y], combinar X con Y, comer/beber X,",
-  `cortar X, ${graftsKnown(s) ? "injertar X, " : ""}atacar X [con Y], huir, hablar con X ("adiós" para terminar), rezar, escuchar, oler, esperar.`,
+  `cortar X, romper X, empujar X, tocar X, ${graftsKnown(s) ? "injertar X, " : ""}atacar X [con Y], huir, hablar con X ("adiós" para terminar), rezar, escuchar, oler, esperar.`,
 ].join("\n");
 
 /** Guarda la descripción que el narrador generó para una sala (una vez por partida). */

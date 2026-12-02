@@ -6,6 +6,11 @@ import recipes from "../packs/la-garganta/recipes.json";
 import locations from "../packs/la-garganta/locations.json";
 import npcs from "../packs/la-garganta/npcs.json";
 import enemies from "../packs/la-garganta/enemies.json";
+import reaccionesGeneradas from "../packs/la-garganta/reacciones.generadas.json";
+import descripciones from "../packs/la-garganta/descripciones.generadas.json";
 import { loadPack } from "../src/engine/pack.js";
 
-export const pack = loadPack({ ...meta, quest, items, recipes, locations, npcs, enemies });
+// Igual que fsPack: lo escrito a mano (reacciones.json, si existe) iría antes que lo generado
+const reacciones = reaccionesGeneradas.map((r) => ({ ...r, origen: "generada" as const }));
+
+export const pack = loadPack({ ...meta, quest, items, recipes, locations, npcs, enemies, reacciones, descripciones });
