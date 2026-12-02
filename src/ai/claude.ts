@@ -13,7 +13,17 @@ export interface ClaudeOptions {
   fetch?: typeof fetch; // inyectable para tests
   baseUrl?: string;
   timeoutMs?: number;
+  /**
+   * Pensamiento (thinking) del modelo. Los modelos 5.x piensan por defecto si no se dice nada,
+   * y lo que piensan cuenta en max_tokens y se cobra como salida. Para frases cortas
+   * (NPC, narración) no aporta: Haiku lo apaga. Sonnet 5.5 no permite apagarlo (400),
+   * así que con él se deja por defecto y se da margen de max_tokens.
+   * undefined = según el modelo.
+   */
+  thinking?: "disabled" | "default";
 }
+
+export const thinkingFor = (model: string): "disabled" | "default" => (model.startsWith("claude-haiku") ? "disabled" : "default");
 
 export class ClaudeClient implements LlmTransport {
   readonly model: string;
@@ -34,6 +44,7 @@ export class ClaudeClient implements LlmTransport {
       model: this.model,
       max_tokens: input.maxTokens,
       ...(input.temperature !== undefined ? { temperature: input.temperature } : {}),
+      ...((this.opts.thinking ?? thinkingFor(this.model)) === "disabled" ? { thinking: { type: "disabled" } } : {}),
       system,
       messages: input.messages,
     };

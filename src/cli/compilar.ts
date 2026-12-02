@@ -25,6 +25,9 @@ const onlyRoom = opt("sala");
 const model = opt("modelo") ?? "claude-sonnet-5-5"; // compilar es poco frecuente: mejor calidad
 const VARIANTES = Number(opt("variantes") ?? 3);
 const forzar = args.includes("--forzar");
+// Sonnet 5.5 piensa antes de escribir y no se puede apagar: lo que piensa cuenta en max_tokens.
+// Sin este margen, la respuesta se corta antes del texto (stop_reason: max_tokens, respuesta vacía).
+const THINKING_ROOM = 8000;
 const soloPlan = args.includes("--plan");
 
 if (!process.env.ANTHROPIC_API_KEY && !soloPlan) { console.error("Falta ANTHROPIC_API_KEY en el entorno."); process.exit(1); }
@@ -71,7 +74,7 @@ if (solo !== "descripciones") {
   for (const { sala, cubiertas } of plan.generar) {
     process.stdout.write(`Reacciones de ${sala}${cubiertas.length ? ` (ya cubiertas: ${cubiertas.length})` : ""}… `);
     const prompt = reactionsPrompt(pack, sala, cubiertas.length ? 10 : 20, cubiertas);
-    const raw = await ask(`reacciones de ${sala}`, { tipo: "evento", systemFijo: COMPILER_SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: 4000 });
+    const raw = await ask(`reacciones de ${sala}`, { tipo: "evento", systemFijo: COMPILER_SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: THINKING_ROOM + 4000 });
     if (raw === null) continue;
     let list: unknown[] = [];
     try { list = JSON.parse(raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1)); } catch { console.log("JSON inválido, se omite (se reintentará la próxima vez)"); continue; }
@@ -115,7 +118,7 @@ if (solo !== "reacciones") {
     nothing = false;
     const textos: string[] = [];
     for (let v = 0; v < VARIANTES; v++) {
-      const answer = await ask(`descripción ${room.id}/${tramo}`, { tipo: "sala", systemFijo: NARRATOR_SYSTEM, messages: [{ role: "user", content: roomPrompt({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo, variante: v * 7 + tramo, transito: [] }) }], maxTokens: 400, temperature: 1 });
+      const answer = await ask(`descripción ${room.id}/${tramo}`, { tipo: "sala", systemFijo: NARRATOR_SYSTEM, messages: [{ role: "user", content: roomPrompt({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo, variante: v * 7 + tramo, transito: [] }) }], maxTokens: THINKING_ROOM + 600, temperature: 1 });
       if (answer === null) continue;
       const text = answer.trim();
       const problems = lintWith({ descripciones: [{ sala: room.id, tramo, textos: [text] }] }, (w) => w.startsWith("descripción"));

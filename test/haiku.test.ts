@@ -39,6 +39,14 @@ describe("cliente de Claude", () => {
     expect(r.body.system[0]).toEqual({ type: "text", text: "fijo", cache_control: { type: "ephemeral" } });
     expect(r.body.system[1]).toEqual({ type: "text", text: "variable" });
     expect(JSON.stringify(r.body)).not.toContain("sk-test");
+    expect(r.body.thinking).toEqual({ type: "disabled" }); // Haiku: frases cortas, sin pensar
+  });
+
+  it("con Sonnet no apaga el pensamiento (la API lo rechaza): se deja por defecto", async () => {
+    const reqs: Req[] = [];
+    const c = new ClaudeClient({ apiKey: "k", model: "claude-sonnet-5-5", fetch: fakeFetch(() => "hola", reqs) });
+    await c.call({ tipo: "sala", systemFijo: "s", messages: [{ role: "user", content: "x" }], maxTokens: 100 });
+    expect(reqs[0]!.body.thinking).toBeUndefined();
   });
   it("registra tokens, caché y latencia; coste null mientras no haya precio", async () => {
     const log = new CostLog();
