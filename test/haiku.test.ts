@@ -55,6 +55,12 @@ describe("cliente de Claude", () => {
     await expect(c.call({ tipo: "sala", systemFijo: "s", messages: [{ role: "user", content: "x" }], maxTokens: 50 })).rejects.toThrow("529");
     expect(log.summary().errores).toBe(1);
   });
+
+  it("una respuesta sin texto dice por qué (stop_reason), para poder diagnosticarla", async () => {
+    const f = (async () => new Response(JSON.stringify({ content: [], stop_reason: "refusal", usage: { input_tokens: 10, output_tokens: 0 } }), { status: 200 })) as unknown as typeof fetch;
+    const c = new ClaudeClient({ apiKey: "k", fetch: f });
+    await expect(c.call({ tipo: "sala", systemFijo: "s", messages: [{ role: "user", content: "x" }], maxTokens: 50 })).rejects.toThrow("stop_reason: refusal");
+  });
 });
 
 describe("NPC con Claude", () => {

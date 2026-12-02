@@ -45,6 +45,14 @@ if (soloPlan) {
   }
   process.exit(0);
 }
+/** Una llamada con un reintento. Si falla dos veces, devuelve null y se sigue con lo siguiente. */
+async function ask(what: string, input: Parameters<typeof client.call>[0]): Promise<string | null> {
+  for (let i = 1; i <= 2; i++) {
+    try { return await client.call(input); }
+    catch (e) { console.log(`\n  ${what}: ${e instanceof Error ? e.message : e}${i === 1 ? " (reintento)" : " (se omite; se reintentará en la próxima compilación)"}`); }
+  }
+  return null;
+}
 const saveState = () => writeFileSync(join(dir, STATE_FILE), JSON.stringify(state, null, 2) + "\n");
 
 /** Lint de un fragmento: monta el pack con el contenido nuevo y devuelve los avisos que le afectan. */
@@ -58,11 +66,13 @@ if (solo !== "descripciones") {
   const plan = planReactions(pack, state, readJson("reacciones.generadas.json") as GenReaccion[], rooms.map((r) => r.id), forzar);
   for (const r of plan.descartadas) console.log(`  retirada (su objeto o su sala cambió): ${r.sala ?? "?"} · ${reactionKey(r)}`);
   const out: GenReaccion[] = [...plan.conservar];
+  const writeReactions = () => { writeFileSync(join(dir, "reacciones.generadas.json"), JSON.stringify(out, null, 2) + "\n"); saveState(); };
   if (!plan.generar.length) console.log("Reacciones: nada nuevo que generar.");
   for (const { sala, cubiertas } of plan.generar) {
     process.stdout.write(`Reacciones de ${sala}${cubiertas.length ? ` (ya cubiertas: ${cubiertas.length})` : ""}… `);
     const prompt = reactionsPrompt(pack, sala, cubiertas.length ? 10 : 20, cubiertas);
-    const raw = await client.call({ tipo: "evento", systemFijo: COMPILER_SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: 4000 });
+    const raw = await ask(`reacciones de ${sala}`, { tipo: "evento", systemFijo: COMPILER_SYSTEM, messages: [{ role: "user", content: prompt }], maxTokens: 4000 });
+    if (raw === null) continue;
     let list: unknown[] = [];
     try { list = JSON.parse(raw.slice(raw.indexOf("["), raw.lastIndexOf("]") + 1)); } catch { console.log("JSON inválido, se omite (se reintentará la próxima vez)"); continue; }
     const seen = new Set(out.filter((r) => r.sala === sala).map(reactionKey).concat(cubiertas));
@@ -82,16 +92,22 @@ if (solo !== "descripciones") {
     }
     state.reacciones[sala] = reactionSig(pack, sala);
     console.log(`${ok} nuevas, ${bad} descartadas`);
+    writeReactions(); // se guarda sala a sala: si algo falla después, lo hecho no se pierde
   }
   for (const id of Object.keys(state.reacciones)) if (!pack.data.locations.some((l) => l.id === id)) delete state.reacciones[id];
-  writeFileSync(join(dir, "reacciones.generadas.json"), JSON.stringify(out, null, 2) + "\n");
-  saveState();
+  writeReactions();
 }
 
 if (solo !== "reacciones") {
   const exists = (sala: string) => pack.data.locations.some((l) => l.id === sala);
   const out = (readJson("descripciones.generadas.json") as { sala: string; tramo: number }[]).filter((d) => exists(d.sala));
   let nothing = true;
+  const order = (id: string) => pack.data.locations.findIndex((l) => l.id === id);
+  const writeDescriptions = () => {
+    out.sort((a, b) => order(a.sala) - order(b.sala) || a.tramo - b.tramo);
+    writeFileSync(join(dir, "descripciones.generadas.json"), JSON.stringify(out, null, 2) + "\n");
+    saveState();
+  };
   for (const room of rooms) for (const tramo of TRAMOS) {
     const key = `${room.id}:${tramo}`, sig = descriptionSig(pack, room.id, tramo, VARIANTES);
     const current = out.findIndex((d) => d.sala === room.id && d.tramo === tramo);
@@ -99,7 +115,9 @@ if (solo !== "reacciones") {
     nothing = false;
     const textos: string[] = [];
     for (let v = 0; v < VARIANTES; v++) {
-      const text = (await client.call({ tipo: "sala", systemFijo: NARRATOR_SYSTEM, messages: [{ role: "user", content: roomPrompt({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo, variante: v * 7 + tramo, transito: [] }) }], maxTokens: 400, temperature: 1 })).trim();
+      const answer = await ask(`descripción ${room.id}/${tramo}`, { tipo: "sala", systemFijo: NARRATOR_SYSTEM, messages: [{ role: "user", content: roomPrompt({ id: room.id, nombre: room.nombre, tono: room.tono, hechos: room.hechos, tramo, variante: v * 7 + tramo, transito: [] }) }], maxTokens: 400, temperature: 1 });
+      if (answer === null) continue;
+      const text = answer.trim();
       const problems = lintWith({ descripciones: [{ sala: room.id, tramo, textos: [text] }] }, (w) => w.startsWith("descripción"));
       if (problems.length) { console.log(`  descartada ${room.id}/${tramo}: ${problems[0]}`); continue; }
       textos.push(text);
@@ -108,13 +126,12 @@ if (solo !== "reacciones") {
     if (current >= 0) out.splice(current, 1);
     out.push({ sala: room.id, tramo, textos } as { sala: string; tramo: number });
     state.descripciones[key] = sig;
+    writeDescriptions();
     console.log(`Descripciones de ${room.id}, tramo ${tramo}: ${textos.length}/${VARIANTES} (enfoques: ${ENFOQUES.length})`);
   }
   if (nothing) console.log("Descripciones: nada nuevo que generar.");
   for (const k of Object.keys(state.descripciones)) if (!exists(k.split(":")[0]!)) delete state.descripciones[k];
-  out.sort((a, b) => pack.data.locations.findIndex((l) => l.id === a.sala) - pack.data.locations.findIndex((l) => l.id === b.sala) || a.tramo - b.tramo);
-  writeFileSync(join(dir, "descripciones.generadas.json"), JSON.stringify(out, null, 2) + "\n");
-  saveState();
+  writeDescriptions();
 }
 
 const s = client.log.summary();

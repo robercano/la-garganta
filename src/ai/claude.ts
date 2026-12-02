@@ -53,7 +53,7 @@ export class ClaudeClient implements LlmTransport {
       if (!res.ok) throw new Error(`API ${res.status}: ${json?.error?.message ?? "error"}`);
       usage = { ...usage, ...json.usage };
       const text = (json.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("").trim();
-      if (!text) throw new Error("respuesta vacía");
+      if (!text) throw new Error(`respuesta vacía (stop_reason: ${json.stop_reason ?? "?"})`);
       return text;
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);

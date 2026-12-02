@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { loadPack } from "../src/engine/pack.js";
 import { readPackDir } from "../src/cli/fsPack.js";
 import { emptyState, planReactions, reactionSig, descriptionSig, reactionKey, type CompileState, type GenReaccion } from "../src/ai/compile-plan.js";
-import { reactionsPrompt } from "../src/ai/compile-prompts.js";
+import { reactionsPrompt, appearingItems } from "../src/ai/compile-prompts.js";
 
 const raw = () => structuredClone(readPackDir("packs/la-garganta")) as Record<string, any>;
 const base = loadPack(raw());
@@ -14,7 +14,8 @@ describe("compilación incremental", () => {
   it("sin compilación previa, se genera todo y se retira lo que no tiene huella", () => {
     const plan = planReactions(base, emptyState(), generated, rooms);
     expect(plan.generar.map((g) => g.sala)).toEqual(rooms);
-    expect(plan.conservar.length + plan.descartadas.length).toBe(generated.length);
+    expect(plan.conservar).toEqual([]); // sin huella no se sabe con qué se generaron: se rehacen todas
+    expect(plan.descartadas).toHaveLength(generated.length);
   });
 
   it("si nada cambió, no se llama a la IA y se conserva todo", () => {
@@ -63,5 +64,11 @@ describe("compilación incremental", () => {
     const changed = loadPack(d);
     expect(descriptionSig(changed, "pozo_inundado", 0, 3)).not.toBe(descriptionSig(base, "pozo_inundado", 0, 3));
     expect(descriptionSig(changed, "galerias_viejas", 0, 3)).toBe(descriptionSig(base, "galerias_viejas", 0, 3));
+  });
+
+  it("lo que aparece más tarde en una sala (el cuerpo del cuélebre) entra en su prompt", () => {
+    expect(appearingItems(base, "pozo_inundado")).toContain("cuerpo_cuelebre");
+    expect(reactionsPrompt(base, "pozo_inundado")).toMatch(/cuerpo_cuelebre: .*\(aparece más tarde\)/);
+    expect(appearingItems(base, "frente_trabajo")).not.toContain("cuerpo_cuelebre");
   });
 });

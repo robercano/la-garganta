@@ -13,9 +13,32 @@ Reglas que no se rompen:
 - Responde SOLO con JSON válido, sin texto alrededor.`;
 
 /** Contexto de una sala para generar reacciones: qué hay, qué se puede llevar y qué SÍ funciona ya. */
+/** Objetos que pueden aparecer en la sala más tarde (aparece:) por lo que hay en ella, en cadena. */
+export function appearingItems(pack: Pack, salaId: string): string[] {
+  const room = pack.location(salaId);
+  const found = new Set<string>();
+  const scan = (x: unknown) => { for (const m of JSON.stringify(x).matchAll(/aparece:([\w-]+)/g)) found.add(m[1]!); };
+  scan(room);
+  room.npcs.forEach((id) => scan(pack.npc(id)));
+  room.enemigos.forEach((id) => scan(pack.enemy(id)));
+  const queue = [...room.objetos, ...found], done = new Set<string>();
+  while (queue.length) {
+    const id = queue.pop()!;
+    if (done.has(id)) continue;
+    done.add(id);
+    const it = pack.data.items.find((i) => i.id === id);
+    if (!it) continue;
+    const before = new Set(found);
+    scan(it);
+    for (const f of found) if (!before.has(f)) queue.push(f);
+  }
+  return [...found].filter((id) => !room.objetos.includes(id) && pack.data.items.some((i) => i.id === id));
+}
+
 export function reactionsPrompt(pack: Pack, salaId: string, cuantas = 20, cubiertas: string[] = []): string {
   const room = pack.location(salaId);
-  const here = room.objetos.map((id) => pack.item(id));
+  const later = appearingItems(pack, salaId).map((id) => pack.item(id));
+  const here = [...room.objetos.map((id) => pack.item(id)), ...later];
   const portable = pack.data.items.filter((i) => !i.fijo && i.tipo !== "escenario");
   const npcs = room.npcs.map((id) => pack.npc(id));
   const enemies = room.enemigos.map((id) => pack.enemy(id));
@@ -30,7 +53,7 @@ export function reactionsPrompt(pack: Pack, salaId: string, cuantas = 20, cubier
     `Hechos: ${room.hechos.join("; ")}`,
     ``,
     `Lo que hay en la sala (id: nombre — descripción):`,
-    ...here.map((i) => `- ${i.id}: ${i.nombre} — ${[i.desc_base, i.examinar].filter(Boolean).join(" ")}`),
+    ...here.map((i) => `- ${i.id}: ${i.nombre}${later.includes(i) ? " (aparece más tarde)" : ""} — ${[i.desc_base, i.examinar].filter(Boolean).join(" ")}`),
     ...npcs.map((n) => `- ${n.id}: ${n.nombre} (personaje) — ${n.desc_base}`),
     ...enemies.map((e) => `- ${e.id}: ${e.nombre} (enemigo) — ${e.desc_base}`),
     ``,

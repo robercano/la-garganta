@@ -30,9 +30,12 @@ export const reactionKey = (r: { verbo: string; obj: string; con?: string }) => 
 function objectSigs(pack: Pack, salaId: string): Record<string, string> {
   const room = pack.location(salaId);
   const out: Record<string, string> = {};
-  for (const i of pack.data.items) if (room.objetos.includes(i.id) || (!i.fijo && i.tipo !== "escenario")) out[i.id] = hash(i.nombre, i.desc_base, i.examinar);
+  // Todos los objetos: una reacción puede nombrar algo que aparece más tarde o que se trae de otra sala.
+  for (const i of pack.data.items) out[i.id] = hash(i.nombre, i.desc_base, i.examinar);
   for (const id of room.npcs) { const n = pack.npc(id); out[id] = hash(n.nombre, n.desc_base); }
   for (const id of room.enemigos) { const e = pack.enemy(id); out[id] = hash(e.nombre, e.desc_base); }
+  const g = pack.data.quest.grupo;
+  if (g) out[g.id] = hash(g);
   return out;
 }
 
@@ -68,8 +71,9 @@ export function planReactions(pack: Pack, prev: CompileState, existentes: GenRea
     if (!r.sala || !exists.has(r.sala)) { descartadas.push(r); continue; }
     const now = sigs.get(r.sala);
     if (!now) { conservar.push(r); continue; } // sala no pedida: intacta
-    const before = prev.reacciones[r.sala]?.objetos ?? {};
-    const stale = forzar || [r.obj, r.con].some((id) => id && id in now.objetos && before[id] !== now.objetos[id]);
+    const before = prev.reacciones[r.sala]?.objetos;
+    // Sin huella previa (primera compilación de la sala) no se sabe con qué se generó: se rehace.
+    const stale = forzar || !before || [r.obj, r.con].some((id) => id && before[id] !== now.objetos[id]);
     (stale ? descartadas : conservar).push(r);
   }
   const escritas = pack.data.reacciones.filter((r) => r.origen === "escrita");
