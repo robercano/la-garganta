@@ -9,7 +9,7 @@ Decidido el 10 dic 2026, tras probar la capilla de Santa Bárbara: arte **dibuja
 1. **El arte se hace una vez, fuera de la partida.** Nada de generar imágenes en cada sesión: 0 € por partida y unos pocos KB por sala.
 2. **El arte lee el estado, nunca lo escribe.** Solo recibe la sala, la corrupción y los flags que necesite para dibujar.
 3. **El pack es la fuente de verdad, también para la imagen.** Lo que se dibuja con protagonismo existe en el pack (hecho de sala, `escenario` u objeto). Si el dibujo muestra algo nuevo, se añade su ficha al pack: el jugador intentará mirar lo que ve. Es la misma regla de «cada sustantivo es una promesa» de la guía de diseño.
-4. **A oscuras no se dibuja la sala, pero se nota que es a propósito.** En una sala oscura sin luz el recuadro queda negro con un grano tenue que se mueve y el rótulo «Está oscuro. No ves nada.»: un recuadro negro y quieto parece un error.
+4. **A oscuras la sala apenas se adivina.** Sin luz, se dibuja solo la forma de la roca y lo fijo, casi negro (índices 1 y 2), con una bruma lenta encima y el rótulo «Está oscuro. No ves nada.» abajo. Nada que se pueda coger, ningún personaje ni nada oculto: eso llega con la luz. Un recuadro negro y quieto parece un error.
 5. **La imagen no delata secretos.** Lo que tiene `visible_si` (la grieta que solo ve el ojo, un hueco tras un derrumbe) solo se dibuja cuando se cumple su condición. Tampoco se dibujan pistas que el texto aún no ha dado.
 6. **La caída se cuenta con la imagen, no con números.** La corrupción cambia paleta y detalles; nunca aparece una cifra en la escena.
 7. **Simple antes que bonito.** Si un efecto necesita más de unas decenas de líneas, sobra.
