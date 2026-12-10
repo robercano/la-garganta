@@ -20,6 +20,7 @@ const bar = $<HTMLDivElement>("#bar");
 const iaBtn = $<HTMLButtonElement>("#iabtn");
 const arteBtn = $<HTMLButtonElement>("#artebtn");
 const arteBox = $<HTMLDivElement>("#artebox");
+const arteOsc = $<HTMLDivElement>("#arteosc");
 const arte = crearArte($<HTMLCanvasElement>("#arte"));
 
 // La partida se guarda como foto del estado + lo que se ve en pantalla. (Antes era
@@ -75,7 +76,9 @@ function status() {
   input.placeholder = game.finished ? "escribe «reiniciar»" : game.inDialog ? "dile algo… («adiós» para terminar)" : "¿qué haces?";
   iaBtn.textContent = ia === "real" ? "IA: real" : "IA: falsa";
   iaBtn.setAttribute("aria-pressed", String(ia === "real"));
-  arte.set(vistaArte(s, pack));
+  const vista = vistaArte(s, pack);
+  arte.set(vista);
+  arteOsc.hidden = vista.luz;
 }
 
 // ───────────── Ilustración de la sala ─────────────

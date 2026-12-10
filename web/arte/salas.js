@@ -737,6 +737,8 @@ export function crearArte(canvas) {
   function paint(now, step) {
     fb.set(base);
     if (room) room.draw(now, step, level, st);
+    // A oscuras no se dibuja la sala: solo el grano de los ojos que buscan luz
+    if (st && !st.luz) for (let n = 0; n < 260; n++) { const i = (Math.random() * fb.length) | 0, y = (i / W) | 0, x = i % W, e = ((x - 160) / 170) ** 2 + ((y - 100) / 110) ** 2; if (e < 1 && Math.random() > e) fb[i] = Math.random() < .2 ? 2 : 1; }
     if (st && st.ojoOscuras) for (let i = 0; i < fb.length; i++) fb[i] = OJO_MAP[fb[i]];
     const [p32] = palette(now, step);
     for (let i = 0; i < fb.length; i++) d32[i] = p32[fb[i]];
