@@ -1,6 +1,6 @@
 # Guía de estilo de arte
 
-Cómo se dibujan y animan las salas. La referencia viva es la prueba de la capilla: [`docs/arte/hornacina.html`](arte/hornacina.html) (ábrela en el navegador). Si algo de esta guía choca con esa prueba, manda la guía y se corrige la prueba.
+Cómo se dibujan y animan las salas. La referencia viva es la galería de las seis salas: [`docs/arte/salas.html`](arte/salas.html) (ábrela en el navegador; la primera prueba, solo de la capilla, está en [`docs/arte/hornacina.html`](arte/hornacina.html)). Si algo de esta guía choca con esa prueba, manda la guía y se corrige la prueba.
 
 Decidido el 10 dic 2026, tras probar la capilla de Santa Bárbara: arte **dibujado por código**, sin imágenes ni IA de imágenes.
 
@@ -84,7 +84,9 @@ Lo que cambie en el dibujo por la corrupción tiene que estar respaldado en el p
 4. Revisa los cinco umbrales con el selector.
 5. Que la sala se lea en un móvil a 360 px de ancho.
 
-## Pendiente
+## Dónde está el código
 
-- Integrarlo en `/web`: probablemente un módulo `web/arte/` con un archivo por sala (id de sala → función de dibujo) y el motor de dibujo común sacado de la prueba.
-- Resto de salas: frente de trabajo, túnel de servicio, pozo inundado, galerías viejas y La Garganta.
+- `web/arte/salas.js`: el dibujo de las seis salas (una función `build` para la escena estática y otra `draw` para los sprites de cada fotograma) y el bucle de animación. Registro por id de sala del pack.
+- `web/arte/vista.ts`: lo único que el arte sabe del estado (sala, umbral, luz, lámpara, ojo, objetos que siguen en la sala, cuélebre, hueco, capataz, cuadrilla). Solo lee; tiene test en `test/arte.test.ts`.
+- `docs/arte/salas.html`: galería para revisar cada sala con selectores de corrupción y de estado, sin jugar. Al cambiar una sala, cámbiala también aquí.
+- El botón «img» de la web oculta la ilustración (se recuerda en el navegador).

@@ -15,6 +15,10 @@
   #bar[data-corr="25"] { background: #c98a3a; }
   #bar[data-corr="50"] { background: #9c5a3a; color: #f5e6c8; }
   #bar[data-corr="75"] { background: #6e2a2a; color: #f5e6c8; }
+  .arte { display: flex; justify-content: center; padding: 8px 12px 0; }
+  .arte[hidden] { display: none; }
+  #arte { display: block; height: min(34dvh, 400px); aspect-ratio: 16 / 10; max-width: 100%; object-fit: contain; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; border: 1px solid #3a2810; }
+  #artebtn[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   #out { flex: 1; overflow-y: auto; padding: 14px 16px 8px; font-size: 15px; line-height: 1.5; text-shadow: 0 0 6px rgba(242,176,74,.45); }
   #out p { margin: 0 0 .85em; white-space: pre-wrap; animation: in .25s ease-out; }
   #out p.me { color: var(--me); margin-top: 1.2em; text-shadow: none; }
@@ -48,11 +52,12 @@
 <body>
 <div class="crt">
   <div id="bar">…</div>
+  <div class="arte" id="artebox"><canvas id="arte" width="320" height="200" role="img" aria-label="Ilustración de la sala"></canvas></div>
   <div id="out" aria-live="polite"></div>
   <div class="keys">
     <button data-cmd="n">N</button><button data-cmd="s">S</button><button data-cmd="e">E</button><button data-cmd="o">O</button>
     <button data-cmd="subir">↑</button><button data-cmd="bajar">↓</button>
-    <button data-cmd="mirar">mirar</button><button data-cmd="i">inv</button><button data-cmd="mapa">mapa</button><button id="iabtn" aria-pressed="false">IA: falsa</button><button data-cmd="estado">estado</button>
+    <button data-cmd="mirar">mirar</button><button data-cmd="i">inv</button><button data-cmd="mapa">mapa</button><button id="iabtn" aria-pressed="false">IA: falsa</button><button id="artebtn" aria-pressed="true" aria-label="Mostrar u ocultar la ilustración">img</button><button data-cmd="estado">estado</button>
   </div>
   <div id="mapa" hidden role="dialog" aria-modal="true" aria-label="Mapa">
     <div class="mapbox">

@@ -6,15 +6,21 @@ import { FakeNarrator, FakeNpcService } from "../src/ai/fake.js";
 import { ClaudeNarrator, ClaudeNpcService } from "../src/ai/haiku.js";
 import type { GameState } from "../src/engine/state.js";
 import { getSample, SampleTransport } from "./sample.js";
+import { crearArte } from "./arte/salas.js";
+import { vistaArte } from "./arte/vista.js";
 
 const SAVE_KEY = "la-garganta:partida";
 const IA_KEY = "la-garganta:ia";
+const ARTE_KEY = "la-garganta:arte";
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const out = $<HTMLDivElement>("#out");
 const form = $<HTMLFormElement>("#form");
 const input = $<HTMLInputElement>("#cmd");
 const bar = $<HTMLDivElement>("#bar");
 const iaBtn = $<HTMLButtonElement>("#iabtn");
+const arteBtn = $<HTMLButtonElement>("#artebtn");
+const arteBox = $<HTMLDivElement>("#artebox");
+const arte = crearArte($<HTMLCanvasElement>("#arte"));
 
 // La partida se guarda como foto del estado + lo que se ve en pantalla. (Antes era
 // semilla + comandos reproducidos, pero con la IA real los diálogos no se pueden
@@ -29,6 +35,8 @@ const store = {
   clear() { try { localStorage.removeItem(SAVE_KEY); } catch { /* nada */ } },
   ia(): IaMode { try { return localStorage.getItem(IA_KEY) === "real" ? "real" : "falsa"; } catch { return "falsa"; } },
   setIa(m: IaMode) { try { localStorage.setItem(IA_KEY, m); } catch { /* nada */ } },
+  arte(): boolean { try { return localStorage.getItem(ARTE_KEY) !== "no"; } catch { return true; } },
+  setArte(on: boolean) { try { localStorage.setItem(ARTE_KEY, on ? "si" : "no"); } catch { /* nada */ } },
 };
 
 let game: GameSession;
@@ -67,7 +75,19 @@ function status() {
   input.placeholder = game.finished ? "escribe «reiniciar»" : game.inDialog ? "dile algo… («adiós» para terminar)" : "¿qué haces?";
   iaBtn.textContent = ia === "real" ? "IA: real" : "IA: falsa";
   iaBtn.setAttribute("aria-pressed", String(ia === "real"));
+  arte.set(vistaArte(s, pack));
 }
+
+// ───────────── Ilustración de la sala ─────────────
+function showArte(on: boolean) {
+  arteBox.hidden = !on;
+  arteBtn.setAttribute("aria-pressed", String(on));
+  arte.visible(on && !document.hidden);
+}
+let arteOn = store.arte();
+showArte(arteOn);
+arteBtn.addEventListener("click", () => { arteOn = !arteOn; store.setArte(arteOn); showArte(arteOn); input.focus({ preventScroll: true }); });
+document.addEventListener("visibilitychange", () => arte.visible(arteOn && !document.hidden));
 
 function fakeDeps(): SessionDeps { return { narrator: new FakeNarrator(), npcs: new FakeNpcService() }; }
 
