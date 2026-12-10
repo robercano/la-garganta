@@ -736,7 +736,12 @@ export function crearArte(canvas) {
   let room = null, st = null, key = '', running = false, last = 0, acc = 0, visible = true;
   function paint(now, step) {
     fb.set(base);
-    if (room) room.draw(now, step, level, st);
+    if (room && st.luz) room.draw(now, step, level, st);
+    // A oscuras: la forma de la sala apenas se adivina y una bruma se mueve despacio
+    if (st && !st.luz) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const m = noise(x / 26 + now / 5200, y / 12 - now / 7400) * noise(x / 11 - now / 4100, y / 6 + 5);
+      if (m > .3 + bay(x, y) * .32) { const i = y * W + x; fb[i] = fb[i] >= 2 ? 3 : 2; }
+    }
     if (st && st.ojoOscuras) for (let i = 0; i < fb.length; i++) fb[i] = OJO_MAP[fb[i]];
     const [p32] = palette(now, step);
     for (let i = 0; i < fb.length; i++) d32[i] = p32[fb[i]];
@@ -761,7 +766,12 @@ export function crearArte(canvas) {
       room = ROOMS[v.sala] || null; st = v; level = v.nivel; respira = !!(room && room.respira);
       PAL = PAL0.map((h, i) => hex(OVR[level][i] || h));
       base.fill(0);
-      if (room) room.build(level, st);
+      if (room && st.luz) room.build(level, st);
+      else if (room) {
+        // Penumbra: solo la roca y lo fijo, casi negro; nada que se pueda coger ni nadie
+        room.build(level, { ...st, luz: true, lampara: false, ojo: false, objetos: [], capataz: false, cue: 0, grupo: 'nadie' });
+        for (let i = 0; i < base.length; i++) { const c = base[i]; base[i] = c === 0 ? 0 : (c >= 4 && c <= 7) || c === 9 ? (bay(i % W, (i / W) | 0) < .5 ? 2 : 1) : 1; }
+      }
       start();
       if (reduce) paint(performance.now(), 0);
     },
