@@ -5,6 +5,7 @@ Aventura conversacional con IA (MVP). Responde y escribe en español.
 ## Antes de tocar nada
 - Arquitectura: el documento «Aventura conversacional con IA — Arquitectura MVP» (proyecto de Claude) y el README. Principios no negociables: solo el motor escribe en el estado; el pack es la fuente de verdad; texto libre solo en diálogos con NPC (≤200 caracteres, como mensaje de usuario); los NPC responden en JSON y el motor valida sus acciones.
 - Para crear o modificar un pack (`packs/*`): lee y sigue `docs/guia-de-diseno.md`.
+- Para dibujar o animar una sala (arte de `/web`): lee y sigue `docs/guia-de-arte.md`; la referencia viva es `docs/arte/hornacina.html`.
 
 ## Al terminar cualquier cambio
 ```bash
