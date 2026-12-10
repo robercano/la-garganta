@@ -26,6 +26,12 @@ npm run coste -- --ia claude            # juega todas las soluciones y mide toke
 
 Cada llamada queda registrada (tokens, caché, latencia, coste) en `logs/` (no se sube al repo). Los precios por modelo se configuran en `src/ai/cost.ts`; hasta entonces el coste sale como «sin precio» y solo se cuentan tokens. Si la API falla, el juego sigue con los textos fijos del pack. La web publicada sigue usando la IA falsa: la key nunca va al navegador; la IA real llegará a la web con el Worker.
 
+## Web publicada
+
+Cada push a `main` construye `dist/index.html` y lo publica en GitHub Pages (`.github/workflows/pages.yml`), en https://garganta.robertocano.es. Es un único fichero estático: el motor corre en el navegador con la IA falsa y el contenido compilado. Cuando exista el Worker, la web le hablará por API y el Worker tendrá que aceptar ese origen (CORS).
+
+Configuración (una sola vez): en Settings → Pages, «Source: GitHub Actions» y «Custom domain: garganta.robertocano.es»; en el DNS, un `CNAME` de `garganta` a `robercano.github.io`; después, «Enforce HTTPS».
+
 ## Compilar contenido con IA
 
 ```bash
@@ -51,7 +57,7 @@ Lee [`docs/guia-de-diseno.md`](docs/guia-de-diseno.md): reglas aprendidas jugand
 | `src/session/` | Une parser, motor e IA; lo usarán la CLI y el Durable Object |
 | `src/cli/` | Jugar y validar desde la terminal |
 | `src/worker/` | (pendiente) Cloudflare Worker + Durable Object por partida |
-| `web/` | (pendiente) Frontend de terminal retro |
+| `web/` | Frontend de terminal retro (`npm run build:web` → `dist/index.html`) |
 
 ## Mini-lenguaje del pack
 
