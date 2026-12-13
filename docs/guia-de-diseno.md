@@ -80,6 +80,31 @@ El jugador escribe lo que lee. Si una sala dice «una fiambrera vacía», alguie
 - `atacar X con Y` empuña Y si hace falta, con ese coste.
 - El daño y la vida se ajustan simulando cientos de partidas con distintas semillas (ver los tests), no a ojo. Objetivo para el primer combate: muy pocas muertes y llegar tocado.
 
+## 7b. Peligro y precaución
+
+La mina castiga al descuidado y premia al que mira, sin dados. Todo lo resuelve el motor con lo que dice el pack; la IA no interviene.
+
+- **Todo peligro se anuncia.** Cada trampa (`peligros` de la sala) tiene un objeto de decorado que la delata y que sale en «Ves:» (`listar: true`) o se nombra en los hechos. Morir sin aviso es un fallo del pack. *(Lint: `peligro-sin-indicio`.)*
+- **Mirar es gratis; la cautela cuesta un turno.** `examinar` no gasta turno. `acercarse a X`, `tantear X` o moverse «con cuidado» («bajar despacio», «cruzar lentamente») sí: un movimiento con cuidado gasta un turno más. Vale cualquier forma de decirlo; nunca hay que adivinar la frase.
+- **El descuido se paga en proporción.** Vida, caer a otra sala, corrupción. Un descuido nunca mata de un golpe con la vida llena. *(Lint: `peligro-mortal`.)* Después del primer descuido el peligro queda visto: se aprende.
+- **Peligros recurrentes.** Algunos pasos (`recurrente: true`) exigen cuidado cada vez, también a la vuelta. El texto lo recuerda al llegar, y cuando ya lo conoces el castigo baja (`descuido_conocido`). Uno o dos por trayecto, no más.
+- **El que mira encuentra.** Lo útil se esconde en rincones que solo revela `registrar X` (`al_registrar`), y la ficha del escondite lo insinúa al examinarla. *(Lint: `tesoro-sin-indicio`.)*
+- **Lo revelado sirve.** Un peligro descubierto se convierte en atajo, arma o pista, y su sala lo cuenta en `cambios`.
+
+### La luz como reloj (`quest.luz`)
+
+- La lámpara encendida dura un número de turnos (los que gastan turno). Avisa antes de apagarse (`avisos`) y al apagarse vuelve a su estado vacío.
+- **La oscuridad empeora la partida, nunca la bloquea.** A oscuras se sigue jugando: moverse a tientas por salas ya pisadas, escuchar, oler, hablar, rezar. Lo que no se puede es meterse a ciegas en una sala oscura que nunca has pisado (lo impide el motor).
+- **Siempre hay luz en el refugio.** El refugio es una sala iluminada y repone lo necesario para recargar (`quest.refugio.reponer`). *(Lint: `luz-sin-reserva`.)*
+- Los textos de recargar (recetas, avisos) no dan por hecho dónde estás: la primera vez es en el frente, pero luego será en cualquier sitio.
+- Ajusta los turnos jugando las soluciones: el precavido termina con margen y el que se entretiene tiene que volver una vez al refugio.
+
+### Morir (`quest.refugio`)
+
+- Morir no acaba la partida: devuelve al refugio con la vida llena, la luz apagada y algo de corrupción, que **nunca cruza un umbral** (eso lo hacen solo las decisiones del jugador, como injertarse).
+- Lo que se gasta (`pierde`: consumibles, materiales) se queda en tu cadáver, donde caíste. `registrar` el cadáver lo recupera. Si mueres otra vez antes, lo del cadáver anterior se pierde. Nunca se pierde lo de la ruta limpia, los injertos ni lo descubierto.
+- El cadáver se describe con la voz de la fase de corrupción (`desc_fase`): enervante al principio, frío al final. Con mucha corrupción se puede comer (`comer`): sube un poco la vida máxima, con tope, y suma corrupción que sí puede cruzar umbrales porque es una decisión.
+
 ## 8. Redacción
 
 - **Segunda persona,** sobria, con humor seco y oscuro.
@@ -141,6 +166,8 @@ Para el próximo juego, desde el primer día:
 - [ ] Las mecánicas secretas no se mencionan antes de descubrirse.
 - [ ] Mapa: niveles con nombre, posiciones y salidas coherentes.
 - [ ] Hay ruta limpia al mejor final.
+- [ ] Cada peligro tiene indicio a la vista, y ningún descuido mata con la vida llena.
+- [ ] La luz no deja puntos muertos: refugio iluminado que repone lo necesario para recargar.
 - [ ] `soluciones.json` cubre todos los finales.
 - [ ] Compilado (`npm run compilar`), revisado en el diff y sin avisos.
 - [ ] `npm run validate -- --strict` y `npm test` pasan.

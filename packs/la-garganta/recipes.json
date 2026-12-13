@@ -6,7 +6,7 @@
       "carburo"
     ],
     "salida": "lampara_cargada",
-    "texto": "A tientas, desenroscas el depósito de la lámpara y metes las piedras de carburo del bote. Ahora solo falta el agua."
+    "texto": "Desenroscas el depósito de la lámpara, aunque sea a tientas, y metes las piedras de carburo del bote. Ahora solo falta el agua."
   },
   {
     "id": "encender_lampara",
@@ -18,7 +18,7 @@
     "conserva": [
       "cantimplora"
     ],
-    "texto": "Echas un chorro de agua de la cantimplora en la lámpara, oyes el silbido del gas y rascas el chispero. La llama prende. El frente de trabajo aparece a tu alrededor, y estás solo."
+    "texto": "Echas un chorro de agua de la cantimplora en la lámpara, oyes el silbido del gas y rascas el chispero. La llama prende, y la roca vuelve a aparecer a tu alrededor. Estás solo."
   },
   {
     "id": "hacer_venda",

@@ -14,7 +14,9 @@ export interface Candidate extends Ref {
 }
 
 export type Command =
-  | { verbo: "ir"; dir: Direction }
+  | { verbo: "ir"; dir: Direction; cuidado?: boolean } // «bajar con cuidado»: cuesta un turno más y no cae en los peligros
+  | { verbo: "acercarse" | "registrar"; obj: Ref } // acercarse con cautela a un indicio; registrar a fondo
+  | { verbo: "cruzar"; obj: Ref; cuidado?: boolean } // «cruzar despacio el paso estrecho»: la salida que guarda ese peligro
   | { verbo: "mirar" }
   | { verbo: "inventario" }
   | { verbo: "mapa" }
@@ -65,7 +67,10 @@ const VERBS: Record<string, string> = {
   escuchar: "escuchar", escucha: "escuchar", oir: "escuchar", oye: "escuchar",
   romper: "romper", rompe: "romper", partir: "romper", parte: "romper", quebrar: "romper", destrozar: "romper", destroza: "romper",
   empujar: "empujar", empuja: "empujar", mover: "empujar", mueve: "empujar", apartar: "empujar", aparta: "empujar", levantar: "empujar", levanta: "empujar",
-  tocar: "tocar", toca: "tocar", palpar: "tocar", palpa: "tocar", acariciar: "tocar", acaricia: "tocar", tantear: "tocar", tantea: "tocar",
+  tocar: "tocar", toca: "tocar", palpar: "tocar", palpa: "tocar", acariciar: "tocar", acaricia: "tocar",
+  acercarse: "acercarse", acercate: "acercarse", acercarme: "acercarse", acercar: "acercarse", aproximarse: "acercarse", aproximate: "acercarse", arrimarse: "acercarse", arrimate: "acercarse", tantear: "acercarse", tantea: "acercarse",
+  registrar: "registrar", registra: "registrar", rebuscar: "registrar", rebusca: "registrar", cachear: "registrar", cachea: "registrar", hurgar: "registrar", hurga: "registrar", buscar: "registrar", busca: "registrar",
+  cruzar: "cruzar", cruza: "cruzar", atravesar: "cruzar", atraviesa: "cruzar", pasar: "cruzar", pasa: "cruzar",
   oler: "oler", huele: "oler", olfatear: "oler", olfatea: "oler", olisquear: "oler", olisquea: "oler",
   esperar: "esperar", espera: "esperar", z: "esperar",
   huir: "huir", huye: "huir", escapar: "huir", escapa: "huir",
@@ -79,8 +84,18 @@ const FILLER = new Set(["a", "al", "hacia", "por", "con", "en", "de", "mi", "tu"
  * reconoce como decorado en vez de decir «No sé a qué te refieres».
  */
 export function parse(input: string, scope: Candidate[], catalog: Candidate[] = [], ambient = ""): ParseResult {
+  const r = parseWords(input, scope, catalog, ambient);
+  if (!r.ok || !CAREFUL.test(` ${normalize(input)} `)) return r;
+  // «con cuidado», «despacio»…: cuenta la intención, no la frase exacta (guía §7b)
+  if (r.cmd.verbo === "ir" || r.cmd.verbo === "cruzar") return { ok: true, cmd: { ...r.cmd, cuidado: true } };
+  return r;
+}
+
+const CAREFUL = / (con (mucho |mas |todo )?cuidado|con cautela|con tiento|con sigilo|(muy |mas )?despacio|lentamente|poco a poco|sigilosamente|cautelosamente|agachad[oa]s?|tanteando|a gatas|de puntillas|pegad[oa] a (pared|roca)) /;
+
+function parseWords(input: string, scope: Candidate[], catalog: Candidate[], ambient: string): ParseResult {
   env = { ambient, verbo: "" };
-  const words = normalize(input).split(" ").filter(Boolean);
+  const words = normalize(` ${normalize(input)} `.replace(CAREFUL, " ").replace(CAREFUL, " ")).split(" ").filter(Boolean);
   if (!words.length) return { ok: false, texto: "¿Perdón?" };
   const [w0, ...rest] = words as [string, ...string[]];
 
@@ -109,6 +124,8 @@ export function parse(input: string, scope: Candidate[], catalog: Candidate[] = 
     }
     case "romper": case "empujar": case "tocar":
       return one(verb, cutAt(rest, "con"), scope, catalog);
+    case "acercarse": case "registrar": case "cruzar":
+      return one(verb, rest.filter((w) => w !== "me" && w !== "se"), scope, catalog);
     case "tomar": {
       const r = resolve(rest, scope, catalog, "¿Qué quieres tomar?");
       if (!r.ok) return r;
@@ -166,6 +183,12 @@ const strip = (c: Candidate): Ref => ({ kind: c.kind, id: c.id });
 function resolve(words: string[], scope: Candidate[], catalog: Candidate[], ask: string): { ok: true; ref: Resolved } | { ok: false; texto: string } {
   const phrase = words.filter((w) => !FILLER.has(w)).join(" ");
   if (!phrase) return { ok: false, texto: ask };
+  // Un alias que incluye palabras de relleno manda tal cual («mi cuerpo» frente al «cuerpo» del cuélebre)
+  const whole = words.join(" ");
+  if (whole !== phrase) {
+    const exact = scope.filter((c) => c.alias.some((x) => normalize(x) === whole));
+    if (exact.length === 1) return { ok: true, ref: exact[0]! };
+  }
   const matches = match(phrase, scope);
   if (matches.length === 1) return { ok: true, ref: matches[0]! };
   if (matches.length > 1) {

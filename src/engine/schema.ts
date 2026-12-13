@@ -38,6 +38,10 @@ export const ItemSchema = z.object({
   // fase de corrupción (quest.voz_injerto). texto_injerto_fase sustituye el conjunto en una fase concreta.
   injerto_nucleo: z.string().optional(),
   texto_injerto_fase: z.record(z.string().regex(/^\d+$/), z.string()).default({}),
+  // Descripción según la fase de corrupción (claves = fases de quest.voz_injerto); sustituye a desc_base
+  desc_fase: z.record(z.string().regex(/^\d+$/), z.string()).default({}),
+  // «registrar X»: lo que encuentra quien busca a fondo (tesoros). Una sola vez.
+  al_registrar: z.object({ si: Conds, texto: z.string(), efectos: Effects }).optional(),
   efectos_consumir: Effects, // consumibles
   usos: z.array(Uso).default([]),
   desc_base: z.string(),
@@ -82,6 +86,24 @@ const AccionSala = z.object({
 
 const Sentido = z.enum(["oir", "oler"]);
 
+// Un peligro anunciado (guía §7b): una salida que castiga al que pasa sin cuidado.
+// Lo delata un objeto de la sala (el indicio); acercarse a él o pasar con cuidado lo revela.
+// Saberlo queda en el flag «peligro_<id>», que también sirve para los «cambios» de la sala.
+const Peligro = z.object({
+  id: Id,
+  salida: z.enum(DIRECTIONS),
+  objeto: Id, // el indicio: se puede examinar, «acercarse a» o «cruzar»
+  si: Conds, // cuándo está activo
+  recurrente: z.boolean().default(false), // exige cuidado cada vez, no solo la primera
+  cautela: z.string(), // al acercarse o pasar con cuidado sin conocerlo: lo revela
+  efectos_cautela: Effects,
+  cruce: z.string().optional(), // recurrentes: al pasar con cuidado cuando ya lo conoces
+  descuido: z.string(), // al pasar sin cuidado sin conocerlo
+  efectos_descuido: Effects,
+  descuido_conocido: z.string().optional(), // recurrentes: al pasar sin cuidado conociéndolo
+  efectos_descuido_conocido: Effects,
+});
+
 const Disparador = z.object({
   id: Id,
   si: Conds,
@@ -112,6 +134,7 @@ export const LocationSchema = z.object({
   // Percepciones que dependen del estado (p. ej. con la lengua injertada se entiende a las paredes)
   percepciones: z.array(z.object({ sentido: Sentido, si: z.array(Cond).min(1), texto: z.string() })).default([]),
   al_entrar: z.array(Disparador).default([]), // se disparan una sola vez
+  peligros: z.array(Peligro).default([]),
   cambios: z.record(Id, z.string()).default({}), // flag -> frase que se añade a la descripción
   tags: z.array(z.string()).default([]),
   lint_ignorar: z.array(z.string()).default([]),
@@ -205,6 +228,28 @@ export const QuestSchema = z.object({
   voz_injerto: z.array(z.object({ desde: z.number().int().min(0).max(100), antes: z.string(), despues: z.string() })).default([]),
   // Percepciones globales que dependen del estado (p. ej. voces en las paredes con corrupción alta)
   ambiente: z.array(z.object({ sentido: Sentido, si: z.array(Cond).min(1), texto: z.string() })).default([]),
+  // La luz como reloj (guía §7b): el objeto encendido dura unos turnos y vuelve a su estado apagado.
+  luz: z
+    .object({
+      objeto: Id,
+      apagada: Id,
+      turnos: z.number().int().positive(),
+      avisos: z.array(z.object({ quedan: z.number().int().positive(), texto: z.string() })).default([]),
+      texto_apagada: z.string(),
+    })
+    .optional(),
+  // Morir no acaba la partida: devuelve al refugio (guía §7b).
+  refugio: z
+    .object({
+      sala: Id,
+      texto: z.string(), // al despertar en el refugio
+      corrupcion: z.number().int().min(0).default(5), // nunca cruza un umbral
+      cadaver: Id, // objeto que queda donde caíste, con lo que se pierde
+      pierde: z.array(z.enum(["herramienta", "arma", "consumible", "injerto", "pista", "material", "reliquia", "escenario"])).default(["consumible", "material"]),
+      reponer: z.array(Id).default([]), // aparece en el refugio si no está en ningún sitio (p. ej. carburo)
+      comer: z.object({ si: z.array(Cond).min(1), vida_max: z.number().int().positive(), tope: z.number().int().positive(), corrupcion: z.number().int().min(0), texto: z.string(), negativa: z.string() }).optional(),
+    })
+    .optional(),
   finales: z.array(z.object({ id: Id, tipo: z.enum(["victoria", "derrota", "neutral"]), si: z.array(Cond).min(1), texto: z.string() })).min(1),
 });
 
