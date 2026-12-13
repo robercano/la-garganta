@@ -523,7 +523,14 @@
     "tipo": "escenario",
     "fijo": true,
     "desc_base": "Piernas, manos y pulmones de cera, ofrendas por accidentes y silicosis. Entre ellos hay otros que no reconoces: órganos con demasiados lóbulos, un ojo sin pupila.",
-    "al_coger": "Alargas la mano y la retiras a medio camino. Lo que se le ofrece a la Santa no se toca: trae mal fario, decía tu madre. Y algo te dice que el fario de estos exvotos sería peor que ninguno."
+    "al_coger": "Alargas la mano y la retiras a medio camino. Lo que se le ofrece a la Santa no se toca: trae mal fario, decía tu madre. Y algo te dice que el fario de estos exvotos sería peor que ninguno.",
+    "examinar": "Tras las piernas de cera asoma la esquina de un papel de estraza, metido ahí a propósito.",
+    "al_registrar": {
+      "texto": "Metes la mano detrás de los exvotos, con cuidado de no rozar ninguno. Sacas un paquete de papel de estraza: la merienda de alguien que pensaba volver, un trozo de pan y medio chorizo. La dejas sobre el altar.",
+      "efectos": [
+        "aparece:merienda"
+      ]
+    }
   },
   {
     "id": "inscripciones",
@@ -772,5 +779,146 @@
     "desc_base": "Un hueco excavado a mano detrás del derrumbe, con un altar diminuto. Alguien lo tapió a propósito hace mucho.",
     "examinar": "En el fondo, rayada en la roca, una Santa Bárbara tosca, con la torre en la mano. Alguien le tachó la cara. Debajo, en letras torcidas: «QUE NO LA DESPIERTEN».",
     "al_coger": "Es un hueco en la roca. No hay nada que llevarse salvo lo que tenga dentro."
+  },
+  {
+    "id": "tu_cuerpo",
+    "nombre": "tu propio cuerpo",
+    "alias": [
+      "cuerpo",
+      "cadaver",
+      "cadáver",
+      "mi cuerpo",
+      "mi cadaver",
+      "mi cadáver",
+      "tu cuerpo",
+      "tu cadaver",
+      "muerto"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "desc_base": "Tu cuerpo, tirado donde caíste.",
+    "desc_fase": {
+      "0": "Eres tú. Tienes la boca abierta como si siguieras gritando y los ojos fijos en algo que ya no está. La camisa es tuya, el remiendo del codo lo cosió tu madre. Te tiemblan las piernas y tienes que apoyarte en la pared para no caer a su lado.",
+      "25": "Es tu cara. Durante un segundo no lo es, es la de un minero cualquiera, y eso te da más miedo que lo otro. Luego vuelve a ser la tuya.",
+      "75": "Un cuerpo más en la galería. Todavía está tibio. Huele a comida."
+    },
+    "al_coger": "Pesa como un saco de carbón mojado, y es tuyo. No vas a cargar contigo mismo."
+  },
+  {
+    "id": "rocas_sueltas",
+    "nombre": "unas rocas sueltas",
+    "alias": [
+      "rocas",
+      "roca",
+      "rocas sueltas",
+      "pizarra",
+      "lajas",
+      "camino",
+      "camino de bajada",
+      "bajada"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "visible_si": [
+      "!flag:peligro_rocas"
+    ],
+    "desc_base": "Lajas de pizarra sueltas junto a la bajada estrecha, tapando su orilla. A la vista parecen firmes. Debajo, algo suena a hueco."
+  },
+  {
+    "id": "agujero",
+    "nombre": "un agujero al vacío",
+    "alias": [
+      "agujero",
+      "hueco",
+      "vacio",
+      "vacío",
+      "sima"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "visible_si": [
+      "flag:peligro_rocas"
+    ],
+    "desc_base": "Donde estaban las rocas se abre un agujero negro que se traga la luz. Tiras una piedrecita y no la oyes llegar. La bajada lo rodea, pegada a la pared."
+  },
+  {
+    "id": "escalera_pozo",
+    "nombre": "la escalera de mano",
+    "alias": [
+      "escalera",
+      "escalera de mano",
+      "peldaños",
+      "peldaño",
+      "peldanos",
+      "peldano",
+      "escalerilla"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "desc_base": "Una escalera de mano baja por el pozo del fondo hacia el agua. Tiene los peldaños negros de humedad, y alguno está combado."
+  },
+  {
+    "id": "paso_estrecho",
+    "nombre": "el paso estrecho",
+    "alias": [
+      "paso",
+      "paso estrecho",
+      "cornisa",
+      "borde"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "desc_base": "Para llegar al pozo de bajada hay que pasar por una cornisa de una cuarta, pegada a la pared, con el vacío al lado. La roca brilla húmeda de gas."
+  },
+  {
+    "id": "merienda",
+    "nombre": "la merienda de alguien",
+    "alias": [
+      "merienda",
+      "pan",
+      "chorizo",
+      "paquete",
+      "papel",
+      "papel de estraza"
+    ],
+    "tipo": "consumible",
+    "efectos_consumir": [
+      "vida+4"
+    ],
+    "desc_base": "Pan y medio chorizo envueltos en papel de estraza. Alguien los guardó para la vuelta."
+  },
+  {
+    "id": "cuerpo_capataz",
+    "nombre": "el cuerpo del capataz",
+    "alias": [
+      "capataz",
+      "baldomero",
+      "cuerpo del capataz",
+      "cadaver del capataz",
+      "cadáver del capataz"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "visible_si": [
+      "flag:capataz_bajo"
+    ],
+    "desc_base": "Baldomero está boca abajo en la orilla, con la cara en el agua negra. Bajó a buscarlos. No llegó.",
+    "examinar": "Aprieta algo en el puño, contra el pecho.",
+    "al_registrar": {
+      "si": [
+        "!tiene:medalla_santina"
+      ],
+      "texto": "Le abres el puño dedo a dedo. Dentro está la medalla de la Santina, todavía caliente. La dejas en la piedra, a su lado, sin saber muy bien por qué.",
+      "efectos": [
+        "aparece:medalla_santina"
+      ]
+    },
+    "al_coger": "Pesa como un muerto. Lo es."
   }
 ]

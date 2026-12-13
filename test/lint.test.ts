@@ -95,4 +95,31 @@ describe("lint de diseño", () => {
     l.lint_ignorar = ["sentido-sin-etiqueta"];
     expect(rules(r)).toEqual([]);
   });
+  it("peligro sin indicio a la vista", () => {
+    const r = raw();
+    const rocas = r.items.find((i: any) => i.id === "rocas_sueltas");
+    rocas.listar = false;
+    rocas.alias = ["rocas", "lajas"]; // «bajada» sí sale en los hechos del túnel
+    expect(rules(r)).toContain("peligro-sin-indicio");
+  });
+  it("un descuido que mata con la vida llena", () => {
+    const r = raw();
+    r.locations.find((l: any) => l.id === "tunel_servicio").peligros[0].efectos_descuido = ["vida-12"];
+    expect(rules(r)).toContain("peligro-mortal");
+  });
+  it("tesoro sin indicio", () => {
+    const r = raw();
+    delete r.items.find((i: any) => i.id === "exvotos").examinar;
+    expect(rules(r)).toContain("tesoro-sin-indicio");
+  });
+  it("luz que se agota sin refugio que la reponga", () => {
+    const r = raw();
+    r.quest.refugio.reponer = [];
+    expect(rules(r)).toContain("luz-sin-reserva");
+  });
+  it("un NPC que puede irse no queda escrito en la sala", () => {
+    const r = raw();
+    r.locations.find((l: any) => l.id === "hornacina").hechos.push("el capataz Baldomero reza de rodillas");
+    expect(rules(r)).toContain("npc-escrito-en-sala");
+  });
 });

@@ -41,10 +41,14 @@ export interface GameState {
   enemigos: Record<string, { vida: number; vivo: boolean }>;
   grupo?: { estado: string; visto: boolean };
   usos_hechos: string[];
-  combate?: { enemigo: string };
+  combate?: { enemigo: string; patron?: string }; // patron: la señal que acaba de hacer el enemigo
   dialogo?: { npc: string };
   final?: string;
   turno: number;
+  luz?: number; // turnos que le quedan a la luz encendida (quest.luz)
+  cadaver?: { sala: string; objetos: string[]; visto: boolean; comido: boolean }; // donde caíste la última vez
+  muertes?: number;
+  vida_extra?: number; // vida máxima ganada (comiendo del cadáver)
   seed: number;
   rng: number; // estado interno del generador; avanza con cada tirada
 }

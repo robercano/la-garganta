@@ -156,6 +156,41 @@
       "despues": "Encaja mejor que lo que había antes. Siempre fue suyo el sitio; tú solo se lo guardabas."
     }
   ],
+  "luz": {
+    "objeto": "lampara_encendida",
+    "apagada": "lampara_vacia",
+    "turnos": 30,
+    "avisos": [
+      {
+        "quedan": 10,
+        "texto": "La llama de la lámpara tiembla y se encoge. Le queda poco carburo."
+      },
+      {
+        "quedan": 3,
+        "texto": "La llama se vuelve azul y chisporrotea. Está a punto de apagarse."
+      }
+    ],
+    "texto_apagada": "La lámpara escupe un último silbido y se apaga: se ha acabado el carburo. Hay un bote de la compañía en la capilla de la Santa, si llegas a tientas."
+  },
+  "refugio": {
+    "sala": "hornacina",
+    "texto": "Abres los ojos ante la Santa. Estás tendido en el suelo de la capilla, entero, con la lámpara fría en la mano. Nadie te ha traído. O sí: algo de abajo te ha devuelto, y quiere que vuelvas.",
+    "corrupcion": 5,
+    "cadaver": "tu_cuerpo",
+    "reponer": [
+      "carburo"
+    ],
+    "comer": {
+      "si": [
+        "corrupcion>=75"
+      ],
+      "vida_max": 2,
+      "tope": 6,
+      "corrupcion": 3,
+      "texto": "Te arrodillas junto a tu cuerpo y comes. Está tibio y sabe a ti. Cuando acabas, te sientes más ancho por dentro, más difícil de romper.",
+      "negativa": "Se te llena la boca de saliva amarga solo de pensarlo. No."
+    }
+  },
   "finales": [
     {
       "id": "fusion",

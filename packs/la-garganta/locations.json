@@ -79,7 +79,9 @@
       "cuerda",
       "trapo",
       "railes",
-      "derrumbe_tunel"
+      "derrumbe_tunel",
+      "rocas_sueltas",
+      "agujero"
     ],
     "salidas": {
       "oeste": {
@@ -107,7 +109,8 @@
       }
     ],
     "cambios": {
-      "pista_lampara": "La lámpara de Xuan sigue ahí tirada, y ahora sabes de quién es."
+      "pista_lampara": "La lámpara de Xuan sigue ahí tirada, y ahora sabes de quién es.",
+      "peligro_rocas": "Junto a la bajada se abre un agujero al vacío, donde antes había rocas sueltas."
     },
     "mapa": {
       "nivel": 1,
@@ -129,6 +132,18 @@
       "El techo baja y tienes que agachar la cabeza.",
       "Notas en la cara una corriente de aire caliente que no debería estar ahí.",
       "Tu propia sombra se alarga por delante de ti, torcida."
+    ],
+    "peligros": [
+      {
+        "id": "rocas",
+        "salida": "bajar",
+        "objeto": "rocas_sueltas",
+        "cautela": "Te acercas despacio, tanteando con la bota antes de cargar el peso. Las rocas se mueven, se desprenden y caen sin hacer ruido. Donde estaban se abre un agujero al vacío; tiras una piedrecita y no la oyes llegar. La bajada sigue por la izquierda, pegada a la pared.",
+        "descuido": "Bajas sin mirar dónde pisas. Las rocas sueltas ceden bajo tus botas y caes rodando por la pendiente, golpeándote con todo. Al pasar ves, de reojo, un agujero negro donde estaban las rocas.",
+        "efectos_descuido": [
+          "vida-3"
+        ]
+      }
     ]
   },
   {
@@ -141,7 +156,7 @@
       "las paredes están cubiertas de exvotos: piernas, manos y pulmones de cera",
       "algunas inscripciones en la roca son mucho más antiguas que la mina",
       "un pozo de bajada se abre al fondo",
-      "[oir] las velas chisporrotean y el capataz reza entre dientes",
+      "[oir] las velas chisporrotean",
       "[oler] huele a sebo quemado y a incienso barato"
     ],
     "desc_base": "Una capilla excavada en la roca, como las que hay en todos los pozos. Santa Bárbara preside el altar desde su hornacina entre velas encendidas. Las paredes están llenas de exvotos de cera: piernas, manos, pulmones. Algunos no tienen forma de nada humano.",
@@ -152,7 +167,8 @@
       "velas",
       "exvotos",
       "inscripciones",
-      "altar"
+      "altar",
+      "escalera_pozo"
     ],
     "npcs": [
       "capataz"
@@ -210,6 +226,22 @@
       "Al fondo ves la luz de una llama que parpadea.",
       "Te llega un murmullo de origen humano, bajo y constante.",
       "Huele a sebo quemado antes de que veas nada."
+    ],
+    "cambios": {
+      "peligro_peldano": "A la escalera del pozo le falta un peldaño.",
+      "capataz_bajo": "El sitio del capataz ante la Santa está vacío: solo queda la marca de sus rodillas en el polvo."
+    },
+    "peligros": [
+      {
+        "id": "peldano",
+        "salida": "bajar",
+        "objeto": "escalera_pozo",
+        "cautela": "Bajas despacio, probando cada peldaño antes de cargar el peso. El cuarto cruje y se parte bajo la punta de la bota; te sujetas con las dos manos y lo saltas. Ya sabes cuál es.",
+        "descuido": "Bajas deprisa por la escalera. El cuarto peldaño se parte con un chasquido y caes el resto del pozo de espaldas, contra la piedra de la orilla.",
+        "efectos_descuido": [
+          "vida-2"
+        ]
+      }
     ]
   },
   {
@@ -243,11 +275,13 @@
       }
     },
     "cambios": {
-      "cuelebre_muerto": "El cuerpo del cuélebre flota en la laguna, enorme, panza arriba."
+      "cuelebre_muerto": "El cuerpo del cuélebre flota en la laguna, enorme, panza arriba.",
+      "capataz_bajo": "En la orilla hay alguien boca abajo que antes no estaba."
     },
     "objetos": [
       "laguna",
-      "huesos_mula"
+      "huesos_mula",
+      "cuerpo_capataz"
     ],
     "mapa": {
       "nivel": 3,
@@ -298,7 +332,8 @@
       "paredes_lisas",
       "procesion",
       "pozo_gas",
-      "hornacina_antigua"
+      "hornacina_antigua",
+      "paso_estrecho"
     ],
     "npcs": [
       "superviviente"
@@ -356,6 +391,24 @@
       "La roca bajo tus pies se vuelve lisa, demasiado lisa.",
       "Tus pasos no hacen eco: la galería se los traga.",
       "A la luz de la lámpara, las paredes brillan como si sudaran."
+    ],
+    "peligros": [
+      {
+        "id": "paso",
+        "salida": "bajar",
+        "objeto": "paso_estrecho",
+        "recurrente": true,
+        "cautela": "Te pegas a la pared y avanzas de lado, palmo a palmo. A mitad, el pie resbala en la roca húmeda; te quedas quieto hasta que deja de temblarte la pierna, y pasas. Esta cornisa no perdona al que va deprisa.",
+        "cruce": "Te pegas a la pared y pasas la cornisa de lado, palmo a palmo, como la otra vez. El vacío te respira en la nuca.",
+        "descuido": "Vas deprisa por la cornisa. El pie resbala en la roca húmeda y caes de costado contra el borde; te agarras de milagro y pasas como puedes, con las costillas ardiendo.",
+        "efectos_descuido": [
+          "vida-4"
+        ],
+        "descuido_conocido": "Otra vez deprisa, y otra vez resbalas. Te agarras al borde con las uñas y te arrastras al otro lado. Lo sabías.",
+        "efectos_descuido_conocido": [
+          "vida-2"
+        ]
+      }
     ]
   },
   {

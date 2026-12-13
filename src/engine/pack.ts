@@ -120,6 +120,12 @@ function crossCheck(d: PackData): string[] {
     for (const a of l.acciones) check(`sala ${l.id} acción ${a.verbo}`, [...a.si, ...a.efectos]);
     for (const pc of l.percepciones) check(`sala ${l.id} percepción`, pc.si);
     for (const t of l.al_entrar) check(`sala ${l.id} disparador ${t.id}`, [...t.si, ...t.efectos]);
+    for (const pg of l.peligros) {
+      const w = `sala ${l.id} peligro ${pg.id}`;
+      if (!l.salidas[pg.salida]) p.push(`${w}: la sala no tiene salida «${pg.salida}»`);
+      if (!l.objetos.includes(pg.objeto)) p.push(`${w}: el objeto «${pg.objeto}» que lo delata no está en la sala`);
+      check(w, [...pg.si, ...pg.efectos_cautela, ...pg.efectos_descuido, ...pg.efectos_descuido_conocido]);
+    }
   }
   for (const n of d.npcs) {
     for (const s of n.sabe) check(`npc ${n.id} sabe`, s.si);
@@ -128,6 +134,7 @@ function crossCheck(d: PackData): string[] {
       check(`npc ${n.id} acción ${a.id}`, a.si);
     }
     check(`npc ${n.id} se_niega_si`, n.se_niega_si);
+    for (const r of n.rutina) check(`npc ${n.id} rutina`, [...r.si, ...r.efectos]);
   }
   for (const e of d.enemies) {
     for (const b of e.botin) ref(`enemigo ${e.id} botín`, items, b);
@@ -144,6 +151,17 @@ function crossCheck(d: PackData): string[] {
     check("quest.grupo.atacar", q.grupo.atacar.efectos);
   }
   for (const f of q.finales) check(`final ${f.id}`, f.si);
+  if (q.luz) for (const id of [q.luz.objeto, q.luz.apagada]) ref("quest.luz", items, id);
+  if (q.refugio) {
+    ref("quest.refugio", rooms, q.refugio.sala);
+    ref("quest.refugio", items, q.refugio.cadaver);
+    for (const id of q.refugio.reponer) ref("quest.refugio.reponer", items, id);
+    if (q.refugio.comer) check("quest.refugio.comer", q.refugio.comer.si);
+  }
+  for (const it of d.items) {
+    for (const k of Object.keys(it.desc_fase)) if (!q.voz_injerto.some((f) => String(f.desde) === k)) p.push(`objeto ${it.id}: desc_fase «${k}» no es ninguna fase de quest.voz_injerto`);
+    if (it.al_registrar) check(`objeto ${it.id} al_registrar`, [...it.al_registrar.si, ...it.al_registrar.efectos]);
+  }
   for (const it of d.items) for (const k of Object.keys(it.texto_injerto_fase)) {
     if (!q.voz_injerto.some((f) => String(f.desde) === k)) p.push(`objeto ${it.id}: texto_injerto_fase «${k}» no es ninguna fase de quest.voz_injerto`);
   }

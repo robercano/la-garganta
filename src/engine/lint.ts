@@ -143,6 +143,38 @@ export function lintPack(pack: Pack): LintWarning[] {
     const nuc = headNoun(pack.item(b).nombre);
     if (nuc && !normalize(e.muerte).split(" ").some((w) => w === nuc || w === `${nuc}s`)) add("aparece-sin-nombre", `enemigo ${e.id}`, `suelta «${pack.item(b).nombre}», pero su texto de muerte no dice «${nuc}»`);
   }
+  // 15. Un NPC que se va no puede quedar escrito en su sala: la descripción se guarda una vez por partida (guía §7b)
+  for (const n of d.npcs) if (n.rutina.some((r) => r.se_va)) {
+    const room = d.locations.find((l) => l.npcs.includes(n.id));
+    if (!room) continue;
+    const words = (txt: string) => normalize(txt).split(" ");
+    const named = (txt: string) => mentions(words(txt), n);
+    for (const h of room.hechos) if (named(h)) add("npc-escrito-en-sala", `sala ${room.id}`, `el hecho «${h}» nombra a ${n.nombre}, que puede irse: pásalo a su «oir»/«oler» o a su desc_base`, room.lint_ignorar);
+    for (const dsc of d.descripciones) if (dsc.sala === room.id) for (const [i, txt] of dsc.textos.entries()) if (named(txt)) add("npc-escrito-en-sala", `descripción ${dsc.sala} #${i}`, `nombra a ${n.nombre}, que puede irse`);
+  }
+
+  // 14. Peligro y precaución (guía §7b)
+  for (const l of d.locations) for (const pg of l.peligros) {
+    const where = `sala ${l.id} peligro ${pg.id}`;
+    if (!pack.hasItem(pg.objeto)) continue;
+    const it = pack.item(pg.objeto);
+    const hechos = normalize(l.hechos.join(" ")).split(" ");
+    if (!it.listar && !mentions(hechos, it)) add("peligro-sin-indicio", where, `«${it.nombre}» lo delata, pero ni sale en «Ves:» (listar: true) ni lo nombran los hechos: el jugador no lo verá venir`, l.lint_ignorar);
+    for (const ef of [...pg.efectos_descuido, ...pg.efectos_descuido_conocido]) {
+      const m = ef.match(/^vida-(\d+)$/);
+      if (m && Number(m[1]) >= d.quest.inicio.vida) add("peligro-mortal", where, `«${ef}» mata de un golpe con la vida llena: un descuido castiga, no remata`, l.lint_ignorar);
+    }
+  }
+  for (const it of d.items) if (it.al_registrar && !it.examinar) add("tesoro-sin-indicio", `objeto ${it.id}`, `esconde algo al registrarlo, pero no tiene «examinar» que lo insinúe`, it.lint_ignorar);
+  if (d.quest.luz) {
+    const R = d.quest.refugio;
+    if (!R) add("luz-sin-reserva", "quest.luz", "la luz se agota pero no hay refugio: puede quedarse la partida sin salida");
+    else {
+      if (d.locations.find((l) => l.id === R.sala)?.oscura) add("luz-sin-reserva", "quest.refugio", `el refugio ${R.sala} está a oscuras: tiene que haber luz siempre`);
+      if (!R.reponer.length) add("luz-sin-reserva", "quest.refugio", "el refugio no repone nada: si se gasta todo lo que da luz, no hay forma de recargar");
+    }
+  }
+
   for (const e of d.enemies) for (const ef of e.al_morir) if (ef.startsWith("dar:")) add("dar-en-silencio", `enemigo ${e.id}`, `«${ef}» al morir: usa botín o aparece: para que caiga en la sala`);
   return w;
 }

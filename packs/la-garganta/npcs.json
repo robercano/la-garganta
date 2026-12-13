@@ -69,7 +69,20 @@
       "«Hay cosas en este pozo que la compañía no pone en los planos.»"
     ],
     "desc_base": "Un hombre de sesenta años, ancho y canoso, con la cara gris de polvo y de miedo. Aprieta una medalla contra el pecho.",
-    "oler": "El capataz huele a orujo y a miedo."
+    "oler": "El capataz huele a orujo y a miedo.",
+    "oir": "El capataz reza entre dientes, cada vez más deprisa.",
+    "rutina": [
+      {
+        "si": [
+          "turno>=50"
+        ],
+        "efectos": [
+          "flag:capataz_bajo"
+        ],
+        "se_va": true,
+        "texto": "El capataz se pone en pie de golpe, con la gorra estrujada en el puño. «No aguanto más aquí rezando como una vieja. Son mis guajes», dice, y baja por la escalera del pozo antes de que puedas pararlo."
+      }
+    ]
   },
   {
     "id": "superviviente",
