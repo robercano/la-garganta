@@ -24,6 +24,7 @@ export type Command =
   | { verbo: "estado" }
   | { verbo: "ayuda" }
   | { verbo: "huir" }
+  | { verbo: "esquivar" | "cubrirse" } // responder a la señal del enemigo
   | { verbo: "rezar" | "esperar" }
   | { verbo: "escuchar" | "oler"; obj?: Ref }
   | { verbo: "romper" | "empujar" | "tocar"; obj: Ref }
@@ -73,6 +74,8 @@ const VERBS: Record<string, string> = {
   cruzar: "cruzar", cruza: "cruzar", atravesar: "cruzar", atraviesa: "cruzar", pasar: "cruzar", pasa: "cruzar",
   oler: "oler", huele: "oler", olfatear: "oler", olfatea: "oler", olisquear: "oler", olisquea: "oler",
   esperar: "esperar", espera: "esperar", z: "esperar",
+  esquivar: "esquivar", esquiva: "esquivar", apartarse: "esquivar", apartate: "esquivar", agacharse: "esquivar", agachate: "esquivar", saltar: "esquivar", salta: "esquivar", retroceder: "esquivar", retrocede: "esquivar", echarse: "esquivar", echate: "esquivar",
+  cubrirse: "cubrirse", cubrete: "cubrirse", cubrir: "cubrirse", protegerse: "cubrirse", protegete: "cubrirse", defenderse: "cubrirse", defiendete: "cubrirse", parar: "cubrirse", bloquear: "cubrirse", bloquea: "cubrirse",
   huir: "huir", huye: "huir", escapar: "huir", escapa: "huir",
 };
 
@@ -113,7 +116,7 @@ function parseWords(input: string, scope: Candidate[], catalog: Candidate[], amb
     case "mirar":
       if (rest.length === 0) return { ok: true, cmd: { verbo: "mirar" } };
       return one("examinar", rest, scope, catalog);
-    case "inventario": case "mapa": case "salidas": case "estado": case "ayuda": case "huir": case "rezar": case "esperar":
+    case "inventario": case "mapa": case "salidas": case "estado": case "ayuda": case "huir": case "rezar": case "esperar": case "esquivar": case "cubrirse":
       return { ok: true, cmd: { verbo: verb } as Command };
     case "escuchar": case "oler": {
       // «escuchar» a secas: la sala. «escuchar las paredes»: eso, si existe; si no, la sala.

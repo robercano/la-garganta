@@ -280,10 +280,13 @@ describe("estado", () => {
 describe("atacar con un arma", () => {
   const toPozo = ["coger lampara", "coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora", "coger pico", ...TO_HORNACINA, "bajar con cuidado"];
   const strikes = (out: string) => (out.match(/\(-\d+ vida\)|falla por poco/g) ?? []).length;
+  // El cuélebre pelea con señales: se fija una que no sea «atacar» para que siempre responda
+  const signal = (g: Awaited<ReturnType<typeof newGame>>, patron = "embestida") => { g.state = { ...g.state, combate: { ...g.state.combate!, patron } }; };
 
   it("con el arma ya en la mano, el enemigo responde una vez", async () => {
     const g = await newGame(5);
     await play(g, [...toPozo, "equipar pico"]); // equipar en combate ya cuesta un golpe
+    signal(g);
     const out = await play(g, ["atacar cuelebre con el pico"]);
     expect(out).not.toContain("aprovecha");
     expect(strikes(out)).toBe(1);
@@ -292,6 +295,7 @@ describe("atacar con un arma", () => {
     const g = await newGame(5);
     await play(g, toPozo);
     expect(g.state.equipo.mano).toBeUndefined();
+    signal(g);
     const out = await play(g, ["atacar al cuélebre con el pico"]);
     expect(out).toContain("aprovecha mientras cambias de arma");
     expect(strikes(out)).toBe(2);
@@ -680,5 +684,48 @@ describe("morir y tu cadáver (guía §7b)", () => {
     g.state = { ...g.state, sala: "pozo_inundado", inventario: [...g.state.inventario.filter((i) => i !== "lampara_vacia"), "lampara_encendida"] };
     expect(await play(g, ["comer mi cuerpo"])).toContain("No.");
     expect(g.state.vida_max).toBe(pack.quest.inicio.vida);
+  });
+});
+
+describe("combate con señales (guía §7b)", () => {
+  const toPozo = [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"];
+  const signal = (g: Awaited<ReturnType<typeof newGame>>, patron: string) => { g.state = { ...g.state, combate: { ...g.state.combate!, patron } }; };
+  it("al aparecer, el cuélebre hace su señal y no golpea hasta que puedas responder", async () => {
+    const g = await newGame(5);
+    const vida = (await play(g, toPozo.slice(0, -1)), g.state.vida);
+    const out = await play(g, ["bajar con cuidado"]);
+    expect(out).toMatch(/corona de branquias|echa atrás la cabeza|enrosca la cola/);
+    expect(g.state.vida).toBe(vida);
+    expect(g.state.combate?.patron).toBeDefined();
+  });
+  it("responder bien a la señal evita el golpe; responder mal lo encaja", async () => {
+    const g = await newGame(5);
+    await play(g, toPozo);
+    signal(g, "embestida");
+    let vida = g.state.vida;
+    expect(await play(g, ["esquivar"])).toContain("se queda aturdido");
+    expect(g.state.vida).toBe(vida);
+    signal(g, "mordisco");
+    expect(await play(g, ["cubrete"])).toContain("se clavan en la madera");
+    expect(g.state.vida).toBe(vida);
+    signal(g, "mordisco");
+    expect(await play(g, ["esquivar"])).toContain("Te muerde el hombro");
+    expect(g.state.vida).toBeLessThan(vida);
+  });
+  it("atacar cuando deja el flanco abierto hace el doble y no te da", async () => {
+    const g = await newGame(5);
+    await play(g, [...toPozo, "equipar pico"]);
+    signal(g, "coletazo");
+    const [vida, enemigo] = [g.state.vida, g.state.enemigos.cuelebre!.vida];
+    expect(await play(g, ["atacar cuelebre"])).toContain("flanco abierto");
+    expect(g.state.vida).toBe(vida);
+    const doble = enemigo - g.state.enemigos.cuelebre!.vida;
+    signal(g, "embestida");
+    await play(g, ["atacar cuelebre"]);
+    expect(enemigo - doble - g.state.enemigos.cuelebre!.vida).toBe(doble / 2);
+  });
+  it("fuera de combate no hay nada que esquivar", async () => {
+    const g = await newGame();
+    expect(await play(g, ["esquivar"])).toContain("No hay nada que esquivar");
   });
 });

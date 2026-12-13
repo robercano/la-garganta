@@ -19,10 +19,11 @@ export interface TurnResult {
 
 const FREE_VERBS = new Set(["inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
 // En combate se puede cambiar de arma, pero cuesta el turno: el enemigo ataca mientras tanto.
-const COMBAT_VERBS = new Set(["atacar", "huir", "consumir", "usar", "equipar", "desequipar", "inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
+const COMBAT_VERBS = new Set(["atacar", "esquivar", "cubrirse", "huir", "consumir", "usar", "equipar", "desequipar", "inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
 
 class Turn {
   events: GameEvent[] = [];
+  combatStarted = false; // el combate empezó este turno: el enemigo solo hace su señal
   constructor(public s: GameState, public pack: Pack) {}
   ctx(npc?: string): CondContext { return { state: this.s, pack: this.pack, npc }; }
   ok(conds: readonly string[], npc?: string) { return evalAll(conds, this.ctx(npc)); }
@@ -121,6 +122,7 @@ function run(t: Turn, cmd: Command) {
     case "atacar": return attackCmd(t, cmd.obj, cmd.con);
     case "cortar": return cut(t, cmd.obj);
     case "huir": return flee(t);
+    case "esquivar": case "cubrirse": return t.s.combate ? t.say(cmd.verbo === "esquivar" ? "Te apartas de un salto." : "Te cubres como puedes.") : t.err(cmd.verbo === "esquivar" ? "No hay nada que esquivar. De momento." : "No hay nada de lo que cubrirse. De momento.");
     case "hablar": return talk(t, cmd.obj);
     case "rezar": case "esperar": return roomAction(t, cmd.verbo);
     case "escuchar": case "oler": return cmd.obj ? senseObject(t, cmd.verbo, cmd.obj) : roomAction(t, cmd.verbo);
@@ -591,7 +593,27 @@ const sentence = (s: string) => {
 
 function startCombat(t: Turn, enemy: string) {
   t.s.combate = { enemigo: enemy };
+  t.combatStarted = true;
   t.events.push(ev("combate_inicio", t.pack.enemy(enemy).inicio, enemy));
+  nextSignal(t);
+}
+
+/** Patrón que el enemigo está anunciando ahora, si pelea con señales. */
+function currentPattern(t: Turn) {
+  const c = t.s.combate;
+  if (!c?.patron) return undefined;
+  return t.pack.enemy(c.enemigo).patrones.find((p) => p.id === c.patron);
+}
+
+/** El enemigo elige (con la semilla) su próximo ataque y lo anuncia con su señal fija. */
+function nextSignal(t: Turn) {
+  const c = t.s.combate;
+  if (!c) return;
+  const pats = t.pack.enemy(c.enemigo).patrones;
+  if (!pats.length) return;
+  const p = pick(t.s, pats);
+  c.patron = p.id;
+  t.say(p.senal);
 }
 
 function attackCmd(t: Turn, ref: Ref, con?: Ref) {
@@ -603,7 +625,12 @@ function attackCmd(t: Turn, ref: Ref, con?: Ref) {
   if (!t.s.combate) startCombat(t, ref.id);
   const e = t.pack.enemy(ref.id);
   const es = t.s.enemigos[ref.id]!;
-  const dmg = Math.max(0, roll(t.s, 0, 3) + attack(t.s, t.pack) - e.defensa);
+  const pat = currentPattern(t);
+  if (pat?.responde === "atacar") t.say(pat.acierto); // has leído el hueco: golpe doble y no te da
+  // Con señales, el daño es fijo: lo que cuenta es leer al enemigo, no la suerte
+  const dmg = e.patrones.length
+    ? Math.max(1, attack(t.s, t.pack) - e.defensa) * (pat?.responde === "atacar" ? 2 : 1)
+    : Math.max(0, roll(t.s, 0, 3) + attack(t.s, t.pack) - e.defensa);
   if (dmg === 0) return t.events.push(ev("golpe", pick(t.s, e.golpes.fallo)));
   es.vida -= dmg;
   if (es.vida > 0) return t.events.push(ev("golpe", pick(t.s, e.golpes.jugador)));
@@ -638,10 +665,32 @@ function readyWeapon(t: Turn, target: Ref, con: Ref): boolean {
 
 function enemyStrike(t: Turn, foe: string) {
   const e = t.pack.enemy(foe);
+  if (e.patrones.length) {
+    const p = currentPattern(t) ?? e.patrones[0]!;
+    const dmg = Math.max(1, p.dano - defense(t.s, t.pack));
+    t.s.vida -= dmg;
+    return t.events.push(ev("golpe", `${p.fallo} (-${dmg} vida)`));
+  }
   const dmg = Math.max(0, roll(t.s, 0, 2) + e.ataque - defense(t.s, t.pack));
   if (dmg === 0) return t.events.push(ev("golpe", `${cap(e.nombre)} falla por poco.`));
   t.s.vida -= dmg;
   t.events.push(ev("golpe", `${pick(t.s, e.golpes.enemigo)} (-${dmg} vida)`));
+}
+
+/**
+ * El turno del enemigo. Con señales: si respondiste lo que pedía la señal, no te da;
+ * si no, te da con ese ataque. Luego anuncia el siguiente. Sin señales, golpea a suerte.
+ */
+function enemyTurn(t: Turn, cmd: Command) {
+  const foe = t.s.combate!.enemigo;
+  const e = t.pack.enemy(foe);
+  if (!e.patrones.length) return enemyStrike(t, foe);
+  if (t.combatStarted) return; // acaba de aparecer: solo ha hecho su señal
+  const p = currentPattern(t);
+  if (p && cmd.verbo === p.responde) {
+    if (p.responde !== "atacar") t.say(p.acierto); // el acierto de atacar ya se contó al golpear
+  } else enemyStrike(t, foe);
+  if (t.s.vida > 0) nextSignal(t);
 }
 
 function flee(t: Turn) {
@@ -655,7 +704,7 @@ function flee(t: Turn) {
 
 function otherTurns(t: Turn, cmd: Command) {
   // El enemigo responde si el combate sigue (huir ya lo ha cerrado).
-  if (t.s.combate && cmd.verbo !== "huir" && t.s.vida > 0) enemyStrike(t, t.s.combate.enemigo);
+  if (t.s.combate && cmd.verbo !== "huir" && t.s.vida > 0) enemyTurn(t, cmd);
   const g = t.pack.quest.grupo;
   if (g && t.s.grupo && t.s.sala === g.sala && band(t, t.s.grupo.estado)?.hostil) {
     t.s.vida -= g.ataque_hostil;
@@ -886,6 +935,7 @@ const help = (s: GameState) => [
   "Comandos: norte/sur/este/oeste (n s e o), subir, bajar, entrar, salir, mirar, salidas, mapa, examinar X, coger X, dejar X,",
   "inventario (i), estado, equipar X, desequipar X, usar X [con Y], combinar X con Y, comer/beber X,",
   `cortar X, romper X, empujar X, tocar X, ${graftsKnown(s) ? "injertar X, " : ""}atacar X [con Y], huir, hablar con X ("adiós" para terminar), rezar, escuchar, oler, esperar.`,
+  "En combate: atacar, esquivar, cubrirse o huir. Fíjate en lo que hace el enemigo antes de cada ataque.",
   "Precaución: acercarse a X, registrar X, cruzar X. Añade «con cuidado» o «despacio» a un movimiento (bajar con cuidado): gasta más tiempo, pero no te pilla desprevenido.",
 ].join("\n");
 

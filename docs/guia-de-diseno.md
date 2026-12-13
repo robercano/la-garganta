@@ -78,6 +78,7 @@ El jugador escribe lo que lee. Si una sala dice «una fiambrera vacía», alguie
 
 - Cualquier acción en combate gasta el turno y el enemigo responde. Cambiar de arma en combate tiene coste: premia ir preparado.
 - `atacar X con Y` empuña Y si hace falta, con ese coste.
+- **Los enemigos avisan** (`patrones`): antes de cada ataque hacen una señal fija y el jugador responde con `atacar`, `esquivar` o `cubrirse`. Si acierta, no le dan (y si la señal deja un hueco, atacar hace el doble); si no, encaja ese ataque. La semilla elige el patrón, no el daño, que es fijo. Al aparecer, el enemigo solo hace su señal: nunca golpea antes de que el jugador pueda leerla. Tres patrones bastan; cada señal se describe con un detalle físico que se entienda («abre la corona de branquias y recula»).
 - El daño y la vida se ajustan simulando cientos de partidas con distintas semillas (ver los tests), no a ojo. Objetivo para el primer combate: muy pocas muertes y llegar tocado.
 
 ## 7b. Peligro y precaución

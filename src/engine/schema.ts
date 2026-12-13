@@ -189,6 +189,11 @@ export const EnemySchema = z.object({
   golpes: z.object({ jugador: z.array(z.string()).min(1), enemigo: z.array(z.string()).min(1), fallo: z.array(z.string()).min(1) }),
   inicio: z.string(),
   muerte: z.string(),
+  // Combate con señales (guía §7b): antes de cada ataque el enemigo hace una señal fija y el jugador
+  // responde. La semilla elige el patrón, no el daño. Sin patrones, el combate es el de siempre.
+  patrones: z
+    .array(z.object({ id: Id, senal: z.string(), responde: z.enum(["atacar", "esquivar", "cubrirse"]), acierto: z.string(), fallo: z.string(), dano: z.number().int().min(1) }))
+    .default([]),
   oir: z.string().optional(),
   oler: z.string().optional(),
 });
