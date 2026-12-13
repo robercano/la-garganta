@@ -134,6 +134,7 @@ function crossCheck(d: PackData): string[] {
       check(`npc ${n.id} acción ${a.id}`, a.si);
     }
     check(`npc ${n.id} se_niega_si`, n.se_niega_si);
+    for (const r of n.rutina) check(`npc ${n.id} rutina`, [...r.si, ...r.efectos]);
   }
   for (const e of d.enemies) {
     for (const b of e.botin) ref(`enemigo ${e.id} botín`, items, b);

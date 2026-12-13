@@ -100,6 +100,13 @@ La mina castiga al descuidado y premia al que mira, sin dados. Todo lo resuelve 
 - Los textos de recargar (recetas, avisos) no dan por hecho dónde estás: la primera vez es en el frente, pero luego será en cualquier sitio.
 - Ajusta los turnos jugando las soluciones: el precavido termina con margen y el que se entretiene tiene que volver una vez al refugio.
 
+### El mundo se mueve sin ti (`rutina` de los NPC)
+
+- Un NPC puede hacer cosas por su cuenta con el paso de los turnos (`rutina`): cada paso ocurre una vez, con condiciones del pack, y si estás delante lo ves (`texto`). `esperar` hace pasar el tiempo.
+- Si se va (`se_va`), su ausencia la cuentan los `cambios` de la sala, y donde acaba se ve (un objeto con `visible_si` sobre el mismo flag).
+- **Un NPC que puede irse no se escribe en la sala.** La descripción se guarda una vez por partida: si dice «el capataz reza», lo seguirá diciendo cuando ya no esté. Lo que hace o suena va en su `oir`, `oler` o `desc_base`. *(Lint: `npc-escrito-en-sala`.)*
+- Lo importante que sabía o daba no se pierde con él: queda en lo que deja (la medalla en el puño del capataz).
+
 ### Morir (`quest.refugio`)
 
 - Morir no acaba la partida: devuelve al refugio con la vida llena, la luz apagada y algo de corrupción, que **nunca cruza un umbral** (eso lo hacen solo las decisiones del jugador, como injertarse).

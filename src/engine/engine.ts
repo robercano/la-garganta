@@ -710,10 +710,28 @@ function otherTurns(t: Turn, cmd: Command) {
     t.s.vida -= g.ataque_hostil;
     t.events.push(ev("golpe", `${g.texto_ataque_hostil} (-${g.ataque_hostil} vida)`));
   }
+  routines(t);
   if (t.s.vida <= 0) {
     t.s.combate = undefined;
     t.events.push(ev("jugador_muerto", "Caes de rodillas sobre el barro negro. La mina se cierra sobre ti como un puño."));
     if (t.pack.quest.refugio) respawn(t);
+  }
+}
+
+/** Los NPC hacen su vida con el paso de los turnos (rutina del pack), estés o no delante. */
+function routines(t: Turn) {
+  for (const n of t.pack.data.npcs) {
+    const ns = t.s.npcs[n.id];
+    if (!ns?.vivo || t.s.dialogo?.npc === n.id) continue;
+    for (const [i, r] of n.rutina.entries()) {
+      const key = `rutina:${i}`;
+      if (ns.acciones_hechas.includes(key) || !t.ok(r.si, n.id)) continue;
+      ns.acciones_hechas.push(key);
+      const here = t.room.npcs.includes(n.id) && !isDark(t);
+      if (here && r.texto) t.say(r.texto);
+      applyEffects(t, r.efectos);
+      if (r.se_va) { ns.vivo = false; break; }
+    }
   }
 }
 

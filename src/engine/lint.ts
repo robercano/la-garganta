@@ -143,6 +143,16 @@ export function lintPack(pack: Pack): LintWarning[] {
     const nuc = headNoun(pack.item(b).nombre);
     if (nuc && !normalize(e.muerte).split(" ").some((w) => w === nuc || w === `${nuc}s`)) add("aparece-sin-nombre", `enemigo ${e.id}`, `suelta «${pack.item(b).nombre}», pero su texto de muerte no dice «${nuc}»`);
   }
+  // 15. Un NPC que se va no puede quedar escrito en su sala: la descripción se guarda una vez por partida (guía §7b)
+  for (const n of d.npcs) if (n.rutina.some((r) => r.se_va)) {
+    const room = d.locations.find((l) => l.npcs.includes(n.id));
+    if (!room) continue;
+    const words = (txt: string) => normalize(txt).split(" ");
+    const named = (txt: string) => mentions(words(txt), n);
+    for (const h of room.hechos) if (named(h)) add("npc-escrito-en-sala", `sala ${room.id}`, `el hecho «${h}» nombra a ${n.nombre}, que puede irse: pásalo a su «oir»/«oler» o a su desc_base`, room.lint_ignorar);
+    for (const dsc of d.descripciones) if (dsc.sala === room.id) for (const [i, txt] of dsc.textos.entries()) if (named(txt)) add("npc-escrito-en-sala", `descripción ${dsc.sala} #${i}`, `nombra a ${n.nombre}, que puede irse`);
+  }
+
   // 14. Peligro y precaución (guía §7b)
   for (const l of d.locations) for (const pg of l.peligros) {
     const where = `sala ${l.id} peligro ${pg.id}`;

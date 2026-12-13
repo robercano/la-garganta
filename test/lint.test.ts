@@ -117,4 +117,9 @@ describe("lint de diseño", () => {
     r.quest.refugio.reponer = [];
     expect(rules(r)).toContain("luz-sin-reserva");
   });
+  it("un NPC que puede irse no queda escrito en la sala", () => {
+    const r = raw();
+    r.locations.find((l: any) => l.id === "hornacina").hechos.push("el capataz Baldomero reza de rodillas");
+    expect(rules(r)).toContain("npc-escrito-en-sala");
+  });
 });

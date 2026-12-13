@@ -729,3 +729,22 @@ describe("combate con señales (guía §7b)", () => {
     expect(await play(g, ["esquivar"])).toContain("No hay nada que esquivar");
   });
 });
+
+describe("los NPC hacen su vida (rutinas)", () => {
+  it("si tardas demasiado, el capataz baja a buscar a la cuadrilla y lo encuentras en el pozo", async () => {
+    const g = await newGame(5);
+    await play(g, [...LIGHT, ...TO_HORNACINA]);
+    expect(await play(g, ["escuchar"])).toContain("El capataz reza entre dientes");
+    g.state = { ...g.state, turno: 49 };
+    const out = await play(g, ["esperar"]);
+    expect(out).toContain("baja por la escalera del pozo");
+    expect(g.state.npcs.capataz!.vivo).toBe(false);
+    expect(await play(g, ["hablar con capataz"])).not.toContain("Baldomero está de rodillas");
+    expect(await play(g, ["mirar"])).toContain("El sitio del capataz ante la Santa está vacío");
+    expect(await play(g, ["escuchar"])).not.toContain("reza entre dientes");
+    await play(g, ["bajar con cuidado"]);
+    await fight(g, "cuelebre");
+    expect(await play(g, ["mirar"])).toContain("el cuerpo del capataz");
+    expect(await play(g, ["registrar capataz"])).toContain("la medalla de la Santina");
+  });
+});

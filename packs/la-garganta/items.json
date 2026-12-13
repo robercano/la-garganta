@@ -891,5 +891,34 @@
       "vida+4"
     ],
     "desc_base": "Pan y medio chorizo envueltos en papel de estraza. Alguien los guardó para la vuelta."
+  },
+  {
+    "id": "cuerpo_capataz",
+    "nombre": "el cuerpo del capataz",
+    "alias": [
+      "capataz",
+      "baldomero",
+      "cuerpo del capataz",
+      "cadaver del capataz",
+      "cadáver del capataz"
+    ],
+    "tipo": "escenario",
+    "fijo": true,
+    "listar": true,
+    "visible_si": [
+      "flag:capataz_bajo"
+    ],
+    "desc_base": "Baldomero está boca abajo en la orilla, con la cara en el agua negra. Bajó a buscarlos. No llegó.",
+    "examinar": "Aprieta algo en el puño, contra el pecho.",
+    "al_registrar": {
+      "si": [
+        "!tiene:medalla_santina"
+      ],
+      "texto": "Le abres el puño dedo a dedo. Dentro está la medalla de la Santina, todavía caliente. La dejas en la piedra, a su lado, sin saber muy bien por qué.",
+      "efectos": [
+        "aparece:medalla_santina"
+      ]
+    },
+    "al_coger": "Pesa como un muerto. Lo es."
   }
 ]

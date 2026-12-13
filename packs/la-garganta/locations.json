@@ -156,7 +156,7 @@
       "las paredes están cubiertas de exvotos: piernas, manos y pulmones de cera",
       "algunas inscripciones en la roca son mucho más antiguas que la mina",
       "un pozo de bajada se abre al fondo",
-      "[oir] las velas chisporrotean y el capataz reza entre dientes",
+      "[oir] las velas chisporrotean",
       "[oler] huele a sebo quemado y a incienso barato"
     ],
     "desc_base": "Una capilla excavada en la roca, como las que hay en todos los pozos. Santa Bárbara preside el altar desde su hornacina entre velas encendidas. Las paredes están llenas de exvotos de cera: piernas, manos, pulmones. Algunos no tienen forma de nada humano.",
@@ -228,7 +228,8 @@
       "Huele a sebo quemado antes de que veas nada."
     ],
     "cambios": {
-      "peligro_peldano": "A la escalera del pozo le falta un peldaño."
+      "peligro_peldano": "A la escalera del pozo le falta un peldaño.",
+      "capataz_bajo": "El sitio del capataz ante la Santa está vacío: solo queda la marca de sus rodillas en el polvo."
     },
     "peligros": [
       {
@@ -274,11 +275,13 @@
       }
     },
     "cambios": {
-      "cuelebre_muerto": "El cuerpo del cuélebre flota en la laguna, enorme, panza arriba."
+      "cuelebre_muerto": "El cuerpo del cuélebre flota en la laguna, enorme, panza arriba.",
+      "capataz_bajo": "En la orilla hay alguien boca abajo que antes no estaba."
     },
     "objetos": [
       "laguna",
-      "huesos_mula"
+      "huesos_mula",
+      "cuerpo_capataz"
     ],
     "mapa": {
       "nivel": 3,

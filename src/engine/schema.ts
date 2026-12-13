@@ -173,6 +173,9 @@ export const NpcSchema = z.object({
   oir: z.string().optional(),
   oler: z.string().optional(),
   respuestas_fijas: z.array(z.string()).min(1), // IA falsa y fallback
+  // Rutina: lo que hace por su cuenta con el paso de los turnos, aunque no estés (guía §7b).
+  // Cada paso ocurre una vez. «se_va» lo quita de su sala; su ausencia la cuentan los «cambios».
+  rutina: z.array(z.object({ si: z.array(Cond).min(1), efectos: Effects, texto: z.string().optional(), se_va: z.boolean().default(false) })).default([]),
   desc_base: z.string(),
 });
 
