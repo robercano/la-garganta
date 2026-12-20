@@ -27,7 +27,7 @@ describe("parser", () => {
 describe("motor", () => {
   it("es determinista con la misma semilla", async () => {
     const a = await newGame(99), b = await newGame(99);
-    const cmds = [...LIGHT, ...TO_HORNACINA, "bajar"];
+    const cmds = [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"];
     await play(a, cmds); await play(b, cmds);
     expect(await fight(a, "cuelebre")).toEqual(await fight(b, "cuelebre"));
     expect(a.state).toEqual(b.state);
@@ -39,7 +39,7 @@ describe("motor", () => {
   });
   it("un injerto no se puede quitar ni se puede injertar sin navaja", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "norte", "cortar topo", "coger ojo", "dejar navaja"]);
     expect(await play(g, ["injertar ojo"])).toContain("algo con filo");
@@ -156,7 +156,9 @@ describe("decorado: lo que el texto nombra no da respuestas genéricas", () => {
     const g = await newGame();
     await play(g, LIGHT);
     expect(await play(g, ["examinar fiambrera"])).toContain("Manolón");
-    expect(await play(g, ["coger la fiambrera"])).toContain("No merece la pena cargar con una fiambrera vacía");
+    // El texto exacto lo puede cambiar una recompilación; lo que importa es que responda y no se la lleve
+    expect(await play(g, ["coger la fiambrera"])).not.toContain("Coges");
+    expect(g.state.inventario).not.toContain("fiambrera");
   });
   it("el decorado no aparece en la lista de objetos", async () => {
     const g = await newGame();
@@ -229,7 +231,7 @@ describe("mapa", () => {
   });
   it("el pozo y las galerías están en el mismo nivel, unidos de norte a sur", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "injertar pulmon", "norte"]);
     const n3 = mapData(g.state, pack)!.niveles.find((n) => n.nivel === 3)!;
@@ -240,7 +242,7 @@ describe("mapa", () => {
   });
   it("la grieta oculta se toma con «entrar» y baja de la capilla a las galerías", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "injertar pulmon", "norte", "cortar topo", "coger ojo", "injertar ojo", "salir por la grieta"]);
     expect(g.state.sala).toBe("hornacina");
@@ -278,12 +280,15 @@ describe("estado", () => {
 });
 
 describe("atacar con un arma", () => {
-  const toPozo = ["coger lampara", "coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora", "coger pico", ...TO_HORNACINA, "bajar"];
+  const toPozo = ["coger lampara", "coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora", "coger pico", ...TO_HORNACINA, "bajar con cuidado"];
   const strikes = (out: string) => (out.match(/\(-\d+ vida\)|falla por poco/g) ?? []).length;
+  // El cuélebre pelea con señales: se fija una que no sea «atacar» para que siempre responda
+  const signal = (g: Awaited<ReturnType<typeof newGame>>, patron = "embestida") => { g.state = { ...g.state, combate: { ...g.state.combate!, patron } }; };
 
   it("con el arma ya en la mano, el enemigo responde una vez", async () => {
     const g = await newGame(5);
     await play(g, [...toPozo, "equipar pico"]); // equipar en combate ya cuesta un golpe
+    signal(g);
     const out = await play(g, ["atacar cuelebre con el pico"]);
     expect(out).not.toContain("aprovecha");
     expect(strikes(out)).toBe(1);
@@ -292,6 +297,7 @@ describe("atacar con un arma", () => {
     const g = await newGame(5);
     await play(g, toPozo);
     expect(g.state.equipo.mano).toBeUndefined();
+    signal(g);
     const out = await play(g, ["atacar al cuélebre con el pico"]);
     expect(out).toContain("aprovecha mientras cambias de arma");
     expect(strikes(out)).toBe(2);
@@ -321,7 +327,7 @@ describe("los injertos son un secreto hasta el primero", () => {
   });
   it("al coger el pulmón, te atrapa y se injerta solo, aunque no lleves navaja", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["dejar navaja"]);
     const out = await play(g, ["coger el pulmón"]);
@@ -340,7 +346,7 @@ describe("la corrupción también es secreta hasta el primer injerto", () => {
     await play(g, [...LIGHT, ...TO_HORNACINA]);
     expect(await play(g, ["estado"])).not.toContain("Corrupción");
     expect(await play(g, ["rezar"])).not.toContain("Corrupción");
-    await play(g, ["bajar"]);
+    await play(g, ["bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon"]);
     expect(await play(g, ["estado"])).toContain("Corrupción 15/100");
@@ -353,14 +359,14 @@ describe("cabecera de sala", () => {
     await play(g, LIGHT);
     expect(await play(g, ["este"])).toContain("Llegas al túnel de servicio.");
     expect(await play(g, ["mirar"])).toContain("Estás en el túnel de servicio.");
-    expect(await play(g, ["bajar"])).toContain("Llegas a la capilla de Santa Bárbara.");
+    expect(await play(g, ["bajar con cuidado"])).toContain("Llegas a la capilla de Santa Bárbara.");
   });
 });
 
 describe("las piezas están escondidas", () => {
   async function toGalerias() {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon"]);
     return g;
@@ -401,7 +407,7 @@ describe("las piezas están escondidas", () => {
 describe("con la lengua se entiende a las paredes", () => {
   it("antes balbucean; después de injertar la lengua, «escuchar» las entiende", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "cortar cuelebre", "coger lengua", "norte"]);
     expect(await play(g, ["escuchar"])).toContain("una lengua que no conoces");
@@ -417,7 +423,7 @@ describe("con la lengua se entiende a las paredes", () => {
 describe("la voz del injerto cambia con la corrupción", () => {
   async function withEye(corrupcion: number) {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "norte", "cortar topo", "coger ojo"]);
     g.state = { ...g.state, corrupcion };
@@ -432,7 +438,7 @@ describe("la voz del injerto cambia con la corrupción", () => {
   });
   it("el pulmón, que se injerta solo, mantiene su escena", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     const out = await play(g, ["coger pulmon"]);
     expect(out).toContain("se abre paso entre dos costillas");
@@ -443,7 +449,7 @@ describe("la voz del injerto cambia con la corrupción", () => {
 describe("lo que aparece también se puede mirar", () => {
   it("«examinar hornacina» tras abrir el derrumbe con el brazo", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "norte"]);
     expect(await play(g, ["examinar hornacina"])).not.toContain("QUE NO LA DESPIERTEN");
@@ -455,7 +461,7 @@ describe("lo que aparece también se puede mirar", () => {
 describe("el núcleo del nombre manda", () => {
   it("«hueso» y «hueso diminuto» se refieren al relicario, no al altar diminuto ni a los huesos de mula", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
     await play(g, ["coger pulmon", "norte", "cortar cosa", "injertar brazo", "usar brazo con escombros"]);
     expect(await play(g, ["mirar hueso diminuto"])).toContain("relicario de plata");
@@ -467,9 +473,9 @@ describe("el núcleo del nombre manda", () => {
 describe("la partida de Rob: el jirón de la Garganta", () => {
   it("«coger membrana» e «injertar membrana» se refieren al jirón suelto, no a las paredes", async () => {
     const g = await newGame(42);
-    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar"]);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
     await fight(g, "cuelebre");
-    await play(g, ["coger pulmon", "norte", "bajar"]);
+    await play(g, ["coger pulmon", "norte", "bajar con cuidado"]);
     expect(await play(g, ["Cortar membrana"])).toContain("el jirón cae a tus pies");
     expect(await play(g, ["mirar"])).toContain("Ves: un jirón de membrana");
     expect(await play(g, ["coger membrana"])).toContain("Coges un jirón de membrana");
@@ -534,9 +540,14 @@ describe("reacciones: probar cosas sin mecánica", () => {
     await play(g, ["usar pico con derrumbe", "tocar derrumbe", "escuchar raíles", "romper lampara caida"]);
     expect(JSON.stringify(g.state)).toBe(before);
   });
+  it("las respuestas que salieron de jugar están escritas a mano: recompilar no las puede retirar", async () => {
+    const raw = readPackDir("packs/la-garganta") as any;
+    const escritas = raw.reacciones.filter((r: any) => r.origen === "escrita").map((r: any) => [r.verbo, r.obj, r.con].filter(Boolean).join(" "));
+    expect(escritas).toEqual(expect.arrayContaining(["usar pico derrumbe_tunel", "atacar derrumbe_tunel", "tocar derrumbe_tunel", "escuchar railes"]));
+  });
   it("lo escrito a mano manda sobre lo generado", async () => {
     const raw = readPackDir("packs/la-garganta") as any;
-    raw.reacciones = [{ verbo: "tocar", obj: "derrumbe_tunel", texto: "ESCRITA", origen: "escrita" }, ...raw.reacciones];
+    raw.reacciones = [{ verbo: "tocar", obj: "derrumbe_tunel", texto: "ESCRITA", origen: "escrita" }, ...raw.reacciones.filter((r: any) => r.origen === "generada")];
     const p = loadPack(raw);
     const { GameSession } = await import("../src/session/session.js");
     const { FakeNarrator, FakeNpcService } = await import("../src/ai/fake.js");
@@ -544,5 +555,203 @@ describe("reacciones: probar cosas sin mecánica", () => {
     await g.start();
     await play(g, [...LIGHT, "este"]);
     expect(await play(g, ["tocar derrumbe"])).toBe("ESCRITA");
+  });
+});
+
+describe("peligro y precaución (guía §7b)", () => {
+  const toTunel = [...LIGHT, "este"];
+  it("«con cuidado», «despacio»… valen en cualquier forma", async () => {
+    const g = await newGame();
+    await play(g, toTunel);
+    const sc = scope(g.state, pack);
+    expect(parse("bajar con cuidado", sc)).toEqual({ ok: true, cmd: { verbo: "ir", dir: "bajar", cuidado: true } });
+    expect(parse("baja despacio", sc)).toEqual({ ok: true, cmd: { verbo: "ir", dir: "bajar", cuidado: true } });
+    expect(parse("bajar", sc)).toEqual({ ok: true, cmd: { verbo: "ir", dir: "bajar" } });
+    expect(parse("acércate lentamente a las rocas", sc)).toEqual({ ok: true, cmd: { verbo: "acercarse", obj: { kind: "item", id: "rocas_sueltas" } } });
+    expect(parse("tantear el camino", sc)).toMatchObject({ ok: true, cmd: { verbo: "acercarse" } });
+  });
+  it("las rocas sueltas se anuncian; bajar sin mirar duele y te enseña", async () => {
+    const g = await newGame();
+    expect(await play(g, toTunel)).toContain("unas rocas sueltas");
+    const vida = g.state.vida;
+    const out = await play(g, ["bajar"]);
+    expect(out).toContain("ceden bajo tus botas");
+    expect(g.state.vida).toBe(vida - 3);
+    expect(g.state.sala).toBe("hornacina");
+    expect(g.state.flags.peligro_rocas).toBe(true);
+  });
+  it("acercarse despacio revela el agujero sin pasar, y luego se baja sin daño", async () => {
+    const g = await newGame();
+    await play(g, toTunel);
+    const turno = g.state.turno;
+    expect(await play(g, ["acercarse despacio a las rocas"])).toContain("agujero al vacío");
+    expect(g.state.turno).toBe(turno + 1);
+    expect(g.state.sala).toBe("tunel_servicio");
+    expect(await play(g, ["mirar"])).toContain("un agujero al vacío");
+    const vida = g.state.vida;
+    await play(g, ["bajar"]);
+    expect(g.state.vida).toBe(vida);
+    expect(g.state.sala).toBe("hornacina");
+  });
+  it("un movimiento con cuidado gasta un turno más de luz", async () => {
+    const a = await newGame(), b = await newGame();
+    await play(a, [...toTunel, "acercarse a rocas", "bajar"]);
+    await play(b, [...toTunel, "acercarse a rocas", "bajar con cuidado"]);
+    expect(b.state.turno).toBe(a.state.turno + 1);
+    expect(b.state.luz).toBe(a.state.luz! - 1);
+  });
+  it("el paso estrecho exige cuidado cada vez; conocido, el descuido cuesta menos", async () => {
+    const g = await newGame(42);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"]);
+    await fight(g, "cuelebre");
+    await play(g, ["coger pulmon", "norte"]);
+    let vida = g.state.vida;
+    expect(await play(g, ["cruzar lentamente el paso estrecho"])).toContain("palmo a palmo");
+    expect(g.state.sala).toBe("garganta");
+    expect(g.state.vida).toBe(vida);
+    await play(g, ["salir"]);
+    expect(await play(g, ["bajar con cuidado"])).toContain("como la otra vez");
+    expect(g.state.vida).toBe(vida);
+    await play(g, ["salir"]);
+    vida = g.state.vida;
+    expect(await play(g, ["bajar"])).toContain("Lo sabías");
+    expect(g.state.vida).toBe(vida - 2);
+  });
+  it("registrar a fondo encuentra lo escondido, una sola vez", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, ...TO_HORNACINA]);
+    expect(await play(g, ["examinar exvotos"])).toContain("papel de estraza");
+    expect(await play(g, ["registrar exvotos"])).toContain("la merienda de alguien");
+    expect(await play(g, ["coger merienda"])).toContain("Coges la merienda");
+    expect(await play(g, ["registrar exvotos"])).toContain("No encuentras nada más");
+  });
+});
+
+describe("la lámpara como reloj (guía §7b)", () => {
+  it("avisa dos veces, se apaga y la capilla repone carburo para recargar", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, ...TO_HORNACINA]);
+    const out: string[] = [];
+    while (g.state.inventario.includes("lampara_encendida")) out.push(await play(g, ["rezar"]));
+    const all = out.join("\n");
+    expect(all).toContain("La llama de la lámpara tiembla");
+    expect(all).toContain("se vuelve azul");
+    expect(all).toContain("se ha acabado el carburo");
+    expect(g.state.inventario).toContain("lampara_vacia");
+    expect(await play(g, ["mirar"])).toContain("un bote de carburo"); // la capilla está iluminada y repone
+    await play(g, ["coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora"]);
+    expect(g.state.inventario).toContain("lampara_encendida");
+    expect(g.state.luz).toBe(pack.quest.luz!.turnos - 1); // encenderla ya gasta un turno
+  });
+  it("a oscuras vas a tientas por donde ya has estado, pero no te metes donde nunca has pisado", async () => {
+    const g = await newGame();
+    await play(g, [...LIGHT, ...TO_HORNACINA]);
+    g.state = { ...g.state, inventario: g.state.inventario.map((i) => (i === "lampara_encendida" ? "lampara_vacia" : i)), luz: undefined };
+    expect(await play(g, ["bajar con cuidado"])).toContain("no te atreves");
+    expect(g.state.sala).toBe("hornacina");
+    await play(g, ["subir"]);
+    expect(g.state.sala).toBe("tunel_servicio");
+  });
+});
+
+describe("morir y tu cadáver (guía §7b)", () => {
+  async function deadInPozo(corrupcion = 0) {
+    const g = await newGame(3);
+    await play(g, [...LIGHT, ...TO_HORNACINA, "coger orujo", "bajar con cuidado"]);
+    g.state = { ...g.state, vida: 1, corrupcion };
+    await fight(g, "cuelebre");
+    return g;
+  }
+  it("la corrupción por morir nunca cruza un umbral", async () => {
+    const g = await deadInPozo(22);
+    expect(g.state.corrupcion).toBe(24);
+    expect(g.state.umbral_alcanzado).toBe(0);
+  });
+  it("al volver ves tu cuerpo con la voz de tu fase, y registrarlo devuelve lo perdido", async () => {
+    const g = await deadInPozo();
+    const out = await play(g, ["coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora", "bajar"]);
+    expect(out).toContain("Tienes la boca abierta como si siguieras gritando");
+    await fight(g, "cuelebre");
+    expect(await play(g, ["registrar mi cuerpo"])).toContain("una petaca de orujo");
+    expect(g.state.inventario).toContain("orujo");
+    expect(await play(g, ["examinar mi cuerpo"])).toContain("Ya no lleva nada encima");
+  });
+  it("con mucha corrupción tu cuerpo huele a comida y se puede comer, con tope de vida", async () => {
+    const g = await deadInPozo(80);
+    g.state = { ...g.state, sala: "pozo_inundado", inventario: [...g.state.inventario.filter((i) => i !== "lampara_vacia"), "lampara_encendida"] };
+    expect(await play(g, ["examinar mi cuerpo"])).toContain("Huele a comida");
+    const max = g.state.vida_max;
+    expect(await play(g, ["comer mi cuerpo"])).toContain("sabe a ti");
+    expect(g.state.vida_max).toBe(max + 2);
+    expect(g.state.corrupcion).toBe(80 + 5 + 3); // morir +5 (no hay umbral hasta 100) y comer +3
+    expect(await play(g, ["comer mi cuerpo"])).toContain("Ya no queda nada");
+  });
+  it("con poca corrupción, comerte no es una opción", async () => {
+    const g = await deadInPozo();
+    g.state = { ...g.state, sala: "pozo_inundado", inventario: [...g.state.inventario.filter((i) => i !== "lampara_vacia"), "lampara_encendida"] };
+    expect(await play(g, ["comer mi cuerpo"])).toContain("No.");
+    expect(g.state.vida_max).toBe(pack.quest.inicio.vida);
+  });
+});
+
+describe("combate con señales (guía §7b)", () => {
+  const toPozo = [...LIGHT, ...TO_HORNACINA, "bajar con cuidado"];
+  const signal = (g: Awaited<ReturnType<typeof newGame>>, patron: string) => { g.state = { ...g.state, combate: { ...g.state.combate!, patron } }; };
+  it("al aparecer, el cuélebre hace su señal y no golpea hasta que puedas responder", async () => {
+    const g = await newGame(5);
+    const vida = (await play(g, toPozo.slice(0, -1)), g.state.vida);
+    const out = await play(g, ["bajar con cuidado"]);
+    expect(out).toMatch(/corona de branquias|echa atrás la cabeza|enrosca la cola/);
+    expect(g.state.vida).toBe(vida);
+    expect(g.state.combate?.patron).toBeDefined();
+  });
+  it("responder bien a la señal evita el golpe; responder mal lo encaja", async () => {
+    const g = await newGame(5);
+    await play(g, toPozo);
+    signal(g, "embestida");
+    let vida = g.state.vida;
+    expect(await play(g, ["esquivar"])).toContain("se queda aturdido");
+    expect(g.state.vida).toBe(vida);
+    signal(g, "mordisco");
+    expect(await play(g, ["cubrete"])).toContain("se clavan en la madera");
+    expect(g.state.vida).toBe(vida);
+    signal(g, "mordisco");
+    expect(await play(g, ["esquivar"])).toContain("Te muerde el hombro");
+    expect(g.state.vida).toBeLessThan(vida);
+  });
+  it("atacar cuando deja el flanco abierto hace el doble y no te da", async () => {
+    const g = await newGame(5);
+    await play(g, [...toPozo, "equipar pico"]);
+    signal(g, "coletazo");
+    const [vida, enemigo] = [g.state.vida, g.state.enemigos.cuelebre!.vida];
+    expect(await play(g, ["atacar cuelebre"])).toContain("flanco abierto");
+    expect(g.state.vida).toBe(vida);
+    const doble = enemigo - g.state.enemigos.cuelebre!.vida;
+    signal(g, "embestida");
+    await play(g, ["atacar cuelebre"]);
+    expect(enemigo - doble - g.state.enemigos.cuelebre!.vida).toBe(doble / 2);
+  });
+  it("fuera de combate no hay nada que esquivar", async () => {
+    const g = await newGame();
+    expect(await play(g, ["esquivar"])).toContain("No hay nada que esquivar");
+  });
+});
+
+describe("los NPC hacen su vida (rutinas)", () => {
+  it("si tardas demasiado, el capataz baja a buscar a la cuadrilla y lo encuentras en el pozo", async () => {
+    const g = await newGame(5);
+    await play(g, [...LIGHT, ...TO_HORNACINA]);
+    expect(await play(g, ["escuchar"])).toContain("El capataz reza entre dientes");
+    g.state = { ...g.state, turno: 49 };
+    const out = await play(g, ["esperar"]);
+    expect(out).toContain("baja por la escalera del pozo");
+    expect(g.state.npcs.capataz!.vivo).toBe(false);
+    expect(await play(g, ["hablar con capataz"])).not.toContain("Baldomero está de rodillas");
+    expect(await play(g, ["mirar"])).toContain("El sitio del capataz ante la Santa está vacío");
+    expect(await play(g, ["escuchar"])).not.toContain("reza entre dientes");
+    await play(g, ["bajar con cuidado"]);
+    await fight(g, "cuelebre");
+    expect(await play(g, ["mirar"])).toContain("el cuerpo del capataz");
+    expect(await play(g, ["registrar capataz"])).toContain("la medalla de la Santina");
   });
 });

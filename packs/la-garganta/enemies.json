@@ -40,6 +40,32 @@
       ]
     },
     "oir": "Algo enorme respira bajo el agua, y el agua burbujea al compás.",
-    "oler": "Un hedor a pescado podrido y a mula muerta sube de la laguna."
+    "oler": "Un hedor a pescado podrido y a mula muerta sube de la laguna.",
+    "patrones": [
+      {
+        "id": "embestida",
+        "senal": "El cuélebre abre la corona de branquias y recula, tensando todo el cuerpo como un muelle.",
+        "responde": "esquivar",
+        "acierto": "Te tiras a un lado. El cuélebre embiste contra la roca donde estabas y se queda aturdido un instante.",
+        "fallo": "La embestida te alcanza de lleno y te estampa contra la pared.",
+        "dano": 3
+      },
+      {
+        "id": "mordisco",
+        "senal": "El cuélebre echa atrás la cabeza y abre la boca: dientes como clavos de entibo.",
+        "responde": "cubrirse",
+        "acierto": "Te cubres con el brazo y el mango del pico. Los dientes se clavan en la madera, no en ti.",
+        "fallo": "Te muerde el hombro y sacude la cabeza como un perro con un trapo.",
+        "dano": 3
+      },
+      {
+        "id": "coletazo",
+        "senal": "El cuélebre enrosca la cola contra la orilla para coger impulso y deja el flanco al descubierto.",
+        "responde": "atacar",
+        "acierto": "Ves el hueco y no lo desaprovechas: le hundes el golpe en el flanco abierto.",
+        "fallo": "La cola restalla como un látigo y te barre las piernas.",
+        "dano": 2
+      }
+    ]
   }
 ]

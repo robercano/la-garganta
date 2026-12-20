@@ -3,69 +3,215 @@
     "sala": "frente_trabajo",
     "tramo": 0,
     "textos": [
-      "El goteo del fondo marca el tiempo como un reloj de pared. A la luz de la lámpara, la capa de carbón brilla húmeda, y los cuadros que pusiste esta tarde crujen sobre tu cabeza. En el suelo quedan las colillas de la cuadrilla y la fiambrera vacía de Manolón.",
-      "Todavía huele a ellos: sudor, tabaco de picadura y la pólvora de los barrenos. El cable de la luz cuelga muerto del techo. La veta te devuelve el brillo de la llama, negra y mojada, como si respirara.",
-      "Te pesan los brazos de todo el día. Los entibos nuevos crujen, avisando, y al fondo gotea sin prisa. Alguien ha dejado la fiambrera abierta junto a un puñado de colillas, como si fuera a volver enseguida."
+      "Lo primero que oyes es el goteo. Es lento y regular, como un reloj al que no le corre prisa.\n\nLos cuadros de entibo, recién puestos, crujen. La madera aún huele a madera, y eso casi consuela.\n\nEl aire es espeso y caliente. Huele a sudor y a pólvora de barrenos. La veta de carbón brilla húmeda en la pared. Aquí había hombres hace nada.",
+      "Huele a sudor y a pólvora de barreno. El aire es espeso y caliente, y la camisa se te pega a la espalda. La capa de carbón brilla húmeda en la pared, muy cerca de tu hombro. Se oye gotear, lento, como un reloj. La cuadrilla se ha ido hace poco y el tajo aún conserva su calor.",
+      "Apoyas la mano en la pared. El carbón está húmedo y brilla, y bajo la palma notas el calor de la veta. Los cuadros de entibo, recién puestos, crujen sobre tu cabeza.\n\nHuele a sudor, a tabaco de picadura y a pólvora de barreno. La cuadrilla acaba de irse y el aire todavía no se ha enterado.\n\nEn algún punto gotea agua, despacio, como un reloj. Es el único que sigue haciendo su turno."
+    ]
+  },
+  {
+    "sala": "frente_trabajo",
+    "tramo": 25,
+    "textos": [
+      "Huele a sudor y a pólvora de barreno, y ya casi no te molesta. La capa de carbón brilla húmeda en la pared. Los cuadros de entibo, recién puestos, crujen despacio. Conoces ese crujido. Es el de la escalera de tu casa cuando alguien baja de noche, descalzo, para no despertarte.",
+      "Apoyas la mano en la pared. El carbón está húmedo y tibio, como el lomo de un animal. Los cuadros de entibo, recién puestos, crujen con un quejido corto. El aire huele a sudor, a picadura y a pólvora de barreno. Es el olor de todos tus turnos, y eso es lo que más te inquieta: casi te sientes en casa.",
+      "Tu lámpara da una luz corta y amarilla. Tu sombra se estira por la pared y se encoge cada vez que te mueves. Donde la luz toca la capa de carbón, la veta brilla húmeda, negra y lisa como un lomo mojado. Al fondo gotea el agua, lenta, con la cadencia de un reloj. Antes te habría puesto los pelos de punta. Ahora casi te hace compañía. El sudor y la pólvora de los barrenos te resultan raramente familiares, como el olor de una cocina ajena que conoces de siempre."
+    ]
+  },
+  {
+    "sala": "frente_trabajo",
+    "tramo": 50,
+    "textos": [
+      "La pared está húmeda bajo tu mano, y tibia. El carbón brilla donde lo rozas, como un flanco que respira. Los cuadros de entibo, recién puestos, crujen sobre tu cabeza. No sabes si es la madera o la mina, que se acomoda. Al fondo gotea el agua, despacio, con la paciencia de un reloj. Huele a sudor y a pólvora, y piensas que podría ser peor.",
+      "La llama de tu lámpara tiembla y las sombras de los maderos se estiran por la pared. El carbón brilla húmedo, como la piel de algo que acaba de sudar. Los cuadros de entibo, recién puestos, crujen despacio. La mina respira y se acomoda. En algún sitio gotea el agua, lenta, como un reloj. Huele a sudor y a pólvora, y a ti no te inquieta tanto como debería.",
+      "Oyes una gota que cae al fondo, lenta, como un reloj que no tiene prisa. El carbón brilla húmedo en la pared, igual que una piel recién lavada. Los cuadros de entibo, recién puestos, crujen cada poco. La mina respira y se acomoda a ellos. Huele a sudor y a pólvora de barreno, y el calor te pega la camisa a la espalda. Aquí había gente hace nada. Deberías inquietarte más de lo que lo haces."
+    ]
+  },
+  {
+    "sala": "frente_trabajo",
+    "tramo": 75,
+    "textos": [
+      "Tu lámpara tiembla y la luz se arrastra por la pared. Las sombras de los cuadros de entibo se estiran y se encogen al compás de tu respiración. La capa de carbón brilla húmeda, como un animal que acaba de lamerse. La madera recién puesta cruje despacio, acomodándose al peso de la montaña. Huele a sudor y a pólvora de barreno, un olor de casa. En algún sitio gotea el agua, y tu pulso se pone a su paso sin que se lo pidas.",
+      "Cae una gota y tarda en caer la siguiente. Cuentas hasta once, sin darte cuenta. Huele a sudor y a pólvora de barreno, y el calor te pega la camisa a la espalda. La capa de carbón brilla húmeda en la pared, como si también ella acabara de sudar. Los cuadros de entibo, recién puestos, crujen bajito. Suena a algo que se acomoda para dormir contigo.",
+      "Notas la garganta seca y el pecho lento, como si respirases al compás de la mina. El calor no te molesta. Los cuadros de entibo, recién puestos, crujen igual que huesos que se acomodan. La veta brilla húmeda en la pared y parece sudar contigo. Al fondo gotea el agua, despacio, como un reloj que no tiene prisa por ti."
     ]
   },
   {
     "sala": "tunel_servicio",
     "tramo": 0,
     "textos": [
-      "La madera podrida del entibo cruje a cada paso. Unos raíles comidos por el óxido se pierden en la oscuridad. El túnel debería subir hacia la bocamina, pero lo tapona un derrumbe reciente, y una bajada estrecha se hunde hacia el este.",
-      "Huele a humedad y, muy débil, a cera de vela, aunque aquí no hay velas. Los raíles de las vagonetas apenas se ven bajo el polvo. Arriba, las piedras del derrumbe todavía conservan un calor que no les corresponde.",
-      "El techo es bajo y tu lámpara apenas alcanza al derrumbe que corta la subida. Pones la mano en una de las piedras y está caliente. A tus pies, los raíles oxidados siguen hacia la única bajada que queda."
+      "La madera podrida del entibo cruje de vez en cuando. Cada vez, se te encoge el estómago. El túnel es estrecho y lleva años sin que la compañía se acuerde de él. Hay un derrumbe reciente, y al acercar la mano notas las piedras aún calientes. Huele a humedad y, muy débil, a cera de vela.",
+      "Huele a humedad y, muy débil, a cera de vela. El olor desentona en un sitio donde nadie ha encendido nada en años. Los raíles de vagoneta, oxidados, se pierden en la oscuridad. La compañía abandonó el túnel y no se molestó en recoger ni eso. De vez en cuando cruje la madera podrida del entibo. Procuras no respirar muy fuerte.",
+      "Bajo las botas notas el hierro de los raíles, áspero de óxido. Se pierden en la oscuridad y no ves dónde acaban. El aire huele a humedad y, muy débil, a cera de vela. La madera podrida del entibo cruje de vez en cuando. La compañía se fue de aquí hace tiempo, y el techo parece el único que no se ha enterado."
+    ]
+  },
+  {
+    "sala": "tunel_servicio",
+    "tramo": 25,
+    "textos": [
+      "Huele a humedad y, debajo, muy débil, a cera de vela. Hace unos minutos te habría extrañado. Ahora solo te inquieta que te resulte familiar, como el olor de una casa donde viviste de niño.\n\nLa madera podrida del entibo cruje de vez en cuando. Los raíles oxidados se pierden en la oscuridad. Ya no te sobresaltas y cuentas los crujidos como quien cuenta campanadas.",
+      "Bajo la suela notas el hierro de los raíles, áspero de óxido. Se pierden en la oscuridad y nadie los ha mirado desde hace años. La madera podrida del entibo cruje de vez en cuando. Ya no te sobresalta, y eso tampoco te tranquiliza. Huele a humedad y, muy débil, a cera de vela. Es un olor que conoces, aunque no sabrías decir de dónde.",
+      "Tu lámpara dibuja un círculo amarillo que tiembla sobre las paredes. Más allá, la sombra se traga unos raíles oxidados. La madera podrida del entibo cruje de vez en cuando, como un viejo que cambia de postura en la silla. Huele a humedad y, muy débil, a cera de vela. Ese olor te suena de casa, y ya no te sorprende que lo haga aquí."
+    ]
+  },
+  {
+    "sala": "tunel_servicio",
+    "tramo": 50,
+    "textos": [
+      "Bajo las botas notas el hierro de los raíles, áspero de óxido y frío como un hueso. Se pierden en la oscuridad, y el túnel parece una garganta que lleva años sin tragar. La madera podrida del entibo cruje de vez en cuando. Será la mina, que respira. Huele a humedad y, muy débil, a cera de vela. La compañía abandonó este sitio, y a ti no te sorprende demasiado.",
+      "La luz de tu lámpara tiembla y aprieta las sombras contra las paredes. Los raíles oxidados asoman unos metros y luego se pierden en la oscuridad. La madera podrida del entibo cruje de vez en cuando, como un pecho viejo que respira. Huele a humedad y, muy débil, a cera de vela. Deberías tener más miedo. Te sientes casi en casa, dentro de esta garganta.",
+      "Huele a humedad y, por debajo, muy débil, a cera de vela. Es un detalle tonto, pero te quedas con él.\n\nEl túnel es angosto y las paredes parecen subir y bajar muy despacio, como si la mina respirara. La madera podrida del entibo cruje de vez en cuando. Unos raíles oxidados se pierden en la oscuridad.\n\nDeberías tener más miedo. Te encoges de hombros y sigues respirando su aire."
+    ]
+  },
+  {
+    "sala": "tunel_servicio",
+    "tramo": 75,
+    "textos": [
+      "La llama de tu lámpara apenas alcanza un par de metros. Las sombras del entibo se estiran y se encogen al compás de tu respiración, o quizá de la suya. Los raíles oxidados asoman un trecho y se pierden en la oscuridad, como si ya conocieran el camino. Huele a humedad y, muy débil, a cera de vela. La madera podrida cruje de vez en cuando. No te asusta: suena a alguien que se acomoda para dormir.",
+      "Huele a humedad y, muy debajo, a cera de vela. Es un olor pequeño y doméstico, como el de una casa donde acaban de apagar algo.\n\nLa madera podrida del entibo cruje de vez en cuando. Suena a respiración de alguien que duerme y no quiere despertarte. Los raíles oxidados se pierden en la oscuridad, y no te cuesta seguirlos con la mirada.\n\nEl túnel está abandonado, pero no se siente solo. Te recibe sin reproche, como a un hijo que vuelve tarde.",
+      "El frío te entra por la garganta y se queda en el pecho, como si siempre hubiera vivido ahí. Respiras despacio. El aire sabe a humedad y, muy débil, a cera de vela. De vez en cuando cruje la madera podrida del entibo. Suena como tus rodillas, y te tranquiliza. Los raíles oxidados se pierden en la oscuridad, y tú notas que tampoco tienes prisa."
     ]
   },
   {
     "sala": "hornacina",
     "tramo": 0,
     "textos": [
-      "Lo primero que oyes es el chisporroteo de las velas y un rezo entre dientes. Una imagen de Santa Bárbara preside el altar desde una hornacina tallada en la roca, entre velas que nadie debería haber encendido. Las paredes están cubiertas de exvotos de cera: piernas, manos, pulmones.",
-      "Huele a sebo quemado y a incienso barato. La luz de las velas tiembla sobre la Santa y sobre los exvotos que cuelgan de la roca. Debajo de los nombres de los mineros, hay inscripciones mucho más antiguas que la mina.",
-      "El altar es roca viva, gastada en el centro por generaciones de rodillas. Sobre él, la Santa mira al frente con los ojos recién pintados. Al fondo de la capilla, un pozo de bajada exhala un frío que las velas no consiguen espantar."
+      "Lo primero que oyes es el chisporroteo de unas llamas. Nadie debería haberlas encendido. Huele a sebo quemado y a incienso barato, como en la iglesia del pueblo cuando no hay para más.\n\nSanta Bárbara preside desde su hornacina, tallada en la roca. Tienes la costumbre de santiguarte ante ella. Hoy dudas de a quién se lo estarías haciendo.",
+      "Huele a sebo quemado y a incienso barato. Algo chisporrotea en la penumbra, y nadie debería haberlo encendido. Santa Bárbara preside el altar desde su hornacina, tallada en la propia roca. Tiene el gesto sereno, demasiado para este sitio. En la piedra hay inscripciones mucho más antiguas que la mina, y eso no tiene ninguna gracia.",
+      "Apoyas la mano en la pared y los dedos encuentran surcos. Son inscripciones, y alguien las talló mucho antes de que existiera la mina. Retiras la mano más deprisa de lo que quisieras.\n\nSanta Bárbara preside desde su hornacina en la roca. Chisporrotean unas llamas que nadie debería haber encendido. El aire huele a sebo quemado y a incienso barato.\n\nTe santiguas por si acaso."
+    ]
+  },
+  {
+    "sala": "hornacina",
+    "tramo": 25,
+    "textos": [
+      "Huele a sebo quemado y a incienso barato. Es el olor de la iglesia de tu pueblo el día de difuntos, y ya no te extraña que aquí abajo huela igual.\n\nSanta Bárbara preside desde una hornacina tallada en la roca. Tiene la mirada recogida de todas las santas. La miras un segundo de más, por si te devuelve algo.\n\nHay inscripciones en la pared, mucho más viejas que la mina. No sabes leerlas. Aun así, te suenan, como te sonaría el rezo de una abuela en una lengua que nunca aprendiste.",
+      "Apoyas la mano en la pared y los dedos caen en unos surcos. Son inscripciones. La roca las lleva puestas desde mucho antes de que existiera la mina. Huele a sebo quemado y a incienso barato, igual que en la iglesia de tu pueblo, y eso te inquieta menos de lo que debería. Desde su hornacina, Santa Bárbara vigila unas llamas que chisporrotean. Nadie debería haberlas encendido."
+    ]
+  },
+  {
+    "sala": "hornacina",
+    "tramo": 50,
+    "textos": [
+      "Apoyas la mano en la pared y la roca está tibia. Notas un pulso muy lento, como el de una garganta que traga.\n\nHuele a sebo quemado y a incienso barato. Santa Bárbara preside el altar desde una hornacina tallada en la propia piedra.\n\nAlgunas inscripciones son mucho más antiguas que la mina. Deberían inquietarte. Las miras un rato con más curiosidad que miedo.",
+      "Tu lámpara dibuja un círculo amarillo y las sombras se pegan a la roca. Las paredes respiran despacio, como una garganta que duerme. Huele a sebo quemado y a incienso barato. Unas llamas que nadie debería haber encendido chisporrotean en el aire quieto. Las inscripciones de la roca son mucho más viejas que la mina, y no te asustas tanto como deberías.",
+      "Una llama chisporrotea y la sombra de la roca se encoge y vuelve a crecer. Nadie debería haberla encendido. Huele a sebo quemado y a incienso barato, de ese que se compra por cumplir. La pared respira despacio, como la garganta de algo que reza con la boca cerrada. En la roca hay inscripciones mucho más viejas que la mina. Piensas que es lógico: la capilla es de otros, y tú solo vienes de visita."
+    ]
+  },
+  {
+    "sala": "hornacina",
+    "tramo": 75,
+    "textos": [
+      "La luz de tu lámpara tiembla y la sombra de tu cabeza se alarga por la roca, mansa, como quien vuelve a casa. Las paredes están cubiertas de piernas, manos y pulmones de cera. Alguien los colgó con cuidado, uno junto a otro, y brillan un poco al pasar la llama. Huele a sebo quemado y a incienso barato. Hay inscripciones mucho más antiguas que la mina, y no te extraña que parezcan escritas para ti.",
+      "Algo chisporrotea con un ruido muy suave, como quien carraspea para no molestar. Son las llamas del altar. Nadie debería haberlas encendido, pero arden con tanto esmero que casi dan ganas de darles las gracias.\n\nHuele a sebo quemado y a incienso barato. En las paredes hay piernas, manos y pulmones de cera, colgados con cariño, cada uno con su promesa. Te miran sin reproche. La roca respira despacio y te sorprendes respirando igual, como si siempre hubieras sido parte de ella.",
+      "El pecho se te afloja al entrar, como si te quitaran una mano de encima. La garganta, en cambio, se te cierra un poco. Huele a sebo quemado y a incienso barato, y lo respiras con gusto, casi con hambre. Santa Bárbara te mira desde su hornacina con cara de saber a qué has venido. Las inscripciones de la roca son más viejas que la mina y parecen escritas para ti. Aquí nadie te pide que te vayas."
     ]
   },
   {
     "sala": "pozo_inundado",
     "tramo": 0,
     "textos": [
-      "Cada goteo resuena el doble en esta sala amplia. El suelo acaba en una laguna de agua negra y quieta, y al norte la galería se hunde en ella hasta el techo. En la orilla, alguien ha apilado huesos de mula, mondados.",
-      "El agua huele a hierro, como la sangre. Tu lámpara no consigue reflejarse en la laguna: la luz se hunde en ella. Las escaleras de mano por las que has bajado son lo único que parece hecho por hombres.",
-      "Notas el frío en las rodillas antes de verlo: la laguna ocupa casi toda la sala, negra e inmóvil. Al norte, el agua llega hasta el techo de la galería. Los huesos de mula de la orilla brillan, limpios."
+      "Una gota cae en la oscuridad y el eco te la devuelve multiplicada. Después cae otra, y ya no sabes cuál es la de verdad. El suelo termina en una laguna de agua negra. No tiene ni una onda. Huele a hierro, como la sangre, y el sabor te llega hasta la lengua.",
+      "Huele a hierro, como la sangre. El suelo termina en una laguna de agua negra que no se mueve. No hay ni una onda. El frío te sube desde las suelas de las botas. Cae una gota en algún sitio y el eco la devuelve multiplicada, una y otra vez, hasta que ya no sabes cuál es la de verdad.",
+      "Bajo las botas, la roca está mojada y resbala. A pocos pasos el suelo se acaba en una laguna de agua negra. No se mueve. Ni siquiera tiembla donde cae el goteo.\n\nEl agua huele a hierro, como la sangre. Cada gota que cae suena después diez veces, cada vez más lejos. Respiras más despacio, por si acaso el pozo también te escucha a ti."
+    ]
+  },
+  {
+    "sala": "pozo_inundado",
+    "tramo": 25,
+    "textos": [
+      "El agua huele a hierro, a sangre vieja. Ya no te revuelve el estómago. Incluso te resulta familiar, como las manos al salir del tajo.\n\nEl suelo se acaba en una laguna negra y quieta. En algún punto cae un goteo. El eco lo devuelve multiplicado y largo, y tardas en darte cuenta de que lo estás contando.",
+      "Las suelas te resbalan sobre la piedra mojada. El suelo acaba en una laguna de agua negra, tan quieta que parece sólida. Huele a hierro, a sangre. Ya no te revuelve el estómago, y eso es lo que más te inquieta: lo reconoces, como el olor de una casa. Cae un goteo y el eco lo devuelve multiplicado, largo, hasta que ya no sabes cuántas gotas son.",
+      "La llama de tu lámpara tiembla y estira tu sombra sobre la roca. Al llegar al borde del agua, la luz se acaba. La laguna es negra y no se mueve. Huele a hierro, a sangre, y notas que ya no te sorprende. Ese olor te resulta familiar, como de casa. Cae un goteo y el eco lo devuelve multiplicado, largo, como si el pozo lo contara despacio."
+    ]
+  },
+  {
+    "sala": "pozo_inundado",
+    "tramo": 50,
+    "textos": [
+      "La piedra mojada resbala bajo tus botas. Unos pasos más allá el suelo se acaba y empieza una laguna de agua negra, tan quieta que no sabes dónde termina la roca y dónde empieza el reflejo. El agua huele a hierro, como la sangre. Cada goteo vuelve del fondo multiplicado, y la mina respira despacio con ese sonido, como una garganta que aún no ha decidido tragar. Deberías tener más miedo. Será el frío, que no deja sitio para casi nada más.",
+      "La llama de tu lámpara apenas araña la oscuridad. Las sombras se estiran por la roca y se encogen otra vez, como si las paredes respiraran. El suelo acaba en una laguna de agua negra, tan quieta que parece cristal. Huele a hierro, como la sangre. Un goteo cae en algún sitio y el eco lo devuelve multiplicado, largo, rumiado por la garganta de la mina. Deberías tener más miedo. Lo dejas para luego.",
+      "Una gota cae en algún punto y el eco te la devuelve multiplicada. Luego otra, y otra más. El suelo acaba en una laguna de agua negra que no se mueve. Huele a hierro, como la sangre. Las paredes rezuman y parecen respirar despacio, y la galería entera es una garganta que traga sin prisa. Deberías sentir más miedo. Solo notas el frío en los dedos."
+    ]
+  },
+  {
+    "sala": "pozo_inundado",
+    "tramo": 75,
+    "textos": [
+      "La llama de tu lámpara apenas toca el agua. La luz se queda en la superficie y no entra. Tu sombra se alarga sobre la laguna negra y quieta, como si volviera a casa.\n\nEl agua huele a hierro, como la sangre. Es un olor conocido y casi reconforta.\n\nCae una gota y el eco la devuelve multiplicada, con paciencia, una y otra vez. La roca respira contigo. Hace rato que tú respiras con ella.",
+      "Una gota cae y el eco te la devuelve multiplicada. Parece que el pozo cuenta despacio lo que lleva dentro. El suelo acaba en una laguna de agua negra, tan quieta que podrías creerla sólida. Huele a hierro, a sangre. No te molesta. Es un olor de casa, como el del puchero que otro dejó en la lumbre. Respiras al compás del agua, o ella al tuyo, y ya no sabrías decir quién empezó.",
+      "El frío te entra por la garganta y se te queda en el pecho, como un huésped que ya sabe dónde está la cama. Respiras despacio. El cansancio no pesa: te sostiene.\n\nEl suelo acaba en una laguna de agua negra y quieta. Huele a hierro, a sangre. No te molesta. Es un olor de casa.\n\nCae un goteo en algún sitio y el eco lo devuelve multiplicado, una vez y otra. Ya no sabes si ese latido es de la mina o tuyo."
     ]
   },
   {
     "sala": "galerias_viejas",
     "tramo": 0,
     "textos": [
-      "Las paredes son lisas como el interior de una garganta, curvas, sin una sola marca de pico. El aire pica de grisú y huele a cera fría. En un rincón, un hombre acurrucado balbucea sin parar.",
-      "Del pozo de bajada sube un silbido de gas y, debajo, algo que se parece demasiado a una respiración. Junto a la pared, una procesión de cadáveres sostiene velas apagadas, de rodillas, en fila. Nadie excavó estas galerías.",
-      "La roca bajo tus pies es lisa, demasiado lisa, y tus pasos no hacen eco. A la luz de la lámpara, las paredes brillan como si sudaran. Una fila de muertos con velas apagadas mira hacia el pozo de bajada, y en un rincón alguien balbucea."
+      "Oyes un silbido de gas, fino y constante. Debajo, algo parecido a una respiración. Tardas en admitir que no es el viento.\n\nLas paredes son lisas como el interior de una garganta. Ningún pico dejó esas superficies. Nadie las excavó.\n\nEl aire te pica en la nariz y huele a grisú y a cera fría. Un minero sabe que aquí no debería arder nada.",
+      "Huele a grisú y a cera fría. El aire te pica en la nariz y en los ojos. Las paredes son lisas como el interior de una garganta. Ningún pico dejó marca en ellas, y eso te gusta menos que el olor. En un rincón hay un hombre acurrucado que balbucea. No distingues las palabras, y casi lo agradeces.",
+      "Apoyas la palma en la pared y no encuentras ni una veta ni una marca de pico. Es lisa como el interior de una garganta. Ningún minero ha trabajado aquí.\n\nEl aire te escuece en la nariz. Huele a grisú y a cera fría.\n\nEn un rincón, un hombre se encoge y balbucea. No le entiendes ni una palabra, y tampoco estás seguro de querer entenderlo."
+    ]
+  },
+  {
+    "sala": "galerias_viejas",
+    "tramo": 25,
+    "textos": [
+      "Huele a cera fría y, debajo, a grisú. El aire te pica en la nariz y en los ojos. Esa cera te suena: es la de la iglesia de tu pueblo el día de difuntos. Las paredes son lisas como el interior de una garganta, y ya casi no te sorprende. Hay una procesión de cadáveres que no llegó a ninguna parte. Te sorprende más no sentir miedo.",
+      "Apoyas la mano en la pared. Es lisa como el interior de una garganta. Ningún pico ha pasado por aquí, y ya ni te sorprende.\n\nEl aire pica en la nariz. Huele a grisú y a cera fría. Esa cera te suena de algo, de una misa o de un velatorio, no sabrías decir de cuál.\n\nEn un rincón, un hombre acurrucado balbucea sin parar. Al cabo de un rato dejas de oírlo, como se deja de oír un reloj.",
+      "La luz de tu lámpara resbala por la roca sin encontrar un solo corte de pico. Las sombras se estiran y se encogen con la llama, como si las paredes las tragasen. Todo es liso, igual que el interior de una garganta. Ya no te extraña.\n\nEl aire pica en la nariz. Huele a grisú y a cera fría, y ese olor a misa de difuntos te resulta familiar. Llevar una llama aquí es una temeridad, pero ya ni lo piensas. Por debajo del silbido del gas se oye algo parecido a una respiración."
+    ]
+  },
+  {
+    "sala": "galerias_viejas",
+    "tramo": 50,
+    "textos": [
+      "La palma de tu mano resbala por la pared. Está lisa, sin una sola marca de pico, como el interior de una garganta. Nadie excavó esto. El aire pica en la nariz y huele a grisú y a cera fría. Se oye un silbido de gas y, por debajo, algo parecido a una respiración. Piensas que deberías asustarte y lo dejas para más tarde.",
+      "La llama de tu lámpara tiembla y estira tu sombra sobre la roca. Las paredes son lisas como el interior de una garganta, y la luz resbala por ellas sin agarrarse a nada. El aire pica en la nariz y huele a grisú y a cera fría. Hay cadáveres en fila, restos de una procesión que no llegó a ninguna parte. Deberías sentir más miedo, pero solo te preocupa que la llama aguante.",
+      "Pasas la mano por la pared y no encuentras ni una marca de pico. La roca es lisa como el interior de una garganta. Piensas que debería inquietarte más de lo que te inquieta.\n\nEl aire pica en la nariz. Huele a grisú y a cera fría.\n\nEn un rincón hay un hombre acurrucado. Balbucea sin parar, muy bajo, y no levanta la vista."
+    ]
+  },
+  {
+    "sala": "galerias_viejas",
+    "tramo": 75,
+    "textos": [
+      "La llama de tu lámpara resbala por la pared sin encontrar una sola grieta. Las sombras se estiran despacio, con calma, como si te hicieran sitio. La roca es lisa como el interior de una garganta, y aquí nadie ha picado nunca.\n\nEl aire pica en la nariz. Huele a grisú y a cera fría. Los restos de una procesión esperan en fila, con las manos cerradas sobre nada, tan pacientes que casi dan envidia. Respiras al mismo ritmo que la galería y no recuerdas haber empezado a hacerlo.",
+      "Lo primero que notas es la cera. Huele a cera fría, como en una iglesia donde acaban de apagarlo todo. Detrás viene el grisú, que te pica en la nariz.\n\nLas paredes son lisas como el interior de una garganta. No ves marcas de pico ni de barreno. Nadie cavó esto, pero tampoco parece que le moleste que lo recorras.\n\nUn silbido de gas sube desde el fondo. Detrás hay algo parecido a una respiración, lenta y paciente. Tardas un rato en darte cuenta de que tu pecho ya la sigue.",
+      "Notas el frío en el pecho antes que el cansancio. La garganta te pica a cada respiración. El aire huele a grisú y a cera fría.\n\nLas paredes son lisas, como el interior de una garganta. Ningún pico dejó marca en ellas.\n\nEn un rincón, un hombre balbucea bajito, como quien arrulla a un niño. Te sorprende lo poco que te molesta. Respiras al mismo compás que la piedra."
     ]
   },
   {
     "sala": "garganta",
     "tramo": 0,
     "textos": [
-      "La sima no tiene fondo, o el fondo está tan lejos que da igual. Una luz verdosa sale de la propia roca, y las paredes están forradas de una membrana tibia que late. De lo hondo sube una respiración lenta y enorme.",
-      "Huele a carne tibia y a tierra recién removida. La luz verde no viene de ninguna parte y de todas. Arriba, muy arriba, una chimenea antigua y estrecha promete el monte."
+      "Lo primero que oyes es una respiración. Es lenta, enorme, y sube de muy abajo. Las paredes están cubiertas de una membrana tibia que late. La luz verdosa sale de la propia roca, no de ninguna lámpara. Huele a carne tibia y a tierra recién removida, como en un camposanto con la fosa abierta.",
+      "Huele a carne tibia y a tierra recién removida. Es olor de despensa y de fosa a la vez. Las paredes están cubiertas de una membrana que late, despacio, como si durmiera. De lo hondo sube una respiración enorme. No ves el fondo y, a estas alturas, prefieres no verlo.",
+      "Apoyas la mano en la pared y está tibia. Una membrana la cubre y late bajo tu palma, despacio, como el flanco de una vaca dormida. La luz verdosa sale de la propia roca, sin que nada la encienda. Abajo no se ve el fondo. De allí sube una respiración lenta y enorme, con olor a carne tibia y a tierra recién removida."
     ]
   },
   {
     "sala": "garganta",
     "tramo": 25,
     "textos": [
-      "La respiración de lo hondo te resulta familiar, como la de alguien que duerme en el cuarto de al lado. Las paredes laten bajo su membrana tibia, a la luz verdosa de la roca. Arriba, la chimenea antigua parece más lejos de lo que está.",
-      "Te quedas mirando la sima más de lo que deberías. Las paredes, forradas de membrana, laten despacio, y la luz verde te parece casi acogedora. Huele a tierra removida y a carne tibia, y eso tampoco te molesta tanto."
+      "Huele a carne tibia y a tierra recién removida. Ya no te revuelve el estómago, y eso te inquieta más que el olor. La membrana que cubre las paredes late despacio. Su calor te recuerda al flanco de una vaca en el establo, y esa familiaridad te incomoda. De lo hondo sube una respiración enorme, y tu pecho empieza a acompasarse con ella.",
+      "Apoyas la mano en la pared y está tibia. Una membrana la cubre y late bajo tus dedos, despacio. Ya no la retiras. De lo hondo sube una respiración lenta y enorme, y la reconoces: es el resuello de un hombre que duerme después del turno. Huele a tierra recién removida, como el día de un entierro.",
+      "Tu lámpara dibuja sombras flacas sobre la pared. La luz verdosa que sale de la roca las borra casi todas. Ya no te sorprende que no venga de ninguna parte. Una membrana tibia cubre la piedra y late despacio. Reconoces ese ritmo y no sabes de qué. De lo hondo sube una respiración lenta y enorme, como la de tu padre dormido después del turno de noche."
     ]
   },
   {
     "sala": "garganta",
     "tramo": 50,
     "textos": [
-      "La sima respira, y tú respiras con ella sin querer. Las paredes no están forradas de membrana: son membrana, tibia, viva, que se tensa y se afloja. La luz verde sale de la roca como de una herida que no duele.",
-      "Esto no es una cueva: es una garganta, y estás dentro. De lo hondo sube el aliento, lento y enorme. La chimenea de arriba parece una salida para otros, no para ti."
+      "Apoyas la mano en la pared. Está tibia y blanda, y late bajo la palma como un pulso ajeno. Del fondo de la sima sube una respiración lenta y enorme, y la membrana se hincha y se afloja a su compás. Huele a carne tibia y a tierra recién removida. Has trabajado en sitios peores, piensas, y no estás seguro de que sea mentira.",
+      "La llama de tu lámpara dibuja sombras pequeñas y amarillas. La luz verdosa que sale de la propia roca se las come. Una membrana tibia cubre las paredes y late despacio, como un pulso ajeno. De lo hondo sube una respiración lenta y enorme que te mueve el pelo de la frente. Piensas que tendrías que asustarte, y lo dejas para más tarde.",
+      "Lo primero que notas es que la pared está tibia. Una membrana la cubre y late despacio, con un pulso que no es el tuyo. La luz verdosa sale de la propia roca. De lo hondo, donde no se ve el fondo, sube una respiración lenta y enorme. Huele a carne tibia y a tierra recién removida. Deberías tener más miedo, pero te parece una galería como cualquier otra, solo que con peor carácter."
+    ]
+  },
+  {
+    "sala": "garganta",
+    "tramo": 75,
+    "textos": [
+      "Tu lámpara hace sombras pequeñas y amarillas que se encogen ante la luz verde. Esa luz sale de la propia roca y no necesita tu llama para nada. Las paredes están cubiertas de una membrana tibia que late despacio, con paciencia de madre. De lo hondo sube una respiración lenta y enorme, y tu pecho la acompaña sin que se lo hayas pedido. Huele a carne tibia y a tierra recién removida, y no te resulta un mal olor.",
+      "Lo primero que notas es el calor de la pared. Una membrana la cubre y late despacio, como el pulso de un niño dormido. Huele a carne tibia y a tierra recién removida. Desde lo hondo sube una respiración lenta y enorme. Tu pecho se acompasa a ella sin que nadie se lo pida, y te parece lo más natural del mundo.",
+      "El frío te entra por la garganta y, al llegar al pecho, ya es tibio. Te pesan las piernas, pero no tienes prisa. Las paredes son una membrana que late despacio, y tu pulso se acompasa con ella sin que lo decidas. De lo hondo sube una respiración lenta y enorme, y tus costillas la siguen. Huele a carne tibia y a tierra recién removida. Es un olor de casa."
     ]
   }
 ]

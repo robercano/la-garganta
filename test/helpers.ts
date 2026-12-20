@@ -25,4 +25,4 @@ export async function fight(g: GameSession, target: string): Promise<string> {
 }
 
 export const LIGHT = ["coger lampara", "coger carburo", "combinar lampara con carburo", "combinar lampara con cantimplora", "coger pico", "equipar pico"];
-export const TO_HORNACINA = ["este", "coger cuerda", "coger trapo", "bajar"];
+export const TO_HORNACINA = ["este", "coger cuerda", "coger trapo", "bajar con cuidado"];

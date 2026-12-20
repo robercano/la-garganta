@@ -7,7 +7,7 @@ import type { Command, Candidate, Ref } from "./parser.js";
 import { evalAll, type CondContext } from "./conditions.js";
 import { ev, type GameEvent } from "./events.js";
 import { pick, roll } from "./rng.js";
-import type { Direction, GraftSlot, EquipSlot, Item } from "./schema.js";
+import type { Direction, GraftSlot, EquipSlot, Item, Location } from "./schema.js";
 import type { PackData } from "./schema.js";
 type PackReaccion = PackData["reacciones"][number];
 import { GRAFT_SLOTS } from "./schema.js";
@@ -19,10 +19,11 @@ export interface TurnResult {
 
 const FREE_VERBS = new Set(["inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
 // En combate se puede cambiar de arma, pero cuesta el turno: el enemigo ataca mientras tanto.
-const COMBAT_VERBS = new Set(["atacar", "huir", "consumir", "usar", "equipar", "desequipar", "inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
+const COMBAT_VERBS = new Set(["atacar", "esquivar", "cubrirse", "huir", "consumir", "usar", "equipar", "desequipar", "inventario", "mapa", "salidas", "estado", "ayuda", "mirar", "examinar"]);
 
 class Turn {
   events: GameEvent[] = [];
+  combatStarted = false; // el combate empezó este turno: el enemigo solo hace su señal
   constructor(public s: GameState, public pack: Pack) {}
   ctx(npc?: string): CondContext { return { state: this.s, pack: this.pack, npc }; }
   ok(conds: readonly string[], npc?: string) { return evalAll(conds, this.ctx(npc)); }
@@ -58,6 +59,9 @@ export function apply(state: GameState, pack: Pack, cmd: Command): TurnResult {
   const failed = t.events.length > before && t.events.slice(before).every((e) => e.tipo === "error" || e.tipo === "reaccion");
   if (!FREE_VERBS.has(cmd.verbo) && !failed) {
     t.s.turno++;
+    lightTick(t);
+    // La cautela cuesta: un movimiento con cuidado gasta un turno más de luz (guía §7b)
+    if ((cmd.verbo === "ir" || cmd.verbo === "cruzar") && cmd.cuidado) { t.s.turno++; lightTick(t); }
     otherTurns(t, cmd);
   }
   checkEndings(t);
@@ -96,7 +100,10 @@ export function catalog(pack: Pack): Candidate[] {
 
 function run(t: Turn, cmd: Command) {
   switch (cmd.verbo) {
-    case "ir": return go(t, cmd.dir);
+    case "ir": return go(t, cmd.dir, cmd.cuidado);
+    case "acercarse": return approach(t, cmd.obj);
+    case "cruzar": return cross(t, cmd.obj, cmd.cuidado);
+    case "registrar": return search(t, cmd.obj);
     case "mirar": return enterRoom(t, false, true);
     case "inventario": return inventory(t);
     case "mapa": return t.events.push(ev("mapa", renderMap(t.s, t.pack)));
@@ -115,6 +122,7 @@ function run(t: Turn, cmd: Command) {
     case "atacar": return attackCmd(t, cmd.obj, cmd.con);
     case "cortar": return cut(t, cmd.obj);
     case "huir": return flee(t);
+    case "esquivar": case "cubrirse": return t.s.combate ? t.say(cmd.verbo === "esquivar" ? "Te apartas de un salto." : "Te cubres como puedes.") : t.err(cmd.verbo === "esquivar" ? "No hay nada que esquivar. De momento." : "No hay nada de lo que cubrirse. De momento.");
     case "hablar": return talk(t, cmd.obj);
     case "rezar": case "esperar": return roomAction(t, cmd.verbo);
     case "escuchar": case "oler": return cmd.obj ? senseObject(t, cmd.verbo, cmd.obj) : roomAction(t, cmd.verbo);
@@ -122,14 +130,86 @@ function run(t: Turn, cmd: Command) {
   }
 }
 
-function go(t: Turn, dir: Direction) {
+function go(t: Turn, dir: Direction, cuidado = false) {
   if (t.s.combate) return t.err("Con esa cosa encima no puedes irte sin más. Puedes intentar huir.");
   const exit = t.room.salidas[dir];
   if (!exit || !t.ok(exit.visible_si)) return t.err("No puedes ir por ahí.");
   if (!t.ok(exit.si)) return t.err(exit.bloqueo);
+  // A oscuras se puede ir a tientas por donde ya has estado, pero no meterse donde nunca has pisado
+  if (exit.a && !hasLight(t) && t.pack.location(exit.a).oscura && !t.s.salas[exit.a]?.explorada) {
+    return t.err("A oscuras no te atreves a meterte por donde nunca has estado. Necesitas luz.");
+  }
+  const from = t.s.sala;
+  const peligro = t.room.peligros.find((p) => p.salida === dir && t.ok(p.si));
+  if (peligro) {
+    hazard(t, peligro, cuidado);
+    if (t.s.vida <= 0 || t.s.sala !== from) return; // el descuido te ha matado o te ha llevado a otra parte
+  } else if (cuidado) t.say("Avanzas despacio, tanteando cada paso.");
   if (exit.texto) t.say(exit.texto);
   applyEffects(t, exit.efectos);
   if (exit.a) moveTo(t, exit.a);
+}
+
+type Hazard = Location["peligros"][number];
+const hazardKnown = (t: Turn, p: Hazard) => !!t.s.flags[`peligro_${p.id}`];
+
+/** Pasar por un peligro: con cuidado se revela o se cruza bien; sin cuidado se paga (guía §7b). */
+function hazard(t: Turn, p: Hazard, cuidado: boolean) {
+  const known = hazardKnown(t, p);
+  if (cuidado) {
+    if (!known) return reveal(t, p);
+    if (p.recurrente) t.say(p.cruce ?? "Pasas con cuidado, como ya sabes.");
+    return;
+  }
+  if (known && !p.recurrente) return; // ya lo has resuelto
+  const conocido = known && p.recurrente;
+  t.say(conocido ? (p.descuido_conocido ?? p.descuido) : p.descuido);
+  setFlag(t, `peligro_${p.id}`, true); // lo aprendes por las malas
+  applyEffects(t, conocido && p.efectos_descuido_conocido.length ? p.efectos_descuido_conocido : p.efectos_descuido);
+}
+
+function reveal(t: Turn, p: Hazard) {
+  t.say(p.cautela);
+  setFlag(t, `peligro_${p.id}`, true);
+  applyEffects(t, p.efectos_cautela);
+}
+
+/** «acercarse despacio a las rocas»: si son el indicio de un peligro, lo revela sin pasar. */
+function approach(t: Turn, ref: Ref) {
+  if (ref.kind !== "item") return t.err(ref.kind === "enemigo" ? "Si te acercas más, será para pelear." : "Ya estás bastante cerca.");
+  const p = t.room.peligros.find((x) => x.objeto === ref.id && t.ok(x.si));
+  if (p && !hazardKnown(t, p)) return reveal(t, p);
+  if (p) return t.say(p.recurrente ? "Ya lo conoces. Lo que importa es pasarlo con cuidado cada vez." : "Ya sabes lo que había ahí.");
+  const it = t.pack.item(ref.id);
+  t.say(`Te acercas con cuidado. ${itemText(t, it)}`);
+}
+
+/** «cruzar el paso estrecho»: tomar la salida que guarda ese peligro. */
+function cross(t: Turn, ref: Ref, cuidado = false) {
+  const p = ref.kind === "item" ? t.room.peligros.find((x) => x.objeto === ref.id && t.ok(x.si)) : undefined;
+  if (!p) return react(t, "usar", ref) || t.err("No hay nada que cruzar ahí. Di hacia dónde quieres ir.");
+  go(t, p.salida, cuidado);
+}
+
+/** «registrar X»: buscar a fondo. Recupera lo que llevaba tu cadáver o encuentra lo escondido. */
+function search(t: Turn, ref: Ref) {
+  if (ref.kind !== "item") return t.err(ref.kind === "npc" ? "No se va a dejar." : "Primero tendría que estar muerto.");
+  const it = t.pack.item(ref.id);
+  const R = t.pack.quest.refugio;
+  if (R && it.id === R.cadaver && t.s.cadaver) {
+    const got = t.s.cadaver.objetos;
+    if (!got.length) return t.say("Ya no llevas nada encima. Quiero decir: ya no lleva nada encima.");
+    t.s.inventario.push(...got);
+    t.s.cadaver.objetos = [];
+    return t.say(`Le registras los bolsillos a tu propio cuerpo. Recuperas ${list(got.map((g) => t.pack.item(g).nombre))}.`);
+  }
+  const key = `registrar:${it.id}`;
+  if (it.al_registrar && !t.s.usos_hechos.includes(key) && t.ok(it.al_registrar.si)) {
+    t.s.usos_hechos.push(key);
+    t.say(it.al_registrar.texto);
+    return applyEffects(t, it.al_registrar.efectos);
+  }
+  t.say(`Registras ${it.nombre} a fondo. No encuentras nada más.`);
 }
 
 function moveTo(t: Turn, to: string) {
@@ -153,6 +233,12 @@ function enterRoom(t: Turn, arriving: boolean, looking = false, how: "llegar" | 
     t.events.push({ ...ev(first ? "sala_nueva" : "sala", `${head} ${prose}`, room.id), detalle: roomDetail(t), cabecera: head });
   }
   if (!arriving) return;
+  restock(t);
+  const R = t.pack.quest.refugio;
+  if (R && t.s.cadaver && !t.s.cadaver.visto && t.s.cadaver.sala === room.id && !isDark(t)) {
+    t.s.cadaver.visto = true;
+    t.say(itemText(t, t.pack.item(R.cadaver)));
+  }
   for (const trg of room.al_entrar) {
     if (rs.disparados.includes(trg.id) || !t.ok(trg.si)) continue;
     rs.disparados.push(trg.id);
@@ -231,8 +317,25 @@ function examine(t: Turn, ref: Ref) {
   if (ref.kind === "enemigo") return t.say(t.pack.enemy(ref.id).desc_base);
   if (ref.kind === "grupo") return t.say(t.pack.quest.grupo!.desc[t.s.grupo!.estado] ?? t.pack.quest.grupo!.nombre);
   const it = t.pack.item(ref.id);
-  t.say([it.desc_base, it.examinar].filter(Boolean).join(" "));
+  t.say(itemText(t, it));
   applyEffects(t, it.al_examinar);
+}
+
+/** Descripción de un objeto: la de la fase de corrupción si la tiene, más el detalle. Tu cadáver dice qué lleva. */
+function itemText(t: Turn, it: Item): string {
+  const parts = [phaseText(t, it.desc_fase) ?? it.desc_base, it.examinar];
+  const R = t.pack.quest.refugio;
+  if (R && it.id === R.cadaver && t.s.cadaver) {
+    const o = t.s.cadaver.objetos.map((x) => t.pack.item(x).nombre);
+    parts.push(o.length ? `Aún lleva encima ${list(o)}.` : "Ya no lleva nada encima.");
+  }
+  return parts.filter(Boolean).join(" ");
+}
+
+/** El texto de la fase de corrupción actual (fases de quest.voz_injerto), si lo hay. */
+function phaseText(t: Turn, byPhase: Record<string, string>): string | undefined {
+  const fases = [...t.pack.quest.voz_injerto].map((f) => f.desde).sort((a, b) => a - b).filter((d) => d <= t.s.corrupcion && byPhase[String(d)]);
+  return fases.length ? byPhase[String(fases.at(-1))] : undefined;
 }
 
 function take(t: Turn, ref: Ref) {
@@ -295,6 +398,7 @@ function unequip(t: Turn, ref: Ref) {
 
 function consume(t: Turn, ref: Ref) {
   if (ref.kind !== "item") return react(t, "comer", ref) || t.err("Eso no se come ni se bebe.");
+  if (ref.id === t.pack.quest.refugio?.cadaver) return eatCorpse(t);
   const it = t.pack.item(ref.id);
   if (it.tipo !== "consumible") return react(t, "comer", ref) || t.err("Eso no se come ni se bebe.");
   if (!hold(t, ref) || !t.s.inventario.includes(ref.id)) return t.err("No llevas eso.");
@@ -489,7 +593,27 @@ const sentence = (s: string) => {
 
 function startCombat(t: Turn, enemy: string) {
   t.s.combate = { enemigo: enemy };
+  t.combatStarted = true;
   t.events.push(ev("combate_inicio", t.pack.enemy(enemy).inicio, enemy));
+  nextSignal(t);
+}
+
+/** Patrón que el enemigo está anunciando ahora, si pelea con señales. */
+function currentPattern(t: Turn) {
+  const c = t.s.combate;
+  if (!c?.patron) return undefined;
+  return t.pack.enemy(c.enemigo).patrones.find((p) => p.id === c.patron);
+}
+
+/** El enemigo elige (con la semilla) su próximo ataque y lo anuncia con su señal fija. */
+function nextSignal(t: Turn) {
+  const c = t.s.combate;
+  if (!c) return;
+  const pats = t.pack.enemy(c.enemigo).patrones;
+  if (!pats.length) return;
+  const p = pick(t.s, pats);
+  c.patron = p.id;
+  t.say(p.senal);
 }
 
 function attackCmd(t: Turn, ref: Ref, con?: Ref) {
@@ -501,7 +625,12 @@ function attackCmd(t: Turn, ref: Ref, con?: Ref) {
   if (!t.s.combate) startCombat(t, ref.id);
   const e = t.pack.enemy(ref.id);
   const es = t.s.enemigos[ref.id]!;
-  const dmg = Math.max(0, roll(t.s, 0, 3) + attack(t.s, t.pack) - e.defensa);
+  const pat = currentPattern(t);
+  if (pat?.responde === "atacar") t.say(pat.acierto); // has leído el hueco: golpe doble y no te da
+  // Con señales, el daño es fijo: lo que cuenta es leer al enemigo, no la suerte
+  const dmg = e.patrones.length
+    ? Math.max(1, attack(t.s, t.pack) - e.defensa) * (pat?.responde === "atacar" ? 2 : 1)
+    : Math.max(0, roll(t.s, 0, 3) + attack(t.s, t.pack) - e.defensa);
   if (dmg === 0) return t.events.push(ev("golpe", pick(t.s, e.golpes.fallo)));
   es.vida -= dmg;
   if (es.vida > 0) return t.events.push(ev("golpe", pick(t.s, e.golpes.jugador)));
@@ -536,10 +665,32 @@ function readyWeapon(t: Turn, target: Ref, con: Ref): boolean {
 
 function enemyStrike(t: Turn, foe: string) {
   const e = t.pack.enemy(foe);
+  if (e.patrones.length) {
+    const p = currentPattern(t) ?? e.patrones[0]!;
+    const dmg = Math.max(1, p.dano - defense(t.s, t.pack));
+    t.s.vida -= dmg;
+    return t.events.push(ev("golpe", `${p.fallo} (-${dmg} vida)`));
+  }
   const dmg = Math.max(0, roll(t.s, 0, 2) + e.ataque - defense(t.s, t.pack));
   if (dmg === 0) return t.events.push(ev("golpe", `${cap(e.nombre)} falla por poco.`));
   t.s.vida -= dmg;
   t.events.push(ev("golpe", `${pick(t.s, e.golpes.enemigo)} (-${dmg} vida)`));
+}
+
+/**
+ * El turno del enemigo. Con señales: si respondiste lo que pedía la señal, no te da;
+ * si no, te da con ese ataque. Luego anuncia el siguiente. Sin señales, golpea a suerte.
+ */
+function enemyTurn(t: Turn, cmd: Command) {
+  const foe = t.s.combate!.enemigo;
+  const e = t.pack.enemy(foe);
+  if (!e.patrones.length) return enemyStrike(t, foe);
+  if (t.combatStarted) return; // acaba de aparecer: solo ha hecho su señal
+  const p = currentPattern(t);
+  if (p && cmd.verbo === p.responde) {
+    if (p.responde !== "atacar") t.say(p.acierto); // el acierto de atacar ya se contó al golpear
+  } else enemyStrike(t, foe);
+  if (t.s.vida > 0) nextSignal(t);
 }
 
 function flee(t: Turn) {
@@ -553,16 +704,116 @@ function flee(t: Turn) {
 
 function otherTurns(t: Turn, cmd: Command) {
   // El enemigo responde si el combate sigue (huir ya lo ha cerrado).
-  if (t.s.combate && cmd.verbo !== "huir" && t.s.vida > 0) enemyStrike(t, t.s.combate.enemigo);
+  if (t.s.combate && cmd.verbo !== "huir" && t.s.vida > 0) enemyTurn(t, cmd);
   const g = t.pack.quest.grupo;
   if (g && t.s.grupo && t.s.sala === g.sala && band(t, t.s.grupo.estado)?.hostil) {
     t.s.vida -= g.ataque_hostil;
     t.events.push(ev("golpe", `${g.texto_ataque_hostil} (-${g.ataque_hostil} vida)`));
   }
+  routines(t);
   if (t.s.vida <= 0) {
     t.s.combate = undefined;
     t.events.push(ev("jugador_muerto", "Caes de rodillas sobre el barro negro. La mina se cierra sobre ti como un puño."));
+    if (t.pack.quest.refugio) respawn(t);
   }
+}
+
+/** Los NPC hacen su vida con el paso de los turnos (rutina del pack), estés o no delante. */
+function routines(t: Turn) {
+  for (const n of t.pack.data.npcs) {
+    const ns = t.s.npcs[n.id];
+    if (!ns?.vivo || t.s.dialogo?.npc === n.id) continue;
+    for (const [i, r] of n.rutina.entries()) {
+      const key = `rutina:${i}`;
+      if (ns.acciones_hechas.includes(key) || !t.ok(r.si, n.id)) continue;
+      ns.acciones_hechas.push(key);
+      const here = t.room.npcs.includes(n.id) && !isDark(t);
+      if (here && r.texto) t.say(r.texto);
+      applyEffects(t, r.efectos);
+      if (r.se_va) { ns.vivo = false; break; }
+    }
+  }
+}
+
+// ───────────────────────── Luz, muerte y cadáver (guía §7b) ─────────────────────────
+
+function hasLight(t: Turn): boolean {
+  return powers(t.s, t.pack).has("luz");
+}
+
+/** Cada turno que gasta tiempo, la luz encendida se consume. Avisa antes de apagarse. */
+function lightTick(t: Turn) {
+  const L = t.pack.quest.luz;
+  if (!L || !carried(t.s).includes(L.objeto)) return;
+  if (t.s.luz === undefined) t.s.luz = L.turnos; // recién encendida
+  t.s.luz--;
+  const aviso = L.avisos.find((a) => a.quedan === t.s.luz);
+  if (aviso && t.s.luz > 0) t.say(aviso.texto);
+  if (t.s.luz <= 0) {
+    extinguish(t);
+    t.say(L.texto_apagada);
+  }
+}
+
+function extinguish(t: Turn) {
+  const L = t.pack.quest.luz;
+  if (!L) return;
+  t.s.luz = undefined;
+  const swap = (id: string | undefined) => (id === L.objeto ? L.apagada : id);
+  t.s.inventario = t.s.inventario.map((i) => swap(i)!);
+  for (const k of Object.keys(t.s.equipo) as EquipSlot[]) t.s.equipo[k] = swap(t.s.equipo[k]);
+}
+
+/** Lo que el refugio repone si no está en ningún sitio (el carburo del bote de la capilla). */
+function restock(t: Turn) {
+  const R = t.pack.quest.refugio;
+  if (!R || t.s.sala !== R.sala) return;
+  for (const id of R.reponer) {
+    const somewhere = carried(t.s).includes(id) || Object.values(t.s.salas).some((rs) => rs.objetos.includes(id)) || t.s.cadaver?.objetos.includes(id);
+    if (!somewhere) t.s.salas[R.sala]!.objetos.push(id);
+  }
+}
+
+/**
+ * Morir no acaba la partida: tu cuerpo se queda donde caíste con lo que se gasta,
+ * y despiertas en el refugio con la luz apagada y algo más de corrupción, sin cruzar umbral.
+ */
+function respawn(t: Turn) {
+  const R = t.pack.quest.refugio!;
+  const where = t.s.sala;
+  for (const rs of Object.values(t.s.salas)) rs.objetos = rs.objetos.filter((o) => o !== R.cadaver); // el cadáver anterior se pierde
+  const lost = t.s.inventario.filter((i) => R.pierde.includes(t.pack.item(i).tipo));
+  t.s.inventario = t.s.inventario.filter((i) => !lost.includes(i));
+  t.s.salas[where]!.objetos.push(R.cadaver);
+  t.s.cadaver = { sala: where, objetos: lost, visto: false, comido: false };
+  extinguish(t);
+  t.s.dialogo = undefined;
+  t.s.muertes = (t.s.muertes ?? 0) + 1;
+  t.s.vida = t.s.vida_max;
+  const next = t.pack.quest.umbrales.map((u) => u.valor).filter((v) => v > t.s.corrupcion).sort((a, b) => a - b)[0];
+  const delta = next === undefined ? R.corrupcion : Math.min(R.corrupcion, next - 1 - t.s.corrupcion);
+  if (delta > 0) changeCorruption(t, delta);
+  t.s.sala_anterior = undefined;
+  t.s.sala = R.sala;
+  t.say(R.texto);
+  enterRoom(t, true);
+}
+
+/** Comer de tu propio cadáver: solo con mucha corrupción. Más vida máxima (con tope), más corrupción. */
+function eatCorpse(t: Turn) {
+  const R = t.pack.quest.refugio!;
+  const c = t.s.cadaver;
+  if (!c || c.sala !== t.s.sala) return t.err("No ves eso por aquí.");
+  if (!R.comer || !t.ok(R.comer.si)) return react(t, "comer", { kind: "item", id: R.cadaver }) || t.err(R.comer?.negativa ?? "No. Eso no.");
+  if (c.comido) return t.err("Ya no queda nada que quieras comer. Casi.");
+  c.comido = true;
+  const gain = Math.max(0, Math.min(R.comer.vida_max, R.comer.tope - (t.s.vida_extra ?? 0)));
+  t.s.vida_extra = (t.s.vida_extra ?? 0) + gain;
+  t.s.vida_max += gain;
+  t.s.vida = t.s.vida_max;
+  t.say(R.comer.texto);
+  changeCorruption(t, R.comer.corrupcion);
+  if (t.pack.quest.grupo?.recomprobar_al_injertar) groupRecheck(t);
 }
 
 // ───────────────────────── Cuadrilla ─────────────────────────
@@ -702,6 +953,8 @@ const help = (s: GameState) => [
   "Comandos: norte/sur/este/oeste (n s e o), subir, bajar, entrar, salir, mirar, salidas, mapa, examinar X, coger X, dejar X,",
   "inventario (i), estado, equipar X, desequipar X, usar X [con Y], combinar X con Y, comer/beber X,",
   `cortar X, romper X, empujar X, tocar X, ${graftsKnown(s) ? "injertar X, " : ""}atacar X [con Y], huir, hablar con X ("adiós" para terminar), rezar, escuchar, oler, esperar.`,
+  "En combate: atacar, esquivar, cubrirse o huir. Fíjate en lo que hace el enemigo antes de cada ataque.",
+  "Precaución: acercarse a X, registrar X, cruzar X. Añade «con cuidado» o «despacio» a un movimiento (bajar con cuidado): gasta más tiempo, pero no te pilla desprevenido.",
 ].join("\n");
 
 /** Guarda la descripción que el narrador generó para una sala (una vez por partida). */
