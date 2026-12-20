@@ -1,0 +1,45 @@
+[
+  {
+    "sala": "tunel_servicio",
+    "verbo": "usar",
+    "obj": "pico",
+    "con": "derrumbe_tunel",
+    "texto": "Clavas el pico entre dos piedras y haces palanca. Arriba cruje todo el monte, y caen más piedras de las que mueves. Por aquí no se sale a golpe de pico."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "atacar",
+    "obj": "derrumbe_tunel",
+    "texto": "Le das con lo que tienes. Las piedras ni se inmutan, y el polvo te devuelve la tos."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "tocar",
+    "obj": "derrumbe_tunel",
+    "texto": "Calientes. Las piedras de un derrumbe no están calientes. Retiras la mano."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "empujar",
+    "obj": "railes",
+    "texto": "Los raíles están clavados a la roca con escarpias de las de antes. No se mueven ni un dedo."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "escuchar",
+    "obj": "railes",
+    "texto": "Pegas la oreja al raíl como cuando eras guaje. Vibra. Muy lejos, abajo, algo marca un compás lento."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "comer",
+    "obj": "trapo",
+    "texto": "Mascarías un pañuelo si te fueras a morir de hambre. Todavía no."
+  },
+  {
+    "sala": "tunel_servicio",
+    "verbo": "romper",
+    "obj": "lampara_xuan",
+    "texto": "Es lo único que queda de Xuan aquí. Déjala estar."
+  }
+]

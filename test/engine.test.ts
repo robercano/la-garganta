@@ -156,7 +156,9 @@ describe("decorado: lo que el texto nombra no da respuestas genéricas", () => {
     const g = await newGame();
     await play(g, LIGHT);
     expect(await play(g, ["examinar fiambrera"])).toContain("Manolón");
-    expect(await play(g, ["coger la fiambrera"])).toContain("No merece la pena cargar con una fiambrera vacía");
+    // El texto exacto lo puede cambiar una recompilación; lo que importa es que responda y no se la lleve
+    expect(await play(g, ["coger la fiambrera"])).not.toContain("Coges");
+    expect(g.state.inventario).not.toContain("fiambrera");
   });
   it("el decorado no aparece en la lista de objetos", async () => {
     const g = await newGame();
@@ -538,9 +540,14 @@ describe("reacciones: probar cosas sin mecánica", () => {
     await play(g, ["usar pico con derrumbe", "tocar derrumbe", "escuchar raíles", "romper lampara caida"]);
     expect(JSON.stringify(g.state)).toBe(before);
   });
+  it("las respuestas que salieron de jugar están escritas a mano: recompilar no las puede retirar", async () => {
+    const raw = readPackDir("packs/la-garganta") as any;
+    const escritas = raw.reacciones.filter((r: any) => r.origen === "escrita").map((r: any) => [r.verbo, r.obj, r.con].filter(Boolean).join(" "));
+    expect(escritas).toEqual(expect.arrayContaining(["usar pico derrumbe_tunel", "atacar derrumbe_tunel", "tocar derrumbe_tunel", "escuchar railes"]));
+  });
   it("lo escrito a mano manda sobre lo generado", async () => {
     const raw = readPackDir("packs/la-garganta") as any;
-    raw.reacciones = [{ verbo: "tocar", obj: "derrumbe_tunel", texto: "ESCRITA", origen: "escrita" }, ...raw.reacciones];
+    raw.reacciones = [{ verbo: "tocar", obj: "derrumbe_tunel", texto: "ESCRITA", origen: "escrita" }, ...raw.reacciones.filter((r: any) => r.origen === "generada")];
     const p = loadPack(raw);
     const { GameSession } = await import("../src/session/session.js");
     const { FakeNarrator, FakeNpcService } = await import("../src/ai/fake.js");

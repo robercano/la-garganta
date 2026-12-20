@@ -1,87 +1,730 @@
 [
-  { "sala": "frente_trabajo", "verbo": "atacar", "obj": "veta", "con": "pico", "texto": "Le das dos picadas a la veta por costumbre. Saltan esquirlas negras y el eco te devuelve los golpes de muy abajo, un segundo tarde." },
-  { "sala": "frente_trabajo", "verbo": "usar", "obj": "pico", "con": "veta", "texto": "Picar ahora, solo y a oscuras, no te va a pagar el jornal. Y el carbón está tibio, como si alguien acabara de levantarse de ahí." },
-  { "sala": "frente_trabajo", "verbo": "tocar", "obj": "veta", "texto": "La capa está tibia. El carbón no está tibio nunca. Retiras la mano y te la limpias en el pantalón sin pensarlo." },
-  { "sala": "frente_trabajo", "verbo": "empujar", "obj": "entibos", "texto": "Los cuadros aguantan, pero crujen bajo tu mano como costillas. Mejor no insistir con el monte encima." },
-  { "sala": "frente_trabajo", "verbo": "atacar", "obj": "entibos", "texto": "Golpear el entibo que te sostiene el techo. Tu abuelo te habría dado una colleja por menos." },
-  { "sala": "frente_trabajo", "verbo": "usar", "obj": "cable_luz", "texto": "Tiras del cable y te quedas con un palmo de goma muerta en la mano. Ni chispa. El apagón es de arriba." },
-  { "sala": "frente_trabajo", "verbo": "tocar", "obj": "cable_luz", "texto": "Está frío y muerto. Si volviera la corriente ahora mismo, tampoco sabrías si alegrarte." },
-  { "sala": "frente_trabajo", "verbo": "comer", "obj": "fiambrera", "texto": "Rebañada hasta el último grano. Manolón no deja ni las migas, ni siquiera para ti." },
-  { "sala": "frente_trabajo", "verbo": "oler", "obj": "fiambrera", "texto": "Huele a tortilla fría y a pan de ayer. Huele a casa, y eso es lo peor que te podía pasar ahora." },
-  { "sala": "frente_trabajo", "verbo": "comer", "obj": "colillas", "texto": "Hasta ahí no has llegado. Todavía." },
-  { "sala": "frente_trabajo", "verbo": "usar", "obj": "colillas", "texto": "No queda tabaco que aprovechar, y encender nada aquí abajo, con el grisú, es pedirle al monte que te entierre." },
-  { "sala": "frente_trabajo", "verbo": "escuchar", "obj": "veta", "texto": "Pegas la oreja al carbón. Debajo del goteo, algo que no es agua respira muy despacio." },
-  { "sala": "frente_trabajo", "verbo": "romper", "obj": "lampara_vacia", "texto": "Es la única luz que vas a tener. Ni se te ocurra." },
-  { "sala": "frente_trabajo", "verbo": "comer", "obj": "carburo", "texto": "El carburo no se come. Ni aunque huela a ajo. Ni aunque tengas hambre." },
-  { "sala": "frente_trabajo", "verbo": "hablar", "obj": "veta", "texto": "«¿Hay alguien?», le preguntas a la pared. La pared no contesta, y te alegras." },
-
-  { "sala": "tunel_servicio", "verbo": "usar", "obj": "pico", "con": "derrumbe_tunel", "texto": "Clavas el pico entre dos piedras y haces palanca. Arriba cruje todo el monte, y caen más piedras de las que mueves. Por aquí no se sale a golpe de pico." },
-  { "sala": "tunel_servicio", "verbo": "atacar", "obj": "derrumbe_tunel", "texto": "Le das con lo que tienes. Las piedras ni se inmutan, y el polvo te devuelve la tos." },
-  { "sala": "tunel_servicio", "verbo": "empujar", "obj": "derrumbe_tunel", "texto": "Empujas con el hombro. Las piedras están calientes y pesan como si alguien las sujetara desde el otro lado." },
-  { "sala": "tunel_servicio", "verbo": "tocar", "obj": "derrumbe_tunel", "texto": "Calientes. Las piedras de un derrumbe no están calientes. Retiras la mano." },
-  { "sala": "tunel_servicio", "verbo": "usar", "obj": "cuerda", "con": "derrumbe_tunel", "texto": "No hay donde atar la cuerda ni nada que arrastrar. El derrumbe es un tapón, no una pared que escalar." },
-  { "sala": "tunel_servicio", "verbo": "empujar", "obj": "railes", "texto": "Los raíles están clavados a la roca con escarpias de las de antes. No se mueven ni un dedo." },
-  { "sala": "tunel_servicio", "verbo": "tocar", "obj": "railes", "texto": "Óxido frío y, encima, el polvo con las huellas frescas. Todas van hacia abajo. Ninguna vuelve." },
-  { "sala": "tunel_servicio", "verbo": "escuchar", "obj": "railes", "texto": "Pegas la oreja al raíl como cuando eras guaje. Vibra. Muy lejos, abajo, algo marca un compás lento." },
-  { "sala": "tunel_servicio", "verbo": "usar", "obj": "lampara_xuan", "texto": "Le falta el depósito y tiene el vidrio roto. No va a volver a dar luz. Solo sirve para saber que Xuan pasó por aquí." },
-  { "sala": "tunel_servicio", "verbo": "oler", "obj": "lampara_xuan", "texto": "Huele a carburo gastado. Se apagó hace poco, no hace días." },
-  { "sala": "tunel_servicio", "verbo": "romper", "obj": "lampara_xuan", "texto": "Es lo único que queda de Xuan aquí. Déjala estar." },
-  { "sala": "tunel_servicio", "verbo": "comer", "obj": "trapo", "texto": "Mascarías un pañuelo si te fueras a morir de hambre. Todavía no." },
-  { "sala": "tunel_servicio", "verbo": "hablar", "obj": "derrumbe_tunel", "texto": "Gritas hacia arriba, a través de las piedras. Nadie contesta. Lo que sí oyes es un eco que viene de abajo, y no es el tuyo." },
-
-  { "sala": "hornacina", "verbo": "tocar", "obj": "santa", "texto": "La madera está gastada de tantas manos. Los ojos pintados de negro siguen frescos y te manchan la yema del dedo." },
-  { "sala": "hornacina", "verbo": "hablar", "obj": "santa", "texto": "Le pides que te saque de aquí, que saque a los tuyos. La Santa sigue mirando al frente, con sus ojos negros recién pintados." },
-  { "sala": "hornacina", "verbo": "romper", "obj": "santa", "texto": "Levantas la mano y no puedes. Treinta años de rezos te la sujetan por la muñeca." },
-  { "sala": "hornacina", "verbo": "atacar", "obj": "capataz", "texto": "Das un paso hacia él y el capataz se encoge contra el altar. Es un viejo asustado. Bajas la mano." },
-  { "sala": "hornacina", "verbo": "tocar", "obj": "capataz", "texto": "Le pones la mano en el hombro. Tiembla como un perro mojado y no te mira." },
-  { "sala": "hornacina", "verbo": "tocar", "obj": "velas", "texto": "Te quemas los dedos con el sebo. La llama ni se inmuta." },
-  { "sala": "hornacina", "verbo": "comer", "obj": "velas", "texto": "Sebo y mecha. Has pasado hambre, pero no tanta." },
-  { "sala": "hornacina", "verbo": "tocar", "obj": "exvotos", "texto": "La cera de los pulmones está blanda y tibia, como si se hubieran encendido velas debajo hace un rato. Las piezas que no reconoces están frías." },
-  { "sala": "hornacina", "verbo": "romper", "obj": "exvotos", "texto": "Romper la ofrenda de un muerto. Ni en tu peor día." },
-  { "sala": "hornacina", "verbo": "tocar", "obj": "inscripciones", "texto": "Los surcos antiguos están lisos por dentro, como pulidos por una lengua. Las letras de los mineros, en cambio, raspan." },
-  { "sala": "hornacina", "verbo": "usar", "obj": "navaja", "con": "inscripciones", "texto": "Empiezas a grabar tu nombre junto a los otros y te detienes en la segunda letra. Todavía no quieres estar en esa pared." },
-  { "sala": "hornacina", "verbo": "empujar", "obj": "altar", "texto": "Es roca viva, parte del monte. Ni con diez hombres." },
-  { "sala": "hornacina", "verbo": "usar", "obj": "rosario", "texto": "Pasas las cuentas entre los dedos y rezas un misterio. El azabache está mojado; no sabes si de agua o de otra cosa." },
-  { "sala": "hornacina", "verbo": "usar", "obj": "rosario", "con": "capataz", "texto": "Le enseñas el rosario. El capataz lo mira como si quemara y aparta la cara hacia la Santa." },
-  { "sala": "hornacina", "verbo": "comer", "obj": "rosario", "texto": "Ni el hambre ni el miedo te van a hacer tragarte el rosario de Xuan." },
-
-  { "sala": "pozo_inundado", "verbo": "tocar", "obj": "laguna", "texto": "El agua está más fría que el hielo y espesa, como aceite. Al sacar la mano, las gotas tardan en caer." },
-  { "sala": "pozo_inundado", "verbo": "comer", "obj": "laguna", "texto": "Te acercas el agua a la boca y la escupes antes de tragar. Sabe a hierro y a algo vivo." },
-  { "sala": "pozo_inundado", "verbo": "usar", "obj": "cantimplora", "con": "laguna", "texto": "No vas a meter esa agua en la cantimplora de tu casa. No sabes qué ha nadado en ella." },
-  { "sala": "pozo_inundado", "verbo": "usar", "obj": "cuerda", "con": "laguna", "texto": "Echas la cuerda al agua y la recoges. Sale negra y viscosa, y huele a mula muerta. Ahí abajo no hay nada que atar." },
-  { "sala": "pozo_inundado", "verbo": "escuchar", "obj": "laguna", "texto": "Si contienes la respiración, el agua también parece contenerla." },
-  { "sala": "pozo_inundado", "verbo": "tocar", "obj": "huesos_mula", "texto": "Mondados y apilados por tamaños. Alguien, o algo, tuvo paciencia." },
-  { "sala": "pozo_inundado", "verbo": "empujar", "obj": "huesos_mula", "texto": "El montón se desmorona con un ruido seco que rebota por todo el pozo. Te quedas quieto un rato largo, escuchando." },
-  { "sala": "pozo_inundado", "verbo": "comer", "obj": "huesos_mula", "texto": "Ya los ha roído alguien antes que tú, y no dejó nada." },
-  { "sala": "pozo_inundado", "verbo": "hablar", "obj": "cuelebre", "texto": "Le hablas como a una mula espantada. Las branquias laten al ritmo de tu voz. No es una mula." },
-  { "sala": "pozo_inundado", "verbo": "tocar", "obj": "cuerpo_cuelebre", "texto": "Las escamas son de pizarra y están frías. Debajo, la carne todavía late de vez en cuando." },
-  { "sala": "pozo_inundado", "verbo": "comer", "obj": "cuerpo_cuelebre", "texto": "Tu estómago dice que sí. Tú dices que no, de momento." },
-  { "sala": "pozo_inundado", "verbo": "oler", "obj": "cuerpo_cuelebre", "texto": "Huele a río podrido y a cuadra. Y, por debajo, a incienso." },
-
-  { "sala": "galerias_viejas", "verbo": "tocar", "obj": "paredes_lisas", "texto": "Lisas como el interior de una mejilla. Tibias. Retiras la mano antes de notar el pulso, por si acaso." },
-  { "sala": "galerias_viejas", "verbo": "atacar", "obj": "paredes_lisas", "con": "pico", "texto": "El pico rebota sin dejar marca, como si golpearas cuero tensado. La galería entera se queja con un gemido largo." },
-  { "sala": "galerias_viejas", "verbo": "usar", "obj": "pico", "con": "paredes_lisas", "texto": "Nadie excavó estas galerías, y tú tampoco vas a poder. El pico resbala." },
-  { "sala": "galerias_viejas", "verbo": "tocar", "obj": "procesion", "texto": "Le rozas el hombro al último de la fila. La ropa se te deshace entre los dedos, pero el cuerpo está duro como la madera." },
-  { "sala": "galerias_viejas", "verbo": "hablar", "obj": "procesion", "texto": "«¿De dónde venís?», preguntas. Ninguno contesta. Si las velas estuvieran encendidas, juras que habrían temblado." },
-  { "sala": "galerias_viejas", "verbo": "empujar", "obj": "procesion", "texto": "No quieres romper la fila. Algo en ti sabe que la fila es importante." },
-  { "sala": "galerias_viejas", "verbo": "usar", "obj": "lampara_encendida", "con": "procesion", "texto": "Acercas tu llama a sus velas. La mecha no prende: está empapada de algo que no es cera." },
-  { "sala": "galerias_viejas", "verbo": "tocar", "obj": "cadaver_topo", "texto": "El pelo es suave como el de un gato. Debajo, el cuerpo está lleno de bultos que no deberían estar ahí." },
-  { "sala": "galerias_viejas", "verbo": "comer", "obj": "cadaver_topo", "texto": "Hace dos días habrías dicho que nunca. Hoy lo piensas un segundo de más." },
-  { "sala": "galerias_viejas", "verbo": "empujar", "obj": "cosa_aplastada", "texto": "El costero que la aplastó pesa más que una vagoneta llena. La cosa se queda donde está." },
-  { "sala": "galerias_viejas", "verbo": "hablar", "obj": "cosa_aplastada", "texto": "No contesta. Pero los dedos del brazo que asoma tiemblan un poco cuando hablas." },
-  { "sala": "galerias_viejas", "verbo": "usar", "obj": "pico", "con": "escombros", "texto": "El pico se hunde en el derrumbe y saca dos piedras. Caen otras cuatro. Esto no se aparta con herramientas de hombre." },
-  { "sala": "galerias_viejas", "verbo": "atacar", "obj": "superviviente", "texto": "Levantas el puño y el hombre ni se protege. Te mira con sus ojos blancos como si ya le hubieras pegado mil veces." },
-  { "sala": "galerias_viejas", "verbo": "tocar", "obj": "superviviente", "texto": "Le tocas el brazo. Está helado y no reacciona, salvo para seguir murmurando." },
-  { "sala": "galerias_viejas", "verbo": "usar", "obj": "orujo", "con": "superviviente", "texto": "Le acercas la petaca a los labios. Bebe sin dejar de murmurar y el orujo le cae por la barbilla." },
-  { "sala": "galerias_viejas", "verbo": "oler", "obj": "pozo_gas", "texto": "Grisú. Y debajo, un olor dulzón que no sale en ningún manual de la compañía." },
-
-  { "sala": "garganta", "verbo": "tocar", "obj": "membrana_paredes", "texto": "Tibia y húmeda. Al tocarla se encoge, y luego vuelve a buscar tu mano." },
-  { "sala": "garganta", "verbo": "atacar", "obj": "membrana_paredes", "con": "pico", "texto": "El pico se hunde y la membrana lo suelta sin una marca. Toda la sima tiembla, más de risa que de dolor." },
-  { "sala": "garganta", "verbo": "comer", "obj": "membrana_paredes", "texto": "Acercas la boca y te detienes a un dedo. Era tu idea, ¿no? Era tu idea." },
-  { "sala": "garganta", "verbo": "hablar", "obj": "sima", "texto": "Le hablas al fondo. La respiración se detiene a escuchar. Cuando acabas, sigue." },
-  { "sala": "garganta", "verbo": "usar", "obj": "cuerda", "con": "sima", "texto": "Bajas la cuerda entera por la sima. No toca fondo. Cuando la subes, está tibia." },
-  { "sala": "garganta", "verbo": "escuchar", "obj": "sima", "texto": "La respiración es tan lenta que entre una y otra te da tiempo a rezar un avemaría. Lo haces." },
-  { "sala": "garganta", "verbo": "tocar", "obj": "luz_verdosa", "texto": "Pasas la mano por la roca que brilla. No quema ni enfría, pero la luz se te queda en la piel un rato." },
-  { "sala": "garganta", "verbo": "tocar", "obj": "chimenea", "texto": "La roca de la chimenea está fría y seca. Es lo primero que tocas en horas que no parece vivo." },
-  { "sala": "garganta", "verbo": "atacar", "obj": "cuadrilla", "con": "pico", "si": ["grupo:cuadrilla=sigue|sigue_recelo"], "texto": "Te giras con el pico en alto y ves la cara de Xuan. Bajas el brazo. ¿Qué estabas a punto de hacer?" }
+  {
+    "verbo": "atacar",
+    "obj": "veta",
+    "con": "pico",
+    "sala": "frente_trabajo",
+    "texto": "Levantas el pico para clavarlo en la capa, y los entibos crujen justo encima de tu cabeza, como si te contestaran. Bajas el pico despacio. Es el tipo de aviso que un picador entiende a la primera."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Vuelves a posar la palma sobre el carbón. Sigue tibio, y por un instante te parece que algo bajo la superficie se acompasa con tu pulso. Retiras la mano antes de comprobarlo."
+  },
+  {
+    "verbo": "oler",
+    "obj": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Carbón mojado, piedra y un fondo dulzón que no sabes situar. No huele a grisú ni a nada que conozcas del oficio, y prefieres no darle más vueltas."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Pegas la oreja a la capa. Solo oyes el gotear del fondo, lento, y tu propia sangre en los oídos. Si hay algo más, tiene la decencia de callarse."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Le dices «buenas noches» al carbón, por si acaso. No contesta, que es lo sensato. Aun así, te quedas un rato esperando."
+  },
+  {
+    "verbo": "empujar",
+    "obj": "entibos",
+    "sala": "frente_trabajo",
+    "texto": "Apoyas el hombro en un cuadro de castaño. La madera cruje, y tú dejas de empujar enseguida. No es el momento de preguntarle cuánto aguanta."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "entibos",
+    "con": "pico",
+    "sala": "frente_trabajo",
+    "texto": "Los puso tu cuadrilla esta tarde, a base de sudor y de palabrotas. Darles un picotazo sería tirar el trabajo del día y quizá algo más. Dejas el pico quieto."
+  },
+  {
+    "verbo": "cortar",
+    "obj": "entibos",
+    "con": "navaja",
+    "sala": "frente_trabajo",
+    "texto": "Tienes la navaja en la mano y la madera delante, pero no vas a mellar lo único que sostiene el techo. Para tallar ya habrá otro día, en otro sitio."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "entibos",
+    "sala": "frente_trabajo",
+    "texto": "Le murmuras a la madera que aguante, como se hace con las mulas. Los cuadros crujen en respuesta. No sabrías decir si es una promesa o una queja."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "cable_luz",
+    "sala": "frente_trabajo",
+    "texto": "Rozas el cable con la punta de los dedos. Está muerto, frío y sin cosquilleo. Qué raro es no tener miedo de un cable."
+  },
+  {
+    "verbo": "cortar",
+    "obj": "cable_luz",
+    "con": "navaja",
+    "sala": "frente_trabajo",
+    "texto": "Cortar un cable que ya está muerto sería un gesto bastante poético y del todo inútil. La avería es de toda la mina, no de este trozo."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "cable_luz",
+    "sala": "frente_trabajo",
+    "texto": "Acercas el oído al cable y no hay zumbido, ni chasquido, ni nada. Solo el goteo del fondo, que marca el tiempo como un reloj sin prisa."
+  },
+  {
+    "verbo": "coger",
+    "obj": "fiambrera",
+    "sala": "frente_trabajo",
+    "texto": "Es la fiambrera de Manolón y está vacía. No vas a cargar con ella por esta galería. Mañana vendrá a buscarla, o eso te dices."
+  },
+  {
+    "verbo": "comer",
+    "obj": "fiambrera",
+    "sala": "frente_trabajo",
+    "texto": "Pasas el dedo por el fondo y solo recoges grasa y migas de pan duro. Manolón no dejó ni para el que llega después. Te chupas el dedo con resignación."
+  },
+  {
+    "verbo": "usar",
+    "obj": "colillas",
+    "sala": "frente_trabajo",
+    "texto": "Fumar aquí, con el grisú que anda suelto, es una forma muy rápida de acabar en el cielo. Dejas las colillas donde las apagó el otro. Ya las pagará quien le toque."
+  },
+  {
+    "verbo": "oler",
+    "obj": "colillas",
+    "sala": "frente_trabajo",
+    "texto": "Tabaco de picadura, rancio y agrio, con un fondo de pólvora. Huele a compañero que acaba de irse, y que quizá ya no vuelve."
+  },
+  {
+    "verbo": "comer",
+    "obj": "carburo",
+    "sala": "frente_trabajo",
+    "texto": "Te llevas una piedra de carburo a la boca, y la idea es tan mala que la desechas a medio camino. Huele a ajo podrido y lo que sale de él no es comida."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "sala": "frente_trabajo",
+    "texto": "Desgranas un padrenuestro entre dientes, con las cuentas húmedas de sudor. El gotear del fondo no cambia de ritmo. Al menos no responde con una blasfemia."
+  },
+  {
+    "verbo": "usar",
+    "obj": "medalla_santina",
+    "con": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Le enseñas la Santina al carbón, como quien presenta credenciales. La veta brilla húmeda y no se da por enterada."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cantimplora",
+    "con": "veta",
+    "sala": "frente_trabajo",
+    "texto": "Echarle agua a una pared que ya suda sería tirarla. Tapas la cantimplora y la guardas. Aquí lo que falta es otra cosa."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "pico",
+    "sala": "frente_trabajo",
+    "texto": "Recorres el mango con la mano, liso como un hueso de tanto uso. Pesa lo de siempre, y eso, en este frente, casi consuela."
+  },
+  {
+    "verbo": "empujar",
+    "obj": "derrumbe_tunel",
+    "sala": "tunel_servicio",
+    "texto": "Apoyas el hombro y empujas. Las piedras queman a través de la camisa y no se mueven ni un dedo. Quien las puso ahí sabía lo que hacía."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "derrumbe_tunel",
+    "sala": "tunel_servicio",
+    "texto": "Pones la palma sobre una laja y la retiras enseguida: está caliente como el costado de una cocina de hierro. El monte, a estas alturas, ya debería estar frío."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "derrumbe_tunel",
+    "sala": "tunel_servicio",
+    "texto": "Pegas la oreja a las piedras. Se oye el tictac de la roca al enfriarse y, debajo, algo lento que prefieres atribuir a tu propia sangre."
+  },
+  {
+    "verbo": "oler",
+    "obj": "railes",
+    "sala": "tunel_servicio",
+    "texto": "Óxido, grasa vieja y madera que lleva años pudriéndose. Huele a empresa que se marchó sin avisar."
+  },
+  {
+    "verbo": "empujar",
+    "obj": "railes",
+    "sala": "tunel_servicio",
+    "texto": "Empujas el raíl con el pie. Lleva tanto tiempo ahí que el óxido lo ha soldado a las traviesas. No se mueve, y tú solo ganas una mancha naranja en la bota."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "railes",
+    "con": "pico",
+    "sala": "tunel_servicio",
+    "texto": "Descargas un picotazo contra el raíl. Salta una chispa, el clang corre túnel abajo y tarda demasiado en apagarse. Del raíl no se desprende nada."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "lampara_xuan",
+    "sala": "tunel_servicio",
+    "texto": "La lámpara está fría y abollada, con el grabado áspero bajo el dedo: «X. FDEZ». Alguien la soltó con prisa, o no la soltó por voluntad propia."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "lampara_xuan",
+    "sala": "tunel_servicio",
+    "texto": "Dices «Xuan» en voz baja, a la lámpara. No contesta, y casi lo agradeces."
+  },
+  {
+    "verbo": "oler",
+    "obj": "lampara_xuan",
+    "sala": "tunel_servicio",
+    "texto": "Acercas la nariz al depósito: carburo rancio y metal frío. Huele a jornada que no terminó."
+  },
+  {
+    "verbo": "comer",
+    "obj": "trapo",
+    "sala": "tunel_servicio",
+    "texto": "Te llevas el pañuelo a la boca y lo piensas mejor. Sabría a polvo, a sudor ajeno y a mala decisión."
+  },
+  {
+    "verbo": "cortar",
+    "obj": "cuerda",
+    "con": "navaja",
+    "sala": "tunel_servicio",
+    "texto": "Apoyas la navaja en el cáñamo y te detienes. Veinte brazas enteras valen más que dos de diez, y aquí abajo nadie te va a prestar otra."
+  },
+  {
+    "verbo": "oler",
+    "obj": "rocas_sueltas",
+    "sala": "tunel_servicio",
+    "texto": "Pizarra mojada y un frío mineral que sube desde abajo. Nada más, aunque la humedad parece venir de muy lejos."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "agujero",
+    "sala": "tunel_servicio",
+    "texto": "Acercas la mano al borde y sube un aire frío, de bodega, que te eriza el vello del brazo. La retiras antes de que el agujero se haga ideas."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "agujero",
+    "sala": "tunel_servicio",
+    "texto": "Ni eco, ni goteo, ni viento. Solo ese silencio de pozo hondo que da la impresión de estar escuchándote a ti."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "agujero",
+    "sala": "tunel_servicio",
+    "texto": "Dices «¿Hay alguien?» al hueco. La oscuridad se queda con la pregunta y no devuelve ni el eco, lo cual es peor que una respuesta."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "con": "derrumbe_tunel",
+    "sala": "tunel_servicio",
+    "texto": "Rezas un misterio ante las piedras calientes, con las cuentas entre los dedos. Las piedras, que no son de misa, siguen donde estaban."
+  },
+  {
+    "verbo": "usar",
+    "obj": "medalla_santina",
+    "con": "agujero",
+    "sala": "tunel_servicio",
+    "texto": "Alzas la medalla hacia la negrura. Brilla un poco con la luz que le llega y nada más. La Santina, de momento, no se da por enterada."
+  },
+  {
+    "verbo": "usar",
+    "obj": "orujo",
+    "con": "derrumbe_tunel",
+    "sala": "tunel_servicio",
+    "texto": "Derramar orujo sobre piedras calientes sería desperdiciar un buen trago y, con suerte, no pedir una llamarada. Te lo guardas."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cuerda",
+    "con": "railes",
+    "sala": "tunel_servicio",
+    "texto": "Pasas la cuerda por el raíl, la miras y la vuelves a recoger. Por mucho que le des vueltas, de eso no sale nada."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "santa",
+    "sala": "hornacina",
+    "texto": "Le cuentas, en voz baja, lo que haces aquí abajo. La santa te mira con sus ojos recién pintados de negro y no mueve ni la torre. Quizá sea mejor así."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "santa",
+    "sala": "hornacina",
+    "texto": "La madera policromada está fría y algo grasienta, como si la hubieran besado muchas bocas. La pintura de los ojos sigue un poco pegajosa. Retiras la mano más deprisa de lo que querrías."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "santa",
+    "con": "pico",
+    "sala": "hornacina",
+    "texto": "Levantas el pico y te quedas así, con los brazos en alto, mientras las velas chisporrotean. Tu abuela te habría dado un cachete desde la tumba. Bajas la herramienta."
+  },
+  {
+    "verbo": "romper",
+    "obj": "exvotos",
+    "sala": "hornacina",
+    "texto": "Aplastas una mano de cera entre los dedos y queda hecha una pasta amarillenta bajo tus uñas. Nadie te lo reprocha, pero tampoco cambia nada. Sientes que has estropeado algo que no era tuyo."
+  },
+  {
+    "verbo": "comer",
+    "obj": "exvotos",
+    "sala": "hornacina",
+    "texto": "Es cera de vela, con su sabor a sebo rancio y a manos ajenas. Muerdes un pulmón y lo escupes enseguida. El hambre que tienes no es de esta clase."
+  },
+  {
+    "verbo": "comer",
+    "obj": "velas",
+    "sala": "hornacina",
+    "texto": "Es sebo, y el sebo no alimenta a nadie que tenga otra opción. Acercas la boca a una vela, ves cómo tiembla la llama y decides que todavía no estás tan desesperado."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "velas",
+    "sala": "hornacina",
+    "texto": "Pasas el dedo por la llama y te quemas lo justo para recordar que esto es real. La cera caliente se te queda pegada en la yema. Las velas siguen ardiendo con la misma calma."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cantimplora",
+    "con": "velas",
+    "sala": "hornacina",
+    "texto": "Dudas con la cantimplora a medio inclinar. Apagar unas velas puestas con tanto cuidado te parece una falta de respeto, y quizá algo peor. El agua es poca y la necesitas para otras cosas."
+  },
+  {
+    "verbo": "oler",
+    "obj": "velas",
+    "sala": "hornacina",
+    "texto": "Sebo quemado, denso y dulzón, con un fondo de incienso barato que pica en la garganta. Huele a funeral de pobres. Debajo hay algo más, que prefieres no identificar."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "inscripciones",
+    "sala": "hornacina",
+    "texto": "Pasas los dedos por los surcos antiguos y notas que son demasiado lisos para ser obra de un pico. La piedra parece más tibia que la del resto de la pared. Te quedas con la sensación de haber sido tocado tú también."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "inscripciones",
+    "sala": "hornacina",
+    "texto": "Pegas la oreja a la pared y oyes tu propia sangre y el goteo lejano del pozo. Nada más. Tardas un poco en separarte, por si acaso."
+  },
+  {
+    "verbo": "usar",
+    "obj": "pico",
+    "con": "altar",
+    "sala": "hornacina",
+    "texto": "Golpear un altar con un pico es de esas ideas que solo se tienen una vez. Lo piensas mejor antes de empezar. La roca viva no necesita tu ayuda para estar desgastada."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "capataz",
+    "sala": "hornacina",
+    "texto": "Baldomero te mira un instante y vuelve a clavar los ojos en la nada. Aprieta la medalla con tanta fuerza que se le ponen blancos los nudillos. No contesta, y tú no insistes."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "capataz",
+    "sala": "hornacina",
+    "texto": "Cierras el puño, pero ves el miedo gris de su cara y lo sueltas. Ya hay bastante gente en esta mina a quien temer sin que tú te apuntes. Baldomero ni se ha dado cuenta."
+  },
+  {
+    "verbo": "usar",
+    "obj": "medalla_santina",
+    "con": "santa",
+    "sala": "hornacina",
+    "texto": "Acercas la medalla de la Santina a la imagen, como quien presenta dos conocidas. La Santa de madera no se da por enterada. La medalla pesa en tu mano igual que antes."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "con": "santa",
+    "sala": "hornacina",
+    "texto": "Cuelgas el rosario de azabache ante la imagen por un momento, pero algo en esos ojos negros te hace recogerlo enseguida. Las cuentas siguen mojadas. No es el sitio donde dejarlo."
+  },
+  {
+    "verbo": "empujar",
+    "obj": "escalera_pozo",
+    "sala": "hornacina",
+    "texto": "Sacudes la escalera con las dos manos y cruje, quejumbrosa, pero se mantiene firme en su sitio. Un peldaño combado se queja más que los demás. Del fondo sube un olor a agua quieta."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "escalera_pozo",
+    "sala": "hornacina",
+    "texto": "Te asomas al pozo y escuchas. Abajo gotea agua despacio, y por debajo del goteo parece haber algo parecido a una respiración larga. Seguramente sea la corriente de aire."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Rozas el agua con la punta de los dedos. Está más fría de lo que debería estar el agua, y no te devuelve ni una onda. Retiras la mano más deprisa de lo que te gustaría reconocer."
+  },
+  {
+    "verbo": "oler",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Hierro, hierro y más hierro. Es el olor de una moneda en la boca, o de un hombre al que han abierto por dentro."
+  },
+  {
+    "verbo": "comer",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Acercas la boca al agua y el cuerpo entero se planta. Has bebido de charcos peores, pero ninguno te miraba así."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Nada. La laguna no suena, y el eco, que lo multiplica todo, se queda sin nada que multiplicar. Solo el goteo del techo, repetido hasta la náusea."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Dices «¿hay alguien?» y la galería te lo devuelve cinco veces, cada una más baja. El agua no contesta. Lo agradeces a medias."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Le das un golpe al agua con el canto de la mano. Salpica poco y se aquieta enseguida, como si no hubiera pasado nada. Has quedado como un tonto ante un charco."
+  },
+  {
+    "verbo": "usar",
+    "obj": "pico",
+    "con": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Hundes el pico en el agua y no encuentras fondo donde apoyarlo. Lo sacas goteando negro. Picar el agua no ha arreglado nunca nada."
+  },
+  {
+    "verbo": "usar",
+    "obj": "lampara_encendida",
+    "con": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Bajas la lámpara hasta la superficie. La luz llega al agua y desaparece, sin reflejo ni brillo. Es como alumbrar el interior de un barril de brea."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cuerda",
+    "con": "laguna",
+    "sala": "pozo_inundado",
+    "texto": "Dejas caer un cabo de cuerda en el agua negra. Cuando lo recoges está empapado y helado, y no sabes qué has medido con él. Mejor no pensarlo."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "huesos_mula",
+    "sala": "pozo_inundado",
+    "texto": "Pasas la mano por los huesos. Están lisos, limpios, casi pulidos, sin un resto de carne. Alguien con paciencia ha trabajado mucho para dejarlos así."
+  },
+  {
+    "verbo": "coger",
+    "obj": "huesos_mula",
+    "sala": "pozo_inundado",
+    "texto": "Tomas una costilla y la sostienes un momento. No te sirve para nada, y al volver a ponerla sientes que has descolocado algo que no era tuyo. La dejas exactamente donde estaba."
+  },
+  {
+    "verbo": "oler",
+    "obj": "huesos_mula",
+    "sala": "pozo_inundado",
+    "texto": "Ya no huelen a mula, sino a piedra mojada y a ese hierro que flota sobre el agua. Quien los dejó así los limpió bien."
+  },
+  {
+    "verbo": "romper",
+    "obj": "huesos_mula",
+    "sala": "pozo_inundado",
+    "texto": "Pisas un hueso largo, pero el apilado aguanta mejor de lo que cabría esperar. Y tú no sabes por qué te has sentido mejor al fallar."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "cuerpo_capataz",
+    "sala": "pozo_inundado",
+    "texto": "«Baldomero», dices, bajito. El eco repite el nombre varias veces, cada vez con menos convicción. El capataz no se da por enterado."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "cuerpo_capataz",
+    "sala": "pozo_inundado",
+    "texto": "Le pones la mano en la espalda. La ropa está fría y empapada, y debajo no hay ni rastro de vida. No te atreves a moverlo más."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "con": "cuerpo_capataz",
+    "sala": "pozo_inundado",
+    "texto": "Dejas correr unas cuentas entre los dedos y murmuras lo poco que recuerdas del padrenuestro. El eco lo devuelve deformado, con voz ajena. Baldomero seguirá en la orilla, rezado o no."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "cuelebre",
+    "sala": "pozo_inundado",
+    "texto": "Le dices algo al cuélebre, no sabes bien qué. Los ojos de mula te siguen un instante, tristes y mansos, y eso es peor que cualquier rugido."
+  },
+  {
+    "verbo": "oler",
+    "obj": "cuelebre",
+    "sala": "pozo_inundado",
+    "texto": "Sabes que no deberías acercarte tanto para esto. Huele a agua estancada, a pizarra mojada y, debajo, a establo. A establo viejo."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "cuelebre",
+    "sala": "pozo_inundado",
+    "texto": "Oyes el roce húmedo de las branquias al abrirse y cerrarse, un chasquido blando que el eco multiplica hasta parecer una congregación entera respirando."
+  },
+  {
+    "verbo": "usar",
+    "obj": "pico",
+    "con": "escombros",
+    "sala": "galerias_viejas",
+    "texto": "Levantas el pico y te lo piensas dos veces: golpear roca con este aire es pedirle una chispa a la mina. Lo dejas caer sin gastar el golpe. El derrumbe sigue donde estaba, sin ninguna prisa."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "paredes_lisas",
+    "con": "pico",
+    "sala": "galerias_viejas",
+    "texto": "La punta resbala sobre la pared sin dejar ni un arañazo. Te sube por el mango un temblor sordo, como el de un músculo que se tensa. Prefieres no repetir."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "paredes_lisas",
+    "sala": "galerias_viejas",
+    "texto": "Pegas la oreja a la roca. Oyes tu propia sangre y, un poco desfasado, algo que se le parece mucho. Te apartas y el eco tarda en irse."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "superviviente",
+    "sala": "galerias_viejas",
+    "texto": "Le hablas despacio, como se habla a un caballo asustado. Él sigue balbuceando sin levantar la cabeza, en una letanía de sílabas que casi, casi son un padrenuestro. No eres capaz de entender nada."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "superviviente",
+    "sala": "galerias_viejas",
+    "texto": "Le rozas el hombro y se encoge contra la pared lisa, como si quisiera entrar en ella. Bajo la tela podrida solo hay hueso y una piel fría como la cera. Retiras la mano."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "superviviente",
+    "sala": "galerias_viejas",
+    "texto": "Cierras el puño y miras a un hombre que pesa lo que un saco de astillas. Con esos ojos blancos clavados en la nada, no hay quien te lo pida, ni siquiera tú. Bajas el brazo."
+  },
+  {
+    "verbo": "usar",
+    "obj": "merienda",
+    "con": "superviviente",
+    "sala": "galerias_viejas",
+    "texto": "Le acercas la merienda a la cara. Él la huele sin verla, balbucea algo y vuelve a esconder la cabeza entre las rodillas. Hace mucho que a este hombre no le dice nada el pan."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "procesion",
+    "sala": "galerias_viejas",
+    "texto": "Tocas la mano del más cercano. Está rígida y fría, y la vela apagada que sostiene es de cera dura, sin una gota de sebo. Ninguno se inmuta, pero tú sí."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "procesion",
+    "sala": "galerias_viejas",
+    "texto": "Les das los buenos días, porque en Asturias eso no se le niega a nadie, ni siquiera a los muertos. Ninguno responde. La fila de rodillas parece escuchar con mucha paciencia."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "con": "procesion",
+    "sala": "galerias_viejas",
+    "texto": "Desgranas un avemaría delante de la fila. Las palabras salen de la boca y se quedan en el aire, sin eco, como si el sitio no tuviera costumbre de oírlas. Los muertos siguen arrodillados, de cara a otra cosa."
+  },
+  {
+    "verbo": "usar",
+    "obj": "medalla_santina",
+    "con": "procesion",
+    "sala": "galerias_viejas",
+    "texto": "Levantas la medalla de la Santina ante los cuerpos. El metal se enfría en tu mano. No ocurre nada más, y ese nada pesa bastante."
+  },
+  {
+    "verbo": "usar",
+    "obj": "lampara_encendida",
+    "con": "pozo_gas",
+    "sala": "galerias_viejas",
+    "texto": "Acercas la llama a la boca del pozo y esta se alarga, azulea y se inclina hacia abajo como si alguien tirara de ella. Retiras la lámpara antes de averiguar cuánto aguanta el grisú. El aire de aquí no perdona los experimentos."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "pozo_gas",
+    "sala": "galerias_viejas",
+    "texto": "Debajo del silbido hay un ritmo muy lento: un tiempo para entrar, otro mucho más largo para salir. Cuanto más atiendes, más claro se te hace que no es el viento."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cuerda",
+    "con": "pozo_gas",
+    "sala": "galerias_viejas",
+    "texto": "Calculas la cuerda contra la negrura del pozo y pierdes la cuenta enseguida. Bajar a ciegas por ahí sería una manera muy laboriosa de morirse. Enrollas la cuerda otra vez."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "paso_estrecho",
+    "sala": "galerias_viejas",
+    "texto": "Pasas los dedos por la cornisa. La roca está húmeda, resbaladiza como un lomo de pez, y notas en la yema el cosquilleo del gas. Tu cuerpo decide por ti que esa cuarta de ancho no la prueba hoy."
+  },
+  {
+    "verbo": "empujar",
+    "obj": "escombros",
+    "sala": "galerias_viejas",
+    "texto": "Apoyas el hombro contra el derrumbe y empujas. Las piedras ni se mueven ni crujen. Se quedan con tu esfuerzo y con una molestia nueva en el hombro."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "cosa_aplastada",
+    "con": "pico",
+    "sala": "galerias_viejas",
+    "texto": "Hundes el pico en el costero que aplasta a la cosa. La roca devuelve el golpe con un chasquido seco y te deja las manos zumbando. Del brazo tibio no se desprende nada."
+  },
+  {
+    "verbo": "comer",
+    "obj": "cadaver_topo",
+    "sala": "galerias_viejas",
+    "texto": "Te llevas la mano a la boca antes de darte cuenta de lo que estás pensando. El estómago te corrige con una arcada seca. Hay hambres que no se confiesan ni en el pozo."
+  },
+  {
+    "verbo": "usar",
+    "obj": "lampara_encendida",
+    "con": "paredes_lisas",
+    "sala": "galerias_viejas",
+    "texto": "Paseas la luz por la pared. La llama resbala sobre la roca sin hacer sombras ni encontrar grietas, como si alumbraras la piel de algo muy grande. La luz no te dice nada que no supieras ya."
+  },
+  {
+    "verbo": "oler",
+    "obj": "cosa_aplastada",
+    "sala": "galerias_viejas",
+    "texto": "Te acercas al brazo que asoma bajo el costero. Huele a tierra mojada y, por debajo, a algo dulzón, como a flor de velatorio. Te echas atrás con los ojos llorosos."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "sima",
+    "sala": "garganta",
+    "texto": "Una inhalación larga, un silencio más largo aún, y la exhalación sube por la roca hasta las suelas de las botas. Cuentas hasta cuarenta entre una y otra. Dejas de contar."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "sima",
+    "sala": "garganta",
+    "texto": "Dices «buenas» en voz baja, como al entrar en casa ajena. La sima se traga la palabra sin devolver ni eco. Es la peor educación que has visto en un pozo, y mira que has visto pozos."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "sima",
+    "sala": "garganta",
+    "texto": "Golpeas el aire sobre el vacío. Aquello no se entera, o no se dignaría. Lo único que sale perdiendo es tu equilibrio."
+  },
+  {
+    "verbo": "hablar",
+    "obj": "membrana_paredes",
+    "sala": "garganta",
+    "texto": "Le susurras a la pared. La membrana se estremece apenas, pero tiembla igual con tu voz que sin ella. No sabrías decir si te escucha o si solo respira."
+  },
+  {
+    "verbo": "comer",
+    "obj": "membrana_paredes",
+    "sala": "garganta",
+    "texto": "Acercas la boca y te detienes a un palmo. Tu estómago, que ha aguantado guisos de la cantina, vota por unanimidad que no."
+  },
+  {
+    "verbo": "atacar",
+    "obj": "membrana_paredes",
+    "sala": "garganta",
+    "texto": "Le arreas un puñetazo. La carne se hunde, se queda quieta y vuelve despacio a su sitio. Tú te quedas con la mano dolorida y la sensación de haber sido grosero."
+  },
+  {
+    "verbo": "tocar",
+    "obj": "luz_verdosa",
+    "sala": "garganta",
+    "texto": "Pasas los dedos por la roca donde nace la luz. Está fría y algo húmeda, y la claridad se te queda en la piel un momento, como moho. Late. Retiras la mano."
+  },
+  {
+    "verbo": "coger",
+    "obj": "luz_verdosa",
+    "sala": "garganta",
+    "texto": "Cierras el puño sobre la luz y no hay nada que cerrar. Cuando abres la mano, la tienes verde igual que antes, y la luz sigue donde estaba."
+  },
+  {
+    "verbo": "usar",
+    "obj": "lampara_encendida",
+    "con": "luz_verdosa",
+    "sala": "garganta",
+    "texto": "Alzas la llama de carburo frente a la roca. Parece una cerilla de verbena al lado de aquello. La luz verde no se inmuta; si acaso, tu llama se vuelve un poco más pálida."
+  },
+  {
+    "verbo": "escuchar",
+    "obj": "chimenea",
+    "sala": "garganta",
+    "texto": "Por la chimenea baja un hilo de silbido, el del viento en el monte, tan ajeno a este sitio que casi duele. Aquí abajo nadie más parece oírlo."
+  },
+  {
+    "verbo": "usar",
+    "obj": "cuerda",
+    "con": "chimenea",
+    "sala": "garganta",
+    "texto": "Sopesas el rollo y miras hacia arriba. Desde aquí no hay manera de que la cuerda haga nada con la chimenea. Vuelves a colgártela, con la sensación de haber sido optimista."
+  },
+  {
+    "verbo": "usar",
+    "obj": "rosario",
+    "con": "sima",
+    "sala": "garganta",
+    "texto": "Desgranas un avemaría frente al vacío. Las cuentas están frías, la sima respira y el rezo se pierde en medio de la inhalación. Nada responde, que ya es una respuesta."
+  },
+  {
+    "verbo": "usar",
+    "obj": "medalla_santina",
+    "con": "membrana_paredes",
+    "sala": "garganta",
+    "texto": "Acercas la medalla a la membrana. Esta se encoge un poco, o te lo parece, y la Santina te mira desde el metal con cara de no estar de acuerdo con el sitio. No pasa nada más."
+  },
+  {
+    "verbo": "usar",
+    "obj": "relicario",
+    "con": "sima",
+    "sala": "garganta",
+    "texto": "Sostienes el relicario sobre el vacío y la plata toma el tono verde de todo lo demás. No ocurre nada. Se te pasa por la cabeza soltarlo y se te pasa también al instante siguiente."
+  },
+  {
+    "verbo": "usar",
+    "obj": "orujo",
+    "con": "sima",
+    "sala": "garganta",
+    "texto": "Destapas la petaca y piensas en ofrecer un trago al fondo. Lo único que tiene este pozo de generoso es el hambre, así que vuelves a taparla. El orujo, al menos, es tuyo."
+  },
+  {
+    "verbo": "usar",
+    "obj": "pulmon_cuelebre",
+    "con": "sima",
+    "sala": "garganta",
+    "texto": "Alzas el pulmón del cuélebre frente a la respiración de abajo. El órgano cuelga inerte en tu mano, sin responder a nada. Lo que respira aquí es mucho más grande que lo que tú llevas."
+  },
+  {
+    "verbo": "usar",
+    "obj": "piel_entidad",
+    "con": "membrana_paredes",
+    "sala": "garganta",
+    "texto": "Arrimas el jirón a la pared, como quien devuelve algo. Los dos laten al mismo compás y ninguno parece reconocer al otro. Sigue siendo un trozo de piel en tu mano."
+  },
+  {
+    "verbo": "comer",
+    "obj": "merienda",
+    "sala": "garganta",
+    "texto": "Abres el hatillo de la merienda y el olor del pan se pierde en el hedor de la sima. Se te quita el hambre de golpe. Lo vuelves a cerrar con cuidado, como si fuera un cadáver."
+  }
 ]
